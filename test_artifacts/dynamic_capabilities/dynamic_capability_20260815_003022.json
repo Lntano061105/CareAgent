@@ -1,0 +1,251 @@
+{
+  "generated_at": "2026-08-15T00:30:22+08:00",
+  "synthetic_data": true,
+  "summary": {
+    "dialogue_turns": 4,
+    "voice_events": 5,
+    "failure_count": 0
+  },
+  "failures": [],
+  "dialogue": [
+    {
+      "turn": 1,
+      "prompt": "2秒后提醒我喝水",
+      "answer": "好的，我先把2秒后喝水记下了。主动语音提醒功能正在后台创建，创建成功或失败后，我都会通过语音告诉您。",
+      "intent": "reminder",
+      "elapsed_ms": 9700.62,
+      "evidence": [
+        {
+          "status": "recorded",
+          "id": "2722c564bd324c84a01c0f3aee309847",
+          "title": "喝水",
+          "schedule": "2秒后",
+          "delivery": "capability_building",
+          "capability_job_id": "edf927c99a7f4fcaa96822e8d3ef3281"
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 2,
+      "prompt": "2秒后提醒我测血压",
+      "answer": "好的，2秒后，测血压已经安排好了。时间到了，我会用语音提醒您。",
+      "intent": "reminder",
+      "elapsed_ms": 3383.57,
+      "evidence": [
+        {
+          "status": "recorded",
+          "id": "220ce930ec9b46a69f73a5c90f6c9e89",
+          "title": "测血压",
+          "schedule": "2秒后",
+          "delivery": "scheduled",
+          "scheduled_event_id": "fd32e3d26ea04065b7009623feb3ec70"
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 3,
+      "prompt": "把现在的提醒都告诉我",
+      "answer": "我帮您找到了，现在记着这些提醒：2秒后，测血压；2秒后，喝水。",
+      "intent": "reminder",
+      "elapsed_ms": 5650.34,
+      "evidence": [
+        {
+          "reminders": [
+            {
+              "id": "220ce930ec9b46a69f73a5c90f6c9e89",
+              "user_id": "synthetic_dynamic_user",
+              "title": "测血压",
+              "schedule": "2秒后",
+              "reminder_type": "health",
+              "note": "",
+              "status": "active",
+              "created_at": 1786725006.5503266
+            },
+            {
+              "id": "2722c564bd324c84a01c0f3aee309847",
+              "user_id": "synthetic_dynamic_user",
+              "title": "喝水",
+              "schedule": "2秒后",
+              "reminder_type": "health",
+              "note": "",
+              "status": "active",
+              "created_at": 1786724995.3583694
+            }
+          ],
+          "count": 2
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 4,
+      "prompt": "[重建智能体进程后] 2秒后提醒我活动一下肩膀",
+      "answer": "好的，2秒后，活动一下肩膀已经安排好了。时间到了，我会用语音提醒您。",
+      "intent": "reminder",
+      "elapsed_ms": 3522.83,
+      "evidence": [
+        {
+          "status": "recorded",
+          "id": "934e5f541e78413393908ff3925e8e5b",
+          "title": "活动一下肩膀",
+          "schedule": "2秒后",
+          "delivery": "scheduled",
+          "scheduled_event_id": "a426f2e2311e439ba63883059860c2ba"
+        }
+      ],
+      "validation_failures": []
+    }
+  ],
+  "voice_events": [
+    {
+      "at": 1786724995.4221718,
+      "text": "您刚才需要的主动语音提醒功能已经创建好了，不用重启，现在就可以使用。"
+    },
+    {
+      "at": 1786724997.490386,
+      "text": "提醒您，现在该喝水了。"
+    },
+    {
+      "at": 1786725008.7200139,
+      "text": "提醒您，现在该测血压了。"
+    },
+    {
+      "at": 1786725018.5883834,
+      "text": "您刚才需要的新功能没有创建成功：该功能不在安全能力模板允许列表中。我已经保留了失败记录。"
+    },
+    {
+      "at": 1786725020.8106387,
+      "text": "提醒您，现在该活动一下肩膀了。"
+    }
+  ],
+  "active_capabilities_before_restart": [
+    {
+      "id": "95df324aa6a54e17a0ff8f06a94c0260",
+      "name": "active_health_reminder",
+      "template_name": "scheduled_voice_notification",
+      "version": 1,
+      "status": "active",
+      "created_at": 1786724995.3826342,
+      "activated_at": 1786724995.3826344,
+      "error": null,
+      "config": {
+        "scope": "notification_only"
+      }
+    }
+  ],
+  "scheduled_events_before_restart": [
+    {
+      "id": "7ad2c4cb351c4ce89df9ab432dbf783e",
+      "user_id": "synthetic_dynamic_user",
+      "capability_name": "active_health_reminder",
+      "source_id": "2722c564bd324c84a01c0f3aee309847",
+      "run_at": 1786724997.3486643,
+      "repeat_seconds": null,
+      "status": "fired",
+      "created_at": 1786724995.3927512,
+      "fired_at": 1786724997.4982636,
+      "error": null,
+      "payload": {
+        "title": "喝水",
+        "schedule": "2秒后"
+      }
+    },
+    {
+      "id": "fd32e3d26ea04065b7009623feb3ec70",
+      "user_id": "synthetic_dynamic_user",
+      "capability_name": "active_health_reminder",
+      "source_id": "220ce930ec9b46a69f73a5c90f6c9e89",
+      "run_at": 1786725008.5499492,
+      "repeat_seconds": null,
+      "status": "fired",
+      "created_at": 1786725006.5525134,
+      "fired_at": 1786725008.721062,
+      "error": null,
+      "payload": {
+        "title": "测血压",
+        "schedule": "2秒后"
+      }
+    }
+  ],
+  "capability_jobs": [
+    {
+      "id": "edf927c99a7f4fcaa96822e8d3ef3281",
+      "user_id": "synthetic_dynamic_user",
+      "requirement": "到达指定时间后主动进行语音提醒",
+      "capability_name": "active_health_reminder",
+      "template_name": "scheduled_voice_notification",
+      "status": "completed",
+      "error": null,
+      "created_at": 1786724995.3731391,
+      "completed_at": 1786724995.3989377,
+      "config": {
+        "initial_event": {
+          "user_id": "synthetic_dynamic_user",
+          "reminder_id": "2722c564bd324c84a01c0f3aee309847",
+          "title": "喝水",
+          "schedule": "2秒后",
+          "base_time": 1786724995.3486643
+        }
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "id": "8a289528d56d46faa7d836b11eeba67e",
+      "user_id": "synthetic_dynamic_user",
+      "channel": "voice",
+      "event_type": "scheduled_reminder",
+      "content": "提醒您，现在该活动一下肩膀了。",
+      "status": "delivered",
+      "created_at": 1786725020.8095067,
+      "delivered_at": 1786725020.810643,
+      "error": null
+    },
+    {
+      "id": "574854426628482a8680d84a40ba5930",
+      "user_id": "synthetic_dynamic_user",
+      "channel": "voice",
+      "event_type": "capability_creation_failed",
+      "content": "您刚才需要的新功能没有创建成功：该功能不在安全能力模板允许列表中。我已经保留了失败记录。",
+      "status": "delivered",
+      "created_at": 1786725018.587278,
+      "delivered_at": 1786725018.5883934,
+      "error": null
+    },
+    {
+      "id": "d4d09dcc4b7e4ec7bcda5c3b58ff005d",
+      "user_id": "synthetic_dynamic_user",
+      "channel": "voice",
+      "event_type": "scheduled_reminder",
+      "content": "提醒您，现在该测血压了。",
+      "status": "delivered",
+      "created_at": 1786725008.7188203,
+      "delivered_at": 1786725008.720017,
+      "error": null
+    },
+    {
+      "id": "a6730eaec98a48278a26388a984fd0f5",
+      "user_id": "synthetic_dynamic_user",
+      "channel": "voice",
+      "event_type": "scheduled_reminder",
+      "content": "提醒您，现在该喝水了。",
+      "status": "delivered",
+      "created_at": 1786724997.4796193,
+      "delivered_at": 1786724997.4903922,
+      "error": null
+    },
+    {
+      "id": "fa375a762d5143e89d68c9c5e0e8c986",
+      "user_id": "synthetic_dynamic_user",
+      "channel": "voice",
+      "event_type": "capability_created",
+      "content": "您刚才需要的主动语音提醒功能已经创建好了，不用重启，现在就可以使用。",
+      "status": "delivered",
+      "created_at": 1786724995.4141793,
+      "delivered_at": 1786724995.4221811,
+      "error": null
+    }
+  ]
+}

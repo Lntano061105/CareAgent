@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-08-15T22:34:40+08:00",
+  "synthetic_data": true,
+  "prompt": "晚上7点钟提醒我下楼散步",
+  "answer": "我已经帮您记下了晚上7点下楼散步，但主动提醒功能暂时没能安排成功。这个情况已经记录下来了。",
+  "intent": "reminder",
+  "total_elapsed_ms": 66276.03,
+  "capability_job_elapsed_ms": 64294.89,
+  "conversation_model": {
+    "name": "qwen3.7-flash",
+    "thinking_mode": "disabled",
+    "calls": [
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 1192.29,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 994.15,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 1185.23,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "grounded_response_polish",
+        "elapsed_ms": 719.14,
+        "returned": true
+      }
+    ]
+  },
+  "skill_model": {
+    "name": "deepseek-v4-flash",
+    "thinking_mode": "enabled",
+    "json_mode": true,
+    "calls": [
+      {
+        "role": "skill",
+        "purpose": "semantic_contract_quality_review",
+        "elapsed_ms": 62078.28,
+        "returned": false
+      }
+    ],
+    "invoked": true,
+    "reason": "the fixed seed contract is tested, then the independent skill model critiques the evidence and may propose a constrained revision"
+  },
+  "job": {
+    "id": "90edb95b06a548d6b096e04a6e20e94a",
+    "user_id": "scheduled_task_user",
+    "requirement": "晚上7点钟提醒我下楼散步",
+    "capability_name": "active_health_reminder",
+    "template_name": "scheduled_voice_notification",
+    "status": "failed",
+    "error": "技能语义测试或模型质量审查未通过：",
+    "created_at": 1786804415.6892529,
+    "completed_at": 1786804479.9841423,
+    "config": {
+      "initial_event": {
+        "user_id": "scheduled_task_user",
+        "reminder_id": "a6b4c7fe4f874eb185c42aaf1dde176b",
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "base_time": 1786804414.4701698,
+        "raw_request": "晚上7点钟提醒我下楼散步"
+      }
+    }
+  },
+  "build_events": [
+    {
+      "id": "136d8da55f6c4296bf9820fcf11a37f9",
+      "job_id": "90edb95b06a548d6b096e04a6e20e94a",
+      "stage": "semantic_contract_candidate",
+      "status": "completed",
+      "created_at": 1786804415.7172587,
+      "detail": {
+        "schema_version": 2,
+        "title": "生活提醒",
+        "test_count": 2
+      }
+    },
+    {
+      "id": "e7de8d4e021048be9286c0d700f08d22",
+      "job_id": "90edb95b06a548d6b096e04a6e20e94a",
+      "stage": "semantic_contract_test",
+      "status": "failed",
+      "created_at": 1786804479.9809961,
+      "detail": {
+        "error": "技能语义测试或模型质量审查未通过："
+      }
+    }
+  ],
+  "evidence": {
+    "status": "recorded",
+    "id": "a6b4c7fe4f874eb185c42aaf1dde176b",
+    "title": "下楼散步",
+    "schedule": "晚上7点",
+    "time_expression": "晚上7点钟",
+    "interpretation_source": "dialogue_model_semantic_contract",
+    "confidence": 0.95,
+    "delivery": "failed",
+    "capability_job_id": "90edb95b06a548d6b096e04a6e20e94a",
+    "notification_mode": "voice",
+    "capability_job_status": "failed",
+    "delivery_error": "技能语义测试或模型质量审查未通过："
+  },
+  "scheduled_time": null,
+  "scheduled_events": [],
+  "reminders": [
+    {
+      "id": "a6b4c7fe4f874eb185c42aaf1dde176b",
+      "user_id": "scheduled_task_user",
+      "title": "下楼散步",
+      "schedule": "晚上7点",
+      "reminder_type": "health",
+      "note": "原始时间表达：晚上7点钟",
+      "status": "active",
+      "created_at": 1786804415.68538
+    }
+  ],
+  "active_capabilities_before": [],
+  "active_capabilities_after": [],
+  "voice_events": [
+    "您刚才需要的新功能没有创建成功：技能语义测试或模型质量审查未通过：。我已经保留了失败记录。"
+  ],
+  "failures": [
+    "scheduled-task capability did not reach completed state",
+    "reminder was not scheduled after capability creation",
+    "scheduled event was not persisted",
+    "skill-model quality review was not recorded"
+  ]
+}

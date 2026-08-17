@@ -1,0 +1,388 @@
+{
+  "generated_at": "2026-08-16T17:40:24+08:00",
+  "synthetic_data": true,
+  "real_model_requests_authorized_for_this_evaluation": true,
+  "secret_values_included": false,
+  "summary": {
+    "total": 1,
+    "fully_passed": 1,
+    "fully_passed_rate": 1.0,
+    "creation_completed": 1,
+    "creation_completed_rate": 1.0,
+    "post_creation_smoke_total": 1,
+    "post_creation_smoke_passed": 1,
+    "post_creation_smoke_passed_rate": 1.0,
+    "workflow_total": 1,
+    "recovered_after_candidate_revision": 0,
+    "invalid_candidate_activated": 0,
+    "error_promotion_rate": 0.0,
+    "latency_ms": {
+      "min": 136432.28,
+      "median": 136432.28,
+      "p95": 136432.28,
+      "max": 136432.28
+    },
+    "skill_model_fallback_count": 0
+  },
+  "results": [
+    {
+      "id": "W19",
+      "kind": "workflow",
+      "prompt": "请新增一个养花记录功能，能逐条保存浇水换盆这些小事，也能查看历史。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 136432.28,
+      "answer": "您需要的“养花记录”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "ff432a5937ff4c33a69a98d414f0be77",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_6794af33226e",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "823aba91872945a2ac872c969a53fc3f",
+          "job_id": "ff432a5937ff4c33a69a98d414f0be77",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786873088.1238968,
+          "detail": {
+            "requirement": "请新增一个养花记录功能，能逐条保存浇水换盆这些小事，也能查看历史。"
+          }
+        },
+        {
+          "id": "58dcaf65b90246b78d995e091dcacf44",
+          "job_id": "ff432a5937ff4c33a69a98d414f0be77",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786873088.1274433,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "a04bfac2dbed4042a52a76de44350fec",
+          "job_id": "ff432a5937ff4c33a69a98d414f0be77",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786873190.3532596,
+          "detail": {
+            "attempt": 1,
+            "title": "养花记录",
+            "workflow": {
+              "schema_version": 1,
+              "title": "养花记录",
+              "description": "保存浇水、换盆等日常花事，并随时回看历史记录",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "record_flower_care_event",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "浇水",
+                      "换盆",
+                      "施肥",
+                      "松土",
+                      "修剪",
+                      "喷药",
+                      "除虫",
+                      "养花"
+                    ],
+                    "not_contains": [
+                      "查看",
+                      "看看",
+                      "查一下",
+                      "查查",
+                      "查询",
+                      "历史",
+                      "以前",
+                      "浇水记录",
+                      "养花记录",
+                      "换盆记录"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.increment",
+                      "namespace": "flower_care",
+                      "key": "count",
+                      "amount": 1,
+                      "save_as": "count"
+                    },
+                    {
+                      "op": "state.append",
+                      "namespace": "flower_care",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 50
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好嘞，已经帮您记下了。这是您第{count}条花事记录，您照顾花花草草辛苦了。"
+                    }
+                  ]
+                },
+                {
+                  "action": "view_flower_care_history",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "查看",
+                      "看看",
+                      "查一下",
+                      "查查",
+                      "查询",
+                      "历史",
+                      "以前",
+                      "记录"
+                    ],
+                    "not_contains": []
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "flower_care",
+                      "key": "entries",
+                      "save_as": "entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "这些都是您记下的花事：{entries}。如果想再补记什么，随时告诉我就好。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "3cd8ed2435fd46228502b1e77a3dc4c4",
+          "job_id": "ff432a5937ff4c33a69a98d414f0be77",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786873190.3587897,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "record_flower_care_event",
+                "status": "passed"
+              },
+              {
+                "action": "view_flower_care_history",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "e5f978f796be420f8898d0ff2fae20da",
+          "job_id": "ff432a5937ff4c33a69a98d414f0be77",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786873190.362005,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "70c474cf8a56401888c49a07375e8ac1",
+          "job_id": "ff432a5937ff4c33a69a98d414f0be77",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786873222.8827481,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": true,
+            "blocking": false,
+            "issues": [
+              "“记录”一词单独出现时（如“我要记录”）会触发历史查询，建议将“记录”从查看路由的 contains_any 中移除，或改为“看记录/查记录”等组合。",
+              "记录路由未包含“记录一下”“记下来”等口语触发，建议补充，并注意与“养花记录”等历史表达区分。"
+            ],
+            "revision_feedback": "下一轮合成时：1) 查看路由不要把裸“记录”当作历史触发词，建议用“看记录/查记录/历史”等；2) 记录路由可增加“记录一下”“记下来”等触发，并在缺少浇水/换盆等具体关键词时追问要记什么；3) 保存时继续使用 raw_request 保留原话。"
+          }
+        },
+        {
+          "id": "fe642c78600b435a9daf46458bd6d815",
+          "job_id": "ff432a5937ff4c33a69a98d414f0be77",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786873222.886628,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "e7eb71e75a114f92b566059cbff6d240",
+          "job_id": "ff432a5937ff4c33a69a98d414f0be77",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786873222.8954072,
+          "detail": {
+            "capability_name": "skill_6794af33226e",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "记下养花记录：今天给兰花换盆了",
+          "assistant": "好嘞，已经帮您记下了。这是您第1条花事记录，您照顾花花草草辛苦了。",
+          "elapsed_ms": 800.5,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "查看以前的养花记录",
+          "assistant": "这些都是您记下的花事：记下养花记录：今天给兰花换盆了。如果想再补记什么，随时告诉我就好。",
+          "elapsed_ms": 766.27,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 771.38
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 741.21
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 102222.25
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 32516.19
+          }
+        ]
+      }
+    }
+  ]
+}

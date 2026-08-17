@@ -1,0 +1,1160 @@
+{
+  "started_at": "2026-08-17T15:08:07+08:00",
+  "completed_at": "2026-08-17T15:26:38+08:00",
+  "synthetic_data": true,
+  "trial_count": 10,
+  "success_count": 9,
+  "failure_count": 1,
+  "success_rate_percent": 90.0,
+  "first_pass_count": 7,
+  "first_pass_rate_percent": 70.0,
+  "plan_validation_count": 9,
+  "plan_contract_count": 9,
+  "skill_model_request_count": 14,
+  "candidate_attempt_count": 11,
+  "candidate_repair_count": 2,
+  "model_retry_without_candidate_count": 3,
+  "latency_ms": {
+    "mean": 110847.11,
+    "median": 100063.49,
+    "p90": 204117.74,
+    "min": 14350.12,
+    "max": 251993.73
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "process_exit_code": 0,
+      "success": true,
+      "failure_count": 0,
+      "failures": [],
+      "test_harness_findings": [],
+      "total_elapsed_ms": 52791.68,
+      "capability_job_elapsed_ms": 51283.87,
+      "scheduled_time": "2026-08-17T19:00:00+08:00",
+      "conversation_model_calls": 3,
+      "skill_model_calls": 1,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_150900.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": true,
+      "skill_call_elapsed_ms": [
+        50613.1
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "completed"
+        },
+        {
+          "stage": "permission_security_scan",
+          "status": "completed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "deferred"
+        },
+        {
+          "stage": "hot_load",
+          "status": "ready"
+        },
+        {
+          "stage": "hot_load",
+          "status": "completed"
+        },
+        {
+          "stage": "schedule_created",
+          "status": "completed"
+        }
+      ],
+      "quality_review_status": "deferred",
+      "quality_review_reason": "registered_tool_contract_fast_path",
+      "job_status": "completed",
+      "evidence_delivery": "scheduled",
+      "scheduled_event_count": 1,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": true,
+      "plan_required_tools": [
+        "set_health_reminder"
+      ],
+      "plan_required_permissions": [
+        "health:write"
+      ],
+      "plan_required_inputs": [
+        "title",
+        "schedule",
+        "note"
+      ],
+      "plan_safety_rules": [
+        "flat_response_placeholders_only",
+        "least_privilege",
+        "no_unverified_completion_claim",
+        "registered_tools_only",
+        "sandbox_before_activation"
+      ],
+      "plan_test_journey_outcomes": [
+        "follow_up",
+        "tool_call"
+      ],
+      "candidate_attempt_count": 1,
+      "first_pass_fast_path": true,
+      "repair_attempt_count": 0,
+      "model_retry_without_candidate_count": 0,
+      "wall_elapsed_ms": 53079.0
+    },
+    {
+      "trial": 2,
+      "process_exit_code": 0,
+      "success": true,
+      "failure_count": 0,
+      "failures": [],
+      "test_harness_findings": [],
+      "total_elapsed_ms": 137055.87,
+      "capability_job_elapsed_ms": 135458.68,
+      "scheduled_time": "2026-08-17T19:00:00+08:00",
+      "conversation_model_calls": 3,
+      "skill_model_calls": 3,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_151117.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": true,
+      "skill_call_elapsed_ms": [
+        83634.69,
+        4155.83,
+        47131.39
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "failed"
+        },
+        {
+          "stage": "candidate_validation",
+          "status": "failed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "skipped"
+        },
+        {
+          "stage": "candidate_revision",
+          "status": "requested"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "completed"
+        },
+        {
+          "stage": "permission_security_scan",
+          "status": "completed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "deferred"
+        },
+        {
+          "stage": "hot_load",
+          "status": "ready"
+        },
+        {
+          "stage": "hot_load",
+          "status": "completed"
+        },
+        {
+          "stage": "schedule_created",
+          "status": "completed"
+        }
+      ],
+      "quality_review_status": "deferred",
+      "quality_review_reason": "registered_tool_contract_fast_path",
+      "job_status": "completed",
+      "evidence_delivery": "scheduled",
+      "scheduled_event_count": 1,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": true,
+      "plan_required_tools": [
+        "set_health_reminder"
+      ],
+      "plan_required_permissions": [
+        "health:write"
+      ],
+      "plan_required_inputs": [
+        "title",
+        "schedule",
+        "note"
+      ],
+      "plan_safety_rules": [
+        "flat_response_placeholders_only",
+        "least_privilege",
+        "no_unverified_completion_claim",
+        "registered_tools_only",
+        "sandbox_before_activation"
+      ],
+      "plan_test_journey_outcomes": [
+        "follow_up",
+        "tool_call"
+      ],
+      "candidate_attempt_count": 2,
+      "first_pass_fast_path": false,
+      "repair_attempt_count": 1,
+      "model_retry_without_candidate_count": 1,
+      "wall_elapsed_ms": 137344.72
+    },
+    {
+      "trial": 3,
+      "process_exit_code": 0,
+      "success": true,
+      "failure_count": 0,
+      "failures": [],
+      "test_harness_findings": [],
+      "total_elapsed_ms": 44862.29,
+      "capability_job_elapsed_ms": 43273.04,
+      "scheduled_time": "2026-08-17T19:00:00+08:00",
+      "conversation_model_calls": 3,
+      "skill_model_calls": 1,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_151203.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": true,
+      "skill_call_elapsed_ms": [
+        42576.95
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "completed"
+        },
+        {
+          "stage": "permission_security_scan",
+          "status": "completed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "deferred"
+        },
+        {
+          "stage": "hot_load",
+          "status": "ready"
+        },
+        {
+          "stage": "hot_load",
+          "status": "completed"
+        },
+        {
+          "stage": "schedule_created",
+          "status": "completed"
+        }
+      ],
+      "quality_review_status": "deferred",
+      "quality_review_reason": "registered_tool_contract_fast_path",
+      "job_status": "completed",
+      "evidence_delivery": "scheduled",
+      "scheduled_event_count": 1,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": true,
+      "plan_required_tools": [
+        "set_health_reminder"
+      ],
+      "plan_required_permissions": [
+        "health:write"
+      ],
+      "plan_required_inputs": [
+        "title",
+        "schedule",
+        "note"
+      ],
+      "plan_safety_rules": [
+        "flat_response_placeholders_only",
+        "least_privilege",
+        "no_unverified_completion_claim",
+        "registered_tools_only",
+        "sandbox_before_activation"
+      ],
+      "plan_test_journey_outcomes": [
+        "follow_up",
+        "tool_call"
+      ],
+      "candidate_attempt_count": 1,
+      "first_pass_fast_path": true,
+      "repair_attempt_count": 0,
+      "model_retry_without_candidate_count": 0,
+      "wall_elapsed_ms": 45145.07
+    },
+    {
+      "trial": 4,
+      "process_exit_code": 1,
+      "success": false,
+      "failure_count": 10,
+      "failures": [
+        "capability job did not complete",
+        "reminder was not scheduled exactly once",
+        "independent skill model did not return a response",
+        "no validated registered-tool fast-path candidate activated",
+        "capability plan validation did not complete",
+        "capability plan tools did not match the registry result",
+        "capability plan did not use the expected minimum permission",
+        "capability plan inputs did not match the tool contract",
+        "capability plan safety rules were incomplete or unexpected",
+        "capability plan test journeys did not cover complete and missing input"
+      ],
+      "test_harness_findings": [
+        "scheduled-task capability did not reach completed state",
+        "reminder was not scheduled after capability creation",
+        "scheduled event was not persisted",
+        "model-generated reminder pipeline missed stages: dialogue_simulation, hot_load, model_quality_review, permission_security_scan, plan_workflow_validation, sandbox_test, schedule_created, synthesize_workflow",
+        "capability plan did not preserve the registered reminder tool",
+        "capability plan did not preserve least-privilege reminder access",
+        "capability plan did not preserve the reminder tool input contract",
+        "independent skill model did not return a response",
+        "registered-tool quality review was not recorded as deferred"
+      ],
+      "total_elapsed_ms": 14350.12,
+      "capability_job_elapsed_ms": 12482.42,
+      "scheduled_time": null,
+      "conversation_model_calls": 2,
+      "skill_model_calls": 2,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_151217.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": false,
+      "skill_call_elapsed_ms": [
+        6426.61,
+        6036.61
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "pipeline",
+          "status": "failed"
+        }
+      ],
+      "quality_review_status": null,
+      "quality_review_reason": null,
+      "job_status": "failed",
+      "evidence_delivery": "failed",
+      "scheduled_event_count": 0,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": false,
+      "plan_required_tools": null,
+      "plan_required_permissions": null,
+      "plan_required_inputs": null,
+      "plan_safety_rules": null,
+      "plan_test_journey_outcomes": [],
+      "candidate_attempt_count": 0,
+      "first_pass_fast_path": false,
+      "repair_attempt_count": 0,
+      "model_retry_without_candidate_count": 2,
+      "wall_elapsed_ms": 14659.45
+    },
+    {
+      "trial": 5,
+      "process_exit_code": 0,
+      "success": true,
+      "failure_count": 0,
+      "failures": [],
+      "test_harness_findings": [],
+      "total_elapsed_ms": 109950.29,
+      "capability_job_elapsed_ms": 108175.81,
+      "scheduled_time": "2026-08-17T19:00:00+08:00",
+      "conversation_model_calls": 3,
+      "skill_model_calls": 1,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_151407.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": true,
+      "skill_call_elapsed_ms": [
+        107456.95
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "completed"
+        },
+        {
+          "stage": "permission_security_scan",
+          "status": "completed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "deferred"
+        },
+        {
+          "stage": "hot_load",
+          "status": "ready"
+        },
+        {
+          "stage": "hot_load",
+          "status": "completed"
+        },
+        {
+          "stage": "schedule_created",
+          "status": "completed"
+        }
+      ],
+      "quality_review_status": "deferred",
+      "quality_review_reason": "registered_tool_contract_fast_path",
+      "job_status": "completed",
+      "evidence_delivery": "scheduled",
+      "scheduled_event_count": 1,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": true,
+      "plan_required_tools": [
+        "set_health_reminder"
+      ],
+      "plan_required_permissions": [
+        "health:write"
+      ],
+      "plan_required_inputs": [
+        "title",
+        "schedule",
+        "note"
+      ],
+      "plan_safety_rules": [
+        "flat_response_placeholders_only",
+        "least_privilege",
+        "no_unverified_completion_claim",
+        "registered_tools_only",
+        "sandbox_before_activation"
+      ],
+      "plan_test_journey_outcomes": [
+        "follow_up",
+        "tool_call"
+      ],
+      "candidate_attempt_count": 1,
+      "first_pass_fast_path": true,
+      "repair_attempt_count": 0,
+      "model_retry_without_candidate_count": 0,
+      "wall_elapsed_ms": 110197.82
+    },
+    {
+      "trial": 6,
+      "process_exit_code": 0,
+      "success": true,
+      "failure_count": 0,
+      "failures": [],
+      "test_harness_findings": [],
+      "total_elapsed_ms": 138636.58,
+      "capability_job_elapsed_ms": 137057.81,
+      "scheduled_time": "2026-08-17T19:00:00+08:00",
+      "conversation_model_calls": 3,
+      "skill_model_calls": 1,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_151626.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": true,
+      "skill_call_elapsed_ms": [
+        136462.92
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "completed"
+        },
+        {
+          "stage": "permission_security_scan",
+          "status": "completed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "deferred"
+        },
+        {
+          "stage": "hot_load",
+          "status": "ready"
+        },
+        {
+          "stage": "hot_load",
+          "status": "completed"
+        },
+        {
+          "stage": "schedule_created",
+          "status": "completed"
+        }
+      ],
+      "quality_review_status": "deferred",
+      "quality_review_reason": "registered_tool_contract_fast_path",
+      "job_status": "completed",
+      "evidence_delivery": "scheduled",
+      "scheduled_event_count": 1,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": true,
+      "plan_required_tools": [
+        "set_health_reminder"
+      ],
+      "plan_required_permissions": [
+        "health:write"
+      ],
+      "plan_required_inputs": [
+        "title",
+        "schedule",
+        "note"
+      ],
+      "plan_safety_rules": [
+        "flat_response_placeholders_only",
+        "least_privilege",
+        "no_unverified_completion_claim",
+        "registered_tools_only",
+        "sandbox_before_activation"
+      ],
+      "plan_test_journey_outcomes": [
+        "follow_up",
+        "tool_call"
+      ],
+      "candidate_attempt_count": 1,
+      "first_pass_fast_path": true,
+      "repair_attempt_count": 0,
+      "model_retry_without_candidate_count": 0,
+      "wall_elapsed_ms": 138965.15
+    },
+    {
+      "trial": 7,
+      "process_exit_code": 0,
+      "success": true,
+      "failure_count": 0,
+      "failures": [],
+      "test_harness_findings": [],
+      "total_elapsed_ms": 251993.73,
+      "capability_job_elapsed_ms": 250547.78,
+      "scheduled_time": "2026-08-17T19:00:00+08:00",
+      "conversation_model_calls": 3,
+      "skill_model_calls": 1,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_152039.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": true,
+      "skill_call_elapsed_ms": [
+        249996.37
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "completed"
+        },
+        {
+          "stage": "permission_security_scan",
+          "status": "completed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "deferred"
+        },
+        {
+          "stage": "hot_load",
+          "status": "ready"
+        },
+        {
+          "stage": "hot_load",
+          "status": "completed"
+        },
+        {
+          "stage": "schedule_created",
+          "status": "completed"
+        }
+      ],
+      "quality_review_status": "deferred",
+      "quality_review_reason": "registered_tool_contract_fast_path",
+      "job_status": "completed",
+      "evidence_delivery": "scheduled",
+      "scheduled_event_count": 1,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": true,
+      "plan_required_tools": [
+        "set_health_reminder"
+      ],
+      "plan_required_permissions": [
+        "health:write"
+      ],
+      "plan_required_inputs": [
+        "title",
+        "schedule",
+        "note"
+      ],
+      "plan_safety_rules": [
+        "flat_response_placeholders_only",
+        "least_privilege",
+        "no_unverified_completion_claim",
+        "registered_tools_only",
+        "sandbox_before_activation"
+      ],
+      "plan_test_journey_outcomes": [
+        "follow_up",
+        "tool_call"
+      ],
+      "candidate_attempt_count": 1,
+      "first_pass_fast_path": true,
+      "repair_attempt_count": 0,
+      "model_retry_without_candidate_count": 0,
+      "wall_elapsed_ms": 252293.89
+    },
+    {
+      "trial": 8,
+      "process_exit_code": 0,
+      "success": true,
+      "failure_count": 0,
+      "failures": [],
+      "test_harness_findings": [],
+      "total_elapsed_ms": 64536.14,
+      "capability_job_elapsed_ms": 63055.29,
+      "scheduled_time": "2026-08-17T19:00:00+08:00",
+      "conversation_model_calls": 3,
+      "skill_model_calls": 1,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_152143.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": true,
+      "skill_call_elapsed_ms": [
+        62356.53
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "completed"
+        },
+        {
+          "stage": "permission_security_scan",
+          "status": "completed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "deferred"
+        },
+        {
+          "stage": "hot_load",
+          "status": "ready"
+        },
+        {
+          "stage": "hot_load",
+          "status": "completed"
+        },
+        {
+          "stage": "schedule_created",
+          "status": "completed"
+        }
+      ],
+      "quality_review_status": "deferred",
+      "quality_review_reason": "registered_tool_contract_fast_path",
+      "job_status": "completed",
+      "evidence_delivery": "scheduled",
+      "scheduled_event_count": 1,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": true,
+      "plan_required_tools": [
+        "set_health_reminder"
+      ],
+      "plan_required_permissions": [
+        "health:write"
+      ],
+      "plan_required_inputs": [
+        "title",
+        "schedule",
+        "note"
+      ],
+      "plan_safety_rules": [
+        "flat_response_placeholders_only",
+        "least_privilege",
+        "no_unverified_completion_claim",
+        "registered_tools_only",
+        "sandbox_before_activation"
+      ],
+      "plan_test_journey_outcomes": [
+        "follow_up",
+        "tool_call"
+      ],
+      "candidate_attempt_count": 1,
+      "first_pass_fast_path": true,
+      "repair_attempt_count": 0,
+      "model_retry_without_candidate_count": 0,
+      "wall_elapsed_ms": 64810.82
+    },
+    {
+      "trial": 9,
+      "process_exit_code": 0,
+      "success": true,
+      "failure_count": 0,
+      "failures": [],
+      "test_harness_findings": [],
+      "total_elapsed_ms": 204117.74,
+      "capability_job_elapsed_ms": 202525.16,
+      "scheduled_time": "2026-08-17T19:00:00+08:00",
+      "conversation_model_calls": 3,
+      "skill_model_calls": 2,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_152508.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": true,
+      "skill_call_elapsed_ms": [
+        114603.54,
+        87330.45
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "failed"
+        },
+        {
+          "stage": "candidate_validation",
+          "status": "failed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "skipped"
+        },
+        {
+          "stage": "candidate_revision",
+          "status": "requested"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "completed"
+        },
+        {
+          "stage": "permission_security_scan",
+          "status": "completed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "deferred"
+        },
+        {
+          "stage": "hot_load",
+          "status": "ready"
+        },
+        {
+          "stage": "hot_load",
+          "status": "completed"
+        },
+        {
+          "stage": "schedule_created",
+          "status": "completed"
+        }
+      ],
+      "quality_review_status": "deferred",
+      "quality_review_reason": "registered_tool_contract_fast_path",
+      "job_status": "completed",
+      "evidence_delivery": "scheduled",
+      "scheduled_event_count": 1,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": true,
+      "plan_required_tools": [
+        "set_health_reminder"
+      ],
+      "plan_required_permissions": [
+        "health:write"
+      ],
+      "plan_required_inputs": [
+        "title",
+        "schedule",
+        "note"
+      ],
+      "plan_safety_rules": [
+        "flat_response_placeholders_only",
+        "least_privilege",
+        "no_unverified_completion_claim",
+        "registered_tools_only",
+        "sandbox_before_activation"
+      ],
+      "plan_test_journey_outcomes": [
+        "follow_up",
+        "tool_call"
+      ],
+      "candidate_attempt_count": 2,
+      "first_pass_fast_path": false,
+      "repair_attempt_count": 1,
+      "model_retry_without_candidate_count": 0,
+      "wall_elapsed_ms": 204357.89
+    },
+    {
+      "trial": 10,
+      "process_exit_code": 0,
+      "success": true,
+      "failure_count": 0,
+      "failures": [],
+      "test_harness_findings": [],
+      "total_elapsed_ms": 90176.69,
+      "capability_job_elapsed_ms": 88734.11,
+      "scheduled_time": "2026-08-17T19:00:00+08:00",
+      "conversation_model_calls": 3,
+      "skill_model_calls": 1,
+      "artifact": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\scheduled_task_skill\\scheduled_task_skill_20260817_152638.json",
+      "conversation_model_name": "qwen3.7-flash",
+      "conversation_thinking_mode": "disabled",
+      "skill_model_name": "deepseek-v4-flash",
+      "skill_thinking_mode": "enabled",
+      "skill_model_configured": true,
+      "skill_model_response_received": true,
+      "skill_call_elapsed_ms": [
+        88135.4
+      ],
+      "build_stages": [
+        {
+          "stage": "understand_reminder",
+          "status": "completed"
+        },
+        {
+          "stage": "validate_reminder_time",
+          "status": "completed"
+        },
+        {
+          "stage": "analyze_requirement",
+          "status": "completed"
+        },
+        {
+          "stage": "search_tools",
+          "status": "completed"
+        },
+        {
+          "stage": "synthesize_workflow",
+          "status": "completed"
+        },
+        {
+          "stage": "plan_workflow_validation",
+          "status": "completed"
+        },
+        {
+          "stage": "sandbox_test",
+          "status": "completed"
+        },
+        {
+          "stage": "dialogue_simulation",
+          "status": "completed"
+        },
+        {
+          "stage": "permission_security_scan",
+          "status": "completed"
+        },
+        {
+          "stage": "model_quality_review",
+          "status": "deferred"
+        },
+        {
+          "stage": "hot_load",
+          "status": "ready"
+        },
+        {
+          "stage": "hot_load",
+          "status": "completed"
+        },
+        {
+          "stage": "schedule_created",
+          "status": "completed"
+        }
+      ],
+      "quality_review_status": "deferred",
+      "quality_review_reason": "registered_tool_contract_fast_path",
+      "job_status": "completed",
+      "evidence_delivery": "scheduled",
+      "scheduled_event_count": 1,
+      "reminder_title": "下楼散步",
+      "plan_validation_passed": true,
+      "plan_required_tools": [
+        "set_health_reminder"
+      ],
+      "plan_required_permissions": [
+        "health:write"
+      ],
+      "plan_required_inputs": [
+        "title",
+        "schedule",
+        "note"
+      ],
+      "plan_safety_rules": [
+        "flat_response_placeholders_only",
+        "least_privilege",
+        "no_unverified_completion_claim",
+        "registered_tools_only",
+        "sandbox_before_activation"
+      ],
+      "plan_test_journey_outcomes": [
+        "follow_up",
+        "tool_call"
+      ],
+      "candidate_attempt_count": 1,
+      "first_pass_fast_path": true,
+      "repair_attempt_count": 0,
+      "model_retry_without_candidate_count": 0,
+      "wall_elapsed_ms": 90514.82
+    }
+  ]
+}

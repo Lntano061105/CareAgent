@@ -1,0 +1,5539 @@
+{
+  "generated_at": "2026-08-16T17:35:31+08:00",
+  "synthetic_data": true,
+  "real_model_requests_authorized_for_this_evaluation": true,
+  "secret_values_included": false,
+  "summary": {
+    "total": 20,
+    "fully_passed": 20,
+    "fully_passed_rate": 1.0,
+    "creation_completed": 20,
+    "creation_completed_rate": 1.0,
+    "post_creation_smoke_total": 14,
+    "post_creation_smoke_passed": 14,
+    "post_creation_smoke_passed_rate": 1.0,
+    "workflow_total": 10,
+    "recovered_after_candidate_revision": 1,
+    "invalid_candidate_activated": 0,
+    "error_promotion_rate": 0.0,
+    "latency_ms": {
+      "min": 131.46,
+      "median": 22542.33,
+      "p95": 142900.37,
+      "max": 174529.3
+    },
+    "skill_model_fallback_count": 0
+  },
+  "results": [
+    {
+      "id": "R01",
+      "kind": "reminder",
+      "prompt": "五分钟后提醒我喝水",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 11058.67,
+      "answer": "好的，5分钟后喝水已经安排好了。到时间后，我会在这个页面提醒您；当前还没有连接语音播放设备。",
+      "job_id": "9dced5f4bff54c66935e54a3eb9bcfa7",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "active_health_reminder",
+          "template_name": "scheduled_voice_notification",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "2a12bdf8d29949f7945715abe94bdc5b",
+          "job_id": "9dced5f4bff54c66935e54a3eb9bcfa7",
+          "stage": "semantic_contract_candidate",
+          "status": "completed",
+          "created_at": 1786872071.0655417,
+          "detail": {
+            "schema_version": 2,
+            "title": "生活提醒",
+            "test_count": 4
+          }
+        },
+        {
+          "id": "6e1bdb4950d34fd9a5348a92520d74e6",
+          "job_id": "9dced5f4bff54c66935e54a3eb9bcfa7",
+          "stage": "semantic_contract_test",
+          "status": "completed",
+          "created_at": 1786872079.542085,
+          "detail": {
+            "attempt": 1,
+            "cases_tested": 4,
+            "passed": false,
+            "cases": [
+              {
+                "utterance": "晚上7点钟提醒我下楼散步",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "下楼散步",
+                  "time_expression": "晚上7点钟",
+                  "recurrence": "once",
+                  "day": "today",
+                  "period": "evening",
+                  "hour": 19,
+                  "minute": 0
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "下楼散步",
+                  "schedule": "今天晚上7点",
+                  "note": "原始时间表达：晚上7点钟",
+                  "time_expression": "晚上7点钟",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "晚上提醒我散步",
+                "status": "failed",
+                "failures": [
+                  "expected clarification, got matched"
+                ],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "散步",
+                  "time_expression": "晚上",
+                  "recurrence": "once",
+                  "period": "evening"
+                }
+              },
+              {
+                "utterance": "10秒后提醒我喝水",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "喝水",
+                  "time_expression": "10秒后",
+                  "recurrence": "once",
+                  "relative_value": 10,
+                  "relative_unit": "seconds"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "喝水",
+                  "schedule": "10秒后",
+                  "note": "原始时间表达：10秒后",
+                  "time_expression": "10秒后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 0.95
+                }
+              },
+              {
+                "utterance": "5分钟后提醒我吃饭",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "吃饭",
+                  "time_expression": "5分钟后",
+                  "recurrence": "once",
+                  "relative_value": 5,
+                  "relative_unit": "minutes"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "吃饭",
+                  "schedule": "5分钟后",
+                  "note": "原始时间表达：5分钟后",
+                  "time_expression": "5分钟后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              }
+            ],
+            "isolation": "model_candidate_plus_deterministic_validation_no_tool_execution",
+            "experience_advisory": true,
+            "activation_basis": "current_request_validated_with_builtin_execution"
+          }
+        },
+        {
+          "id": "ad76bb260352427b837e8926ebc3e989",
+          "job_id": "9dced5f4bff54c66935e54a3eb9bcfa7",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872079.5462108,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": false,
+            "issues": [],
+            "revision_feedback": "该需求表达清晰，无需澄清，直接匹配并创建提醒是正确且自然的体验。",
+            "revised_contract": null,
+            "ignored_legacy_fields": false
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [],
+      "reminder_titles": [
+        "喝水"
+      ],
+      "scheduled_statuses": [
+        "pending"
+      ],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1133.72
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1253.04
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1118.14
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1158.86
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1148.36
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1407.32
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_expression",
+            "returned": true,
+            "elapsed_ms": 573.09
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "grounded_response_polish",
+            "returned": true,
+            "elapsed_ms": 753.74
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 2372.58
+          }
+        ]
+      }
+    },
+    {
+      "id": "R02",
+      "kind": "reminder",
+      "prompt": "晚上7点钟提醒我下楼散步",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 15772.33,
+      "answer": "好的，今天晚上7点下楼散步已经安排好了。到时间后我会在这个页面提醒您，当前还没有连接语音播放设备。",
+      "job_id": "d4087ed455794f3d90de1a093d5b0f29",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "active_health_reminder",
+          "template_name": "scheduled_voice_notification",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "2b83f7005f4a416bace075d8345fc6d0",
+          "job_id": "d4087ed455794f3d90de1a093d5b0f29",
+          "stage": "semantic_contract_candidate",
+          "status": "completed",
+          "created_at": 1786872082.493203,
+          "detail": {
+            "schema_version": 2,
+            "title": "生活提醒",
+            "test_count": 4
+          }
+        },
+        {
+          "id": "993fd4e82bcf4281b3c21ff97e98561a",
+          "job_id": "d4087ed455794f3d90de1a093d5b0f29",
+          "stage": "semantic_contract_test",
+          "status": "completed",
+          "created_at": 1786872095.1081657,
+          "detail": {
+            "attempt": 1,
+            "cases_tested": 4,
+            "passed": false,
+            "cases": [
+              {
+                "utterance": "晚上7点钟提醒我下楼散步",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "下楼散步",
+                  "time_expression": "晚上7点钟",
+                  "recurrence": "once",
+                  "period": "evening",
+                  "hour": 19,
+                  "minute": 0
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "下楼散步",
+                  "schedule": "晚上7点",
+                  "note": "原始时间表达：晚上7点钟",
+                  "time_expression": "晚上7点钟",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "晚上提醒我散步",
+                "status": "failed",
+                "failures": [
+                  "expected clarification, got matched"
+                ],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "散步",
+                  "time_expression": "晚上",
+                  "recurrence": "once",
+                  "period": "evening"
+                }
+              },
+              {
+                "utterance": "10秒后提醒我喝水",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "喝水",
+                  "time_expression": "10秒后",
+                  "recurrence": "once",
+                  "day": "today",
+                  "period": "none",
+                  "relative_value": 10,
+                  "relative_unit": "seconds"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "喝水",
+                  "schedule": "10秒后",
+                  "note": "原始时间表达：10秒后",
+                  "time_expression": "10秒后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "5分钟后提醒我吃饭",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "吃饭",
+                  "time_expression": "5分钟后",
+                  "recurrence": "once",
+                  "relative_value": 5,
+                  "relative_unit": "minutes"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "吃饭",
+                  "schedule": "5分钟后",
+                  "note": "原始时间表达：5分钟后",
+                  "time_expression": "5分钟后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              }
+            ],
+            "isolation": "model_candidate_plus_deterministic_validation_no_tool_execution",
+            "experience_advisory": true,
+            "activation_basis": "current_request_validated_with_builtin_execution"
+          }
+        },
+        {
+          "id": "c2ed8dad054a42d49fb0c9650cd01439",
+          "job_id": "d4087ed455794f3d90de1a093d5b0f29",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872095.1115227,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": false,
+            "issues": [
+              "当用户说“晚上7点”但当前时间已超过晚上7点时，可主动确认是今天还是明天，避免歧义。"
+            ],
+            "revision_feedback": "整体理解准确，提醒表达自然。建议在时间已过的情况下补充一次轻量确认，提升体贴感，但不影响当前体验通过。",
+            "revised_contract": null,
+            "ignored_legacy_fields": false
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [],
+      "reminder_titles": [
+        "下楼散步"
+      ],
+      "scheduled_statuses": [
+        "pending"
+      ],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1359.95
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1239.22
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1009.57
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1258.02
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1186.52
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1240.88
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_expression",
+            "returned": true,
+            "elapsed_ms": 634.65
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "grounded_response_polish",
+            "returned": true,
+            "elapsed_ms": 1059.04
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 6672.61
+          }
+        ]
+      }
+    },
+    {
+      "id": "R03",
+      "kind": "reminder",
+      "prompt": "明天早上8点提醒我吃早饭",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 14715.08,
+      "answer": "好的，明天早上8点吃早饭已经安排好了。到时间后，我会在这个页面提醒您；当前还没有连接语音播放设备。",
+      "job_id": "461978e6407a4c9a8af4915b57cd65f4",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "active_health_reminder",
+          "template_name": "scheduled_voice_notification",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "80ff2955c0f44c9c81670a7779cfbf51",
+          "job_id": "461978e6407a4c9a8af4915b57cd65f4",
+          "stage": "semantic_contract_candidate",
+          "status": "completed",
+          "created_at": 1786872098.3405583,
+          "detail": {
+            "schema_version": 2,
+            "title": "生活提醒",
+            "test_count": 4
+          }
+        },
+        {
+          "id": "571b0891f1a6417a93517d3ff555bd60",
+          "job_id": "461978e6407a4c9a8af4915b57cd65f4",
+          "stage": "semantic_contract_test",
+          "status": "completed",
+          "created_at": 1786872110.2858284,
+          "detail": {
+            "attempt": 1,
+            "cases_tested": 4,
+            "passed": false,
+            "cases": [
+              {
+                "utterance": "晚上7点钟提醒我下楼散步",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "下楼散步",
+                  "time_expression": "晚上7点钟",
+                  "recurrence": "once",
+                  "period": "evening",
+                  "hour": 19,
+                  "minute": 0
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "下楼散步",
+                  "schedule": "晚上7点",
+                  "note": "原始时间表达：晚上7点钟",
+                  "time_expression": "晚上7点钟",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "晚上提醒我散步",
+                "status": "failed",
+                "failures": [
+                  "expected clarification, got matched"
+                ],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "散步",
+                  "time_expression": "晚上",
+                  "recurrence": "once",
+                  "period": "evening"
+                }
+              },
+              {
+                "utterance": "10秒后提醒我喝水",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "喝水",
+                  "time_expression": "10秒后",
+                  "recurrence": "once",
+                  "day": "today",
+                  "period": "none",
+                  "relative_value": 10,
+                  "relative_unit": "seconds"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "喝水",
+                  "schedule": "10秒后",
+                  "note": "原始时间表达：10秒后",
+                  "time_expression": "10秒后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "5分钟后提醒我吃饭",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "吃饭",
+                  "time_expression": "5分钟后",
+                  "recurrence": "once",
+                  "relative_value": 5,
+                  "relative_unit": "minutes"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "吃饭",
+                  "schedule": "5分钟后",
+                  "note": "原始时间表达：5分钟后",
+                  "time_expression": "5分钟后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              }
+            ],
+            "isolation": "model_candidate_plus_deterministic_validation_no_tool_execution",
+            "experience_advisory": true,
+            "activation_basis": "current_request_validated_with_builtin_execution"
+          }
+        },
+        {
+          "id": "f0a5a40c7c7f40c3bd56f24986c861ae",
+          "job_id": "461978e6407a4c9a8af4915b57cd65f4",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872110.2892156,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": false,
+            "issues": [],
+            "revision_feedback": "",
+            "revised_contract": null,
+            "ignored_legacy_fields": false
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [],
+      "reminder_titles": [
+        "吃早饭"
+      ],
+      "scheduled_statuses": [
+        "pending"
+      ],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1242.86
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1139.47
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1225.64
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1460.55
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1207.68
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1453.24
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_expression",
+            "returned": true,
+            "elapsed_ms": 507.58
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "grounded_response_polish",
+            "returned": true,
+            "elapsed_ms": 894.86
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 5450.62
+          }
+        ]
+      }
+    },
+    {
+      "id": "R04",
+      "kind": "reminder",
+      "prompt": "每天晚上9点提醒我关窗",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 11287.95,
+      "answer": "每天晚上9点关窗已经安排好了。到时间后，我会在这个页面提醒您。当前还没有连接语音播放设备。",
+      "job_id": "1f9d2c9a5ede4b17ad03398b9f6a7c6e",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "active_health_reminder",
+          "template_name": "scheduled_voice_notification",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "0736c1c4b9d94c5d9295d6876545f7b0",
+          "job_id": "1f9d2c9a5ede4b17ad03398b9f6a7c6e",
+          "stage": "semantic_contract_candidate",
+          "status": "completed",
+          "created_at": 1786872113.2845616,
+          "detail": {
+            "schema_version": 2,
+            "title": "生活提醒",
+            "test_count": 4
+          }
+        },
+        {
+          "id": "855518c6709d4ad0875501fbe9c444f6",
+          "job_id": "1f9d2c9a5ede4b17ad03398b9f6a7c6e",
+          "stage": "semantic_contract_test",
+          "status": "completed",
+          "created_at": 1786872121.8366282,
+          "detail": {
+            "attempt": 1,
+            "cases_tested": 4,
+            "passed": false,
+            "cases": [
+              {
+                "utterance": "晚上7点钟提醒我下楼散步",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "下楼散步",
+                  "time_expression": "晚上7点钟",
+                  "recurrence": "once",
+                  "day": "today",
+                  "period": "evening",
+                  "hour": 19,
+                  "minute": 0
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "下楼散步",
+                  "schedule": "今天晚上7点",
+                  "note": "原始时间表达：晚上7点钟",
+                  "time_expression": "晚上7点钟",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "晚上提醒我散步",
+                "status": "failed",
+                "failures": [
+                  "expected clarification, got matched"
+                ],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "散步",
+                  "time_expression": "晚上",
+                  "recurrence": "once",
+                  "period": "evening"
+                }
+              },
+              {
+                "utterance": "10秒后提醒我喝水",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "喝水",
+                  "time_expression": "10秒后",
+                  "recurrence": "once",
+                  "relative_value": 10,
+                  "relative_unit": "seconds"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "喝水",
+                  "schedule": "10秒后",
+                  "note": "原始时间表达：10秒后",
+                  "time_expression": "10秒后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "5分钟后提醒我吃饭",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "吃饭",
+                  "time_expression": "5分钟后",
+                  "recurrence": "once",
+                  "relative_value": 5,
+                  "relative_unit": "minutes"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "吃饭",
+                  "schedule": "5分钟后",
+                  "note": "原始时间表达：5分钟后",
+                  "time_expression": "5分钟后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              }
+            ],
+            "isolation": "model_candidate_plus_deterministic_validation_no_tool_execution",
+            "experience_advisory": true,
+            "activation_basis": "current_request_validated_with_builtin_execution"
+          }
+        },
+        {
+          "id": "def02d002d2b4bfbb79a16c758c9ee22",
+          "job_id": "1f9d2c9a5ede4b17ad03398b9f6a7c6e",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872121.840025,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": false,
+            "issues": [],
+            "revision_feedback": "",
+            "revised_contract": null,
+            "ignored_legacy_fields": false
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [],
+      "reminder_titles": [
+        "关窗"
+      ],
+      "scheduled_statuses": [
+        "pending"
+      ],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1249.27
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1341.71
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1563.98
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1074.54
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1075.32
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1162.12
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_expression",
+            "returned": true,
+            "elapsed_ms": 608.98
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "grounded_response_polish",
+            "returned": true,
+            "elapsed_ms": 783.69
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 2324.07
+          }
+        ]
+      }
+    },
+    {
+      "id": "R05",
+      "kind": "reminder",
+      "prompt": "2小时后提醒我给女儿打电话",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 43916.98,
+      "answer": "好的，2小时后给女儿打电话已经安排好了。到时间后，我会在这个页面提醒您；当前还没有连接语音播放设备。",
+      "job_id": "1ee925a3e4f7415d9fd859c4300dfa08",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "active_health_reminder",
+          "template_name": "scheduled_voice_notification",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "81bb129f7e5343ccb1b26aa5ac006e65",
+          "job_id": "1ee925a3e4f7415d9fd859c4300dfa08",
+          "stage": "semantic_contract_candidate",
+          "status": "completed",
+          "created_at": 1786872131.9125476,
+          "detail": {
+            "schema_version": 2,
+            "title": "生活提醒",
+            "test_count": 4
+          }
+        },
+        {
+          "id": "0e24994016be400f841f450852f28743",
+          "job_id": "1ee925a3e4f7415d9fd859c4300dfa08",
+          "stage": "semantic_contract_test",
+          "status": "completed",
+          "created_at": 1786872165.9004889,
+          "detail": {
+            "attempt": 1,
+            "cases_tested": 4,
+            "passed": false,
+            "cases": [
+              {
+                "utterance": "晚上7点钟提醒我下楼散步",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "下楼散步",
+                  "time_expression": "晚上7点钟",
+                  "recurrence": "once",
+                  "period": "evening",
+                  "hour": 19,
+                  "minute": 0
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "下楼散步",
+                  "schedule": "晚上7点",
+                  "note": "原始时间表达：晚上7点钟",
+                  "time_expression": "晚上7点钟",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "晚上提醒我散步",
+                "status": "failed",
+                "failures": [
+                  "expected clarification, got matched"
+                ],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "散步",
+                  "time_expression": "晚上",
+                  "recurrence": "once",
+                  "period": "evening"
+                }
+              },
+              {
+                "utterance": "10秒后提醒我喝水",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "喝水",
+                  "time_expression": "10秒后",
+                  "recurrence": "once",
+                  "relative_value": 10,
+                  "relative_unit": "seconds"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "喝水",
+                  "schedule": "10秒后",
+                  "note": "原始时间表达：10秒后",
+                  "time_expression": "10秒后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "5分钟后提醒我吃饭",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "吃饭",
+                  "time_expression": "5分钟后",
+                  "recurrence": "once",
+                  "relative_value": 5,
+                  "relative_unit": "minutes"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "吃饭",
+                  "schedule": "5分钟后",
+                  "note": "原始时间表达：5分钟后",
+                  "time_expression": "5分钟后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              }
+            ],
+            "isolation": "model_candidate_plus_deterministic_validation_no_tool_execution",
+            "experience_advisory": true,
+            "activation_basis": "current_request_validated_with_builtin_execution"
+          }
+        },
+        {
+          "id": "50cc642cf6f54d5dacfd2ddf29741486",
+          "job_id": "1ee925a3e4f7415d9fd859c4300dfa08",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872165.9039624,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": false,
+            "issues": [
+              "用户表达清晰且无歧义，技能能正确匹配提醒意图，但匹配后未给出明确的确认反馈，用户无法确认提醒是否已正确设置。"
+            ],
+            "revision_feedback": "在创建提醒后，增加一句自然的口头确认，例如'好的，2小时后提醒你给女儿打电话'。这样既能让用户安心确认，也显得更亲切、有温度。",
+            "revised_contract": null,
+            "ignored_legacy_fields": false
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [],
+      "reminder_titles": [
+        "给女儿打电话"
+      ],
+      "scheduled_statuses": [
+        "pending"
+      ],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 8413.71
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1044.62
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1139.11
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 8226.83
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1140.53
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1348.27
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_expression",
+            "returned": true,
+            "elapsed_ms": 633.59
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "grounded_response_polish",
+            "returned": true,
+            "elapsed_ms": 774.81
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 21080.83
+          }
+        ]
+      }
+    },
+    {
+      "id": "R06",
+      "kind": "reminder",
+      "prompt": "每隔2小时提醒我活动一下",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 13440.0,
+      "answer": "好的，每隔2小时活动一下已经安排好了。到时间后，我会在这个页面提醒您；当前还没有连接语音播放设备。",
+      "job_id": "e290e12c15c24a60b78e0fce4c2e9922",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "active_health_reminder",
+          "template_name": "scheduled_voice_notification",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "010266df4e874d419f29672490fd8e2e",
+          "job_id": "e290e12c15c24a60b78e0fce4c2e9922",
+          "stage": "semantic_contract_candidate",
+          "status": "completed",
+          "created_at": 1786872168.67254,
+          "detail": {
+            "schema_version": 2,
+            "title": "生活提醒",
+            "test_count": 4
+          }
+        },
+        {
+          "id": "2f6242f478ad42d5aa739e3a082896d3",
+          "job_id": "e290e12c15c24a60b78e0fce4c2e9922",
+          "stage": "semantic_contract_test",
+          "status": "completed",
+          "created_at": 1786872179.6051662,
+          "detail": {
+            "attempt": 1,
+            "cases_tested": 4,
+            "passed": false,
+            "cases": [
+              {
+                "utterance": "晚上7点钟提醒我下楼散步",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "下楼散步",
+                  "time_expression": "晚上7点钟",
+                  "recurrence": "once",
+                  "day": "today",
+                  "period": "evening",
+                  "hour": 19,
+                  "minute": 0
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "下楼散步",
+                  "schedule": "今天晚上7点",
+                  "note": "原始时间表达：晚上7点钟",
+                  "time_expression": "晚上7点钟",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "晚上提醒我散步",
+                "status": "failed",
+                "failures": [
+                  "expected clarification, got matched"
+                ],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "散步",
+                  "time_expression": "晚上",
+                  "recurrence": "once",
+                  "period": "evening"
+                }
+              },
+              {
+                "utterance": "10秒后提醒我喝水",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "喝水",
+                  "time_expression": "10秒后",
+                  "recurrence": "once",
+                  "day": "today",
+                  "period": "none",
+                  "relative_value": 10,
+                  "relative_unit": "seconds"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "喝水",
+                  "schedule": "10秒后",
+                  "note": "原始时间表达：10秒后",
+                  "time_expression": "10秒后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 1.0
+                }
+              },
+              {
+                "utterance": "5分钟后提醒我吃饭",
+                "status": "passed",
+                "failures": [],
+                "action": "create_reminder",
+                "slots": {
+                  "title": "吃饭",
+                  "time_expression": "5分钟后",
+                  "recurrence": "once",
+                  "relative_value": 5,
+                  "relative_unit": "minutes"
+                },
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "吃饭",
+                  "schedule": "5分钟后",
+                  "note": "原始时间表达：5分钟后",
+                  "time_expression": "5分钟后",
+                  "interpretation_source": "dialogue_model_semantic_contract",
+                  "confidence": 0.95
+                }
+              }
+            ],
+            "isolation": "model_candidate_plus_deterministic_validation_no_tool_execution",
+            "experience_advisory": true,
+            "activation_basis": "current_request_validated_with_builtin_execution"
+          }
+        },
+        {
+          "id": "ba51bf1bb3a94cdeb181c3b79990a2df",
+          "job_id": "e290e12c15c24a60b78e0fce4c2e9922",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872179.6085706,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": false,
+            "issues": [],
+            "revision_feedback": "",
+            "revised_contract": null,
+            "ignored_legacy_fields": false
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [],
+      "reminder_titles": [
+        "活动一下"
+      ],
+      "scheduled_statuses": [
+        "pending"
+      ],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1081.12
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1263.48
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1095.06
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1347.34
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1187.9
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_semantic_interpretation",
+            "returned": true,
+            "elapsed_ms": 1245.07
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "reminder_expression",
+            "returned": true,
+            "elapsed_ms": 527.03
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "grounded_response_polish",
+            "returned": true,
+            "elapsed_ms": 781.58
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 4785.89
+          }
+        ]
+      }
+    },
+    {
+      "id": "S07",
+      "kind": "checklist",
+      "prompt": "请帮我创建一个出门清单",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 131.46,
+      "answer": "您需要的“出门”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "8b6c1d2f4ac44d4f89d389395d572ee0",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "checklist_db6282b1af4e",
+          "template_name": "conversation_checklist",
+          "version": 1
+        }
+      ],
+      "build_events": [],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "把钥匙加入出门清单",
+          "assistant": "好的，我把“钥匙”加进出门清单了。",
+          "elapsed_ms": 27.53,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "查看出门清单还有什么",
+          "assistant": "出门清单里还有：钥匙。",
+          "elapsed_ms": 21.91,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": []
+      }
+    },
+    {
+      "id": "S08",
+      "kind": "checklist",
+      "prompt": "我想建立复诊资料清单",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 138.18,
+      "answer": "您需要的“复诊资料”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "2fb63847551e446a895d8284ef03a78c",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "checklist_64e01a84e278",
+          "template_name": "conversation_checklist",
+          "version": 1
+        }
+      ],
+      "build_events": [],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "把身份证加入复诊资料清单",
+          "assistant": "好的，我把“身份证”加进复诊资料清单了。",
+          "elapsed_ms": 26.73,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "看看复诊资料清单还有什么",
+          "assistant": "复诊资料清单里还有：身份证。",
+          "elapsed_ms": 22.27,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": []
+      }
+    },
+    {
+      "id": "S09",
+      "kind": "counter",
+      "prompt": "以后请帮我统计每天喝水次数",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 136.29,
+      "answer": "您需要的“喝水”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "f8bb1a0867074a728c883e9e181943a4",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "counter_03d0ac37a217",
+          "template_name": "daily_counter",
+          "version": 1
+        }
+      ],
+      "build_events": [],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "我今天喝了两杯水",
+          "assistant": "好的，这次喝水我记下了，今天一共2次。",
+          "elapsed_ms": 27.96,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "今天喝水多少次",
+          "assistant": "今天的喝水记录是2次。",
+          "elapsed_ms": 24.02,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": []
+      }
+    },
+    {
+      "id": "S10",
+      "kind": "counter",
+      "prompt": "请帮我记录今天散步次数",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 134.77,
+      "answer": "您需要的“散步”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "7f13695639f14e50a3b38c9b6a808a6e",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "counter_6a8f943bfc14",
+          "template_name": "daily_counter",
+          "version": 1
+        }
+      ],
+      "build_events": [],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "我刚散步一次",
+          "assistant": "好的，这次散步我记下了，今天一共1次。",
+          "elapsed_ms": 24.59,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "今天散步几次",
+          "assistant": "今天的散步记录是1次。",
+          "elapsed_ms": 22.12,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": []
+      }
+    },
+    {
+      "id": "W11",
+      "kind": "workflow",
+      "prompt": "请增加一个家庭物品位置功能，能记住东西放在哪里，以后可以问您。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 15536.19,
+      "answer": "您需要的“家庭物品位置记忆”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "45a0b8bf7ead4bc6b25968f1db549f93",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_ddff4f248f17",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "b43570722a3147539dd89dddb204ee9a",
+          "job_id": "45a0b8bf7ead4bc6b25968f1db549f93",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872182.547848,
+          "detail": {
+            "requirement": "请增加一个家庭物品位置功能，能记住东西放在哪里，以后可以问您。"
+          }
+        },
+        {
+          "id": "1a6d8ff90e7c48d188e81ffced9f34fc",
+          "job_id": "45a0b8bf7ead4bc6b25968f1db549f93",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872182.5513275,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cc7f54149b724c188a4307c436c49bab",
+          "job_id": "45a0b8bf7ead4bc6b25968f1db549f93",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872182.5540328,
+          "detail": {
+            "attempt": 1,
+            "title": "家庭物品位置记忆",
+            "workflow": {
+              "schema_version": 1,
+              "title": "家庭物品位置记忆",
+              "description": "记录家庭物品的存放位置，并在之后的对话中查询",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "query_location",
+                  "match": {
+                    "contains_any": [
+                      "放在哪里",
+                      "放在哪",
+                      "在哪儿",
+                      "什么地方"
+                    ]
+                  },
+                  "extractor": "location_query",
+                  "steps": [
+                    {
+                      "op": "state.get",
+                      "namespace": "locations",
+                      "key": "$key",
+                      "save_as": "state_value"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "我记得，{key}放在{state_value}。",
+                      "missing_template": "我还没有记下{key}放在哪里。您告诉我以后，我会替您记住。"
+                    }
+                  ]
+                },
+                {
+                  "action": "store_location",
+                  "match": {
+                    "contains_any": [
+                      "放在",
+                      "放到"
+                    ]
+                  },
+                  "extractor": "key_value_location",
+                  "steps": [
+                    {
+                      "op": "state.put",
+                      "namespace": "locations",
+                      "key": "$key",
+                      "value": "$value"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，我记住了：{key}放在{value}。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "b29ac605aad446ec8f0535fda390974f",
+          "job_id": "45a0b8bf7ead4bc6b25968f1db549f93",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872182.5607429,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "query_location",
+                "status": "passed"
+              },
+              {
+                "action": "store_location",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "acd4bee7cbba4232bb4821300a2e6b01",
+          "job_id": "45a0b8bf7ead4bc6b25968f1db549f93",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872182.5646596,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "c684803c874c42ab8c74d8433b8cd12c",
+          "job_id": "45a0b8bf7ead4bc6b25968f1db549f93",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872196.3102539,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": true,
+            "blocking": false,
+            "issues": [],
+            "revision_feedback": "当前功能已满足核心需求。建议后续优化查询意图的匹配范围，避免“在哪儿”“什么地方”等宽泛词误触发；存储后增加位置确认（如“放在抽屉里对吧？”）以提升陪伴感；并支持“我放在xx了”“记得帮我记一下”等更口语化的说法。以上为非阻断优化建议。"
+          }
+        },
+        {
+          "id": "75acb5af550440338ab070d6b30f873f",
+          "job_id": "45a0b8bf7ead4bc6b25968f1db549f93",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872196.314055,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "8f1a65c2851b448fbb1eb3fd427692c7",
+          "job_id": "45a0b8bf7ead4bc6b25968f1db549f93",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872196.3225327,
+          "detail": {
+            "capability_name": "skill_ddff4f248f17",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "钥匙放在玄关抽屉",
+          "assistant": "好的，我记住了：钥匙放在玄关抽屉。",
+          "elapsed_ms": 849.01,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "钥匙放在哪里",
+          "assistant": "我记得，钥匙放在玄关抽屉。",
+          "elapsed_ms": 853.69,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 815.15
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 831.85
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 13742.42
+          }
+        ]
+      }
+    },
+    {
+      "id": "W12",
+      "kind": "workflow",
+      "prompt": "请增加一个随手记功能，能保存我说的日常小事，以后询问时再告诉我。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 35853.99,
+      "answer": "您需要的“随手记”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "2e459855d365429f92a2c52d5d1c1e4d",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_d4a29d40c705",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "d3e9cc9331f64af28657555af05f543f",
+          "job_id": "2e459855d365429f92a2c52d5d1c1e4d",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872198.3478584,
+          "detail": {
+            "requirement": "请增加一个随手记功能，能保存我说的日常小事，以后询问时再告诉我。"
+          }
+        },
+        {
+          "id": "bf0a7cfac7f242f19efe49481135ae9e",
+          "job_id": "2e459855d365429f92a2c52d5d1c1e4d",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872198.3515708,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "1895005a7f6847c690ed49e01ce9c3a7",
+          "job_id": "2e459855d365429f92a2c52d5d1c1e4d",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872216.6643608,
+          "detail": {
+            "attempt": 1,
+            "title": "随手记",
+            "workflow": {
+              "schema_version": 1,
+              "title": "随手记",
+              "description": "保存您日常说的生活小事，日后询问时再告诉您。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "remember_note",
+                  "match": {
+                    "contains_any": [
+                      "记一下",
+                      "记着",
+                      "帮我记",
+                      "记住",
+                      "备忘",
+                      "记一笔"
+                    ],
+                    "not_contains": [
+                      "记过什么",
+                      "记了什么"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "notes",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 20
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，我帮您记下了：{request}。以后您问我就行。"
+                    }
+                  ]
+                },
+                {
+                  "action": "list_notes",
+                  "match": {
+                    "contains_any": [
+                      "记过什么",
+                      "记了什么",
+                      "有什么备忘",
+                      "我记的",
+                      "你记得吗"
+                    ],
+                    "not_contains": []
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "notes",
+                      "key": "entries",
+                      "save_as": "entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您让我记过这些：{entries}。",
+                      "missing_template": "您还没有让我记过什么呢。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "d06b5da534854b3c9d72385afd3c8f1d",
+          "job_id": "2e459855d365429f92a2c52d5d1c1e4d",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872216.6684017,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "remember_note",
+                "status": "passed"
+              },
+              {
+                "action": "list_notes",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "e75b004f5421480eba451eb01946b048",
+          "job_id": "2e459855d365429f92a2c52d5d1c1e4d",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872216.6720312,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "2178e671160645a18b004ed0285d2deb",
+          "job_id": "2e459855d365429f92a2c52d5d1c1e4d",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872232.5546505,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": true,
+            "blocking": false,
+            "issues": [
+              "查询触发短语过窄，建议增加'我之前说过什么''我让你记什么了''查一下备忘'等说法；同时'你记得吗'过于宽泛，容易误触发，建议改成更明确的表述或增加限定词。",
+              "保存内容直接使用raw_request会包含'记一下'等口语前缀，回复时也会原样回显，略显生硬；建议存储和回复时去掉这些前缀（但不要改用位置提取器）。",
+              "最多保存20条可能静默覆盖旧记录，建议在接近上限时提醒用户，或明确说明覆盖策略。"
+            ],
+            "revision_feedback": "整体功能已满足随手记的核心保存和查询需求。建议优化查询触发短语的覆盖度和精确度，避免'你记得吗'这类宽泛表达；同时改善保存内容的呈现，去掉'记一下'等前缀，让回复更自然；另外可考虑记录条数上限的提示策略。"
+          }
+        },
+        {
+          "id": "81fd49d665b94791b8f9b9706acf68e7",
+          "job_id": "2e459855d365429f92a2c52d5d1c1e4d",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872232.5587184,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "e0b1f44f1d854854905175c61760c05c",
+          "job_id": "2e459855d365429f92a2c52d5d1c1e4d",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872232.571067,
+          "detail": {
+            "capability_name": "skill_d4a29d40c705",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "请记一下，我今天给阳台的花浇水了",
+          "assistant": "好的，我帮您记下了：请记一下，我今天给阳台的花浇水了。以后您问我就行。",
+          "elapsed_ms": 758.23,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "告诉我之前记的日常小事",
+          "assistant": "您让我记过这些：请记一下，我今天给阳台的花浇水了。",
+          "elapsed_ms": 798.52,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 729.23
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 772.83
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 18309.24
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 15879.25
+          }
+        ]
+      }
+    },
+    {
+      "id": "W13",
+      "kind": "workflow",
+      "prompt": "请创建一个访客留言功能，能逐条记住谁来过和留下的话，也能以后一起查看。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 86804.13,
+      "answer": "您需要的“访客留言”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "74c3a026cff549fd8ad794f715539191",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_0dff4d05e222",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "0b6ee64fe92a4e66aca0e492ebcdcc10",
+          "job_id": "74c3a026cff549fd8ad794f715539191",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872234.3844173,
+          "detail": {
+            "requirement": "请创建一个访客留言功能，能逐条记住谁来过和留下的话，也能以后一起查看。"
+          }
+        },
+        {
+          "id": "5379c481967348fc8f159924c79a19cf",
+          "job_id": "74c3a026cff549fd8ad794f715539191",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872234.38807,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "cf896af2af7e48c5b4b92b628eb9cc9b",
+          "job_id": "74c3a026cff549fd8ad794f715539191",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872285.2325346,
+          "detail": {
+            "attempt": 1,
+            "title": "访客留言",
+            "workflow": {
+              "schema_version": 1,
+              "title": "访客留言",
+              "description": "逐条记下访客是谁和留下的话，以后可以一起翻看。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "record_guest_message",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "来过",
+                      "留言"
+                    ],
+                    "not_contains": [
+                      "看",
+                      "查",
+                      "谁",
+                      "哪些",
+                      "什么",
+                      "访客留言"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "guestbook",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 20
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，我帮您记下来了。您说的访客和留言，我已经收好啦。"
+                    }
+                  ]
+                },
+                {
+                  "action": "list_guest_messages",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "看",
+                      "查",
+                      "谁",
+                      "哪些",
+                      "什么",
+                      "访客留言"
+                    ],
+                    "not_contains": []
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "guestbook",
+                      "key": "entries",
+                      "save_as": "entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "我帮您把访客留言翻出来了：\n{entries}",
+                      "missing_template": "还没有访客留言，等第一位客人来吧。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "72f5fdb9e53f4358918259fab24c7027",
+          "job_id": "74c3a026cff549fd8ad794f715539191",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872285.2374077,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "record_guest_message",
+                "status": "passed"
+              },
+              {
+                "action": "list_guest_messages",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "93214e69a51a4522b97f8f3746bae6eb",
+          "job_id": "74c3a026cff549fd8ad794f715539191",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872285.2409215,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "beb8ccca0c9340c99c16d97e039225f9",
+          "job_id": "74c3a026cff549fd8ad794f715539191",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872319.3649485,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": false,
+            "blocking": false,
+            "issues": [
+              "record路由的not_contains包含'访客留言'，导致'记录访客留言'这类明确要保存的说法会被list路由误判为查询，造成核心保存动作失败。",
+              "record路由的not_contains包含'看'，导致'我来看你，留言...'等常见口语无法命中记录，而被list路由抢占。",
+              "record路由的not_contains包含'谁'，导致'记一下谁来过'这类记录意图无法保存，反而触发list路由显示列表。"
+            ],
+            "revision_feedback": "请调整record路由的匹配条件：1) 将'访客留言'从not_contains中移除，并增加'记录/记一下'作为record触发词，使'记录访客留言'能进入保存；2) 将'看'从not_contains改为更明确的'查看/看看/查询'，避免'我来看你'这类记录被误判；3) 将'谁'从not_contains中移除，但list路由仍可匹配'谁'，同时通过'记一下'这类词让record路由优先。建议record路由优先匹配'记录/记/留言/来过'，list路由匹配'查/查询/列表/看看'等显式查询意图，而非简单用not_contains排除。"
+          }
+        },
+        {
+          "id": "b5b7769114e74b64ba696f89fe916e2f",
+          "job_id": "74c3a026cff549fd8ad794f715539191",
+          "stage": "model_quality_advisory",
+          "status": "completed",
+          "created_at": 1786872319.368743,
+          "detail": {
+            "attempt": 1,
+            "issues": [
+              "record路由的not_contains包含'访客留言'，导致'记录访客留言'这类明确要保存的说法会被list路由误判为查询，造成核心保存动作失败。",
+              "record路由的not_contains包含'看'，导致'我来看你，留言...'等常见口语无法命中记录，而被list路由抢占。",
+              "record路由的not_contains包含'谁'，导致'记一下谁来过'这类记录意图无法保存，反而触发list路由显示列表。"
+            ],
+            "revision_feedback": "请调整record路由的匹配条件：1) 将'访客留言'从not_contains中移除，并增加'记录/记一下'作为record触发词，使'记录访客留言'能进入保存；2) 将'看'从not_contains改为更明确的'查看/看看/查询'，避免'我来看你'这类记录被误判；3) 将'谁'从not_contains中移除，但list路由仍可匹配'谁'，同时通过'记一下'这类词让record路由优先。建议record路由优先匹配'记录/记/留言/来过'，list路由匹配'查/查询/列表/看看'等显式查询意图，而非简单用not_contains排除。",
+            "activation_basis": "schema_sandbox_permission_passed_with_experience_advisory"
+          }
+        },
+        {
+          "id": "6c0d783151eb46628c9958f7c0f5ff59",
+          "job_id": "74c3a026cff549fd8ad794f715539191",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872319.3715398,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "c869e5a0b1f849a5830595e70081f2d6",
+          "job_id": "74c3a026cff549fd8ad794f715539191",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872319.3838544,
+          "detail": {
+            "capability_name": "skill_0dff4d05e222",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "记一下，王阿姨来过，说周末再来看我",
+          "assistant": "好的，我帮您记下来了。您说的访客和留言，我已经收好啦。",
+          "elapsed_ms": 932.59,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "看看之前的访客留言",
+          "assistant": "我帮您把访客留言翻出来了：\n记一下，王阿姨来过，说周末再来看我",
+          "elapsed_ms": 798.65,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 905.71
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 777.09
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 50841.29
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 34120.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "W14",
+      "kind": "workflow",
+      "prompt": "请新增一个家庭约定功能，可以保存家里商量好的小约定，并在我询问时列出来。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 142900.37,
+      "answer": "您需要的“家庭约定记录与查询”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_fb015377aa74",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "0d354153874147719e244956b3f9179a",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872321.4078789,
+          "detail": {
+            "requirement": "请新增一个家庭约定功能，可以保存家里商量好的小约定，并在我询问时列出来。"
+          }
+        },
+        {
+          "id": "c8be746b34a64984ada9971a96f904db",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872321.4113212,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "61e8868f72b349388f747196c85851a3",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872351.2931445,
+          "detail": {
+            "attempt": 1,
+            "title": "家庭约定记录与查询",
+            "workflow": {
+              "schema_version": 1,
+              "title": "家庭约定记录与查询",
+              "description": "帮您把家人商量好的小约定记下来，想确认时随时列出来",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "save_family_agreement",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "约定",
+                      "商量好",
+                      "说好",
+                      "以后"
+                    ],
+                    "not_contains": [
+                      "有哪些",
+                      "什么约定",
+                      "列出",
+                      "有什么",
+                      "都有哪些"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "family_agreements",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 20
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，您家的约定“{request}”我记下了。"
+                    }
+                  ]
+                },
+                {
+                  "action": "list_family_agreements",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "有哪些约定",
+                      "有什么约定",
+                      "什么约定",
+                      "列出约定",
+                      "都有哪些约定"
+                    ],
+                    "not_contains": []
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "family_agreements",
+                      "key": "entries",
+                      "save_as": "agreements"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您家商量好的约定有：{agreements}",
+                      "missing_template": "目前还没有记录家庭约定。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "469aa61f47ad4868a271ad8ff42eec4e",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872351.2982736,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "save_family_agreement",
+                "status": "passed"
+              },
+              {
+                "action": "list_family_agreements",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "92ddaf3af1c44c1da3c3723ab5aa3cdc",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872351.3015645,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "f8a2689f355f4b4eb4947047cc56de94",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872398.6581206,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": false,
+            "blocking": true,
+            "issues": [
+              "“我们约定了什么”“我们的约定是什么”等常见询问会被 save_family_agreement 误判为保存：因为保存路由只要求包含“约定”，且 not_contains 未排除疑问词“什么/是什么/哪些”。这会导致用户明明在查询，反而被记成一条约定，核心查询功能受影响。",
+              "建议在 list_family_agreements 的 contains_any 中增加“约定了什么”“约定是什么”等说法，并在 save_family_agreement 的 not_contains 中增加“什么/是什么/哪些”等疑问词，避免疑问句进入保存动作。",
+              "另：保存路由用“以后”作为触发词比较宽泛，像“以后再说”也可能被误存为约定，建议进一步收窄或补充排除词。"
+            ],
+            "revision_feedback": "请调整匹配规则：查询路由需覆盖“我们约定了什么/我们的约定是什么”这类自然疑问句；保存路由的 not_contains 要排除上述疑问句式，避免把查询当约定保存。“以后”触发词也可收窄，减少误存。其余保存与列表主流程可用，非阻断文案可后续润色。"
+          }
+        },
+        {
+          "id": "49fdb2d2aa474d96bc4749cad95e642c",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "candidate_revision",
+          "status": "requested",
+          "created_at": 1786872398.662524,
+          "detail": {
+            "attempt": 1,
+            "revision_feedback": "请调整匹配规则：查询路由需覆盖“我们约定了什么/我们的约定是什么”这类自然疑问句；保存路由的 not_contains 要排除上述疑问句式，避免把查询当约定保存。“以后”触发词也可收窄，减少误存。其余保存与列表主流程可用，非阻断文案可后续润色。"
+          }
+        },
+        {
+          "id": "a03a78970d004699a2aa44994f1431b5",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872446.0064845,
+          "detail": {
+            "attempt": 2,
+            "title": "家庭约定记录与查询",
+            "workflow": {
+              "schema_version": 1,
+              "title": "家庭约定记录与查询",
+              "description": "帮您把家人商量好的小约定记下来，想确认时随时列出来",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "save_family_agreement",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "约定",
+                      "商量好",
+                      "说好"
+                    ],
+                    "not_contains": [
+                      "什么",
+                      "哪些",
+                      "怎么",
+                      "有哪些",
+                      "有什么"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "family_agreements",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 20
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，您家的约定“{request}”我记下了。"
+                    }
+                  ]
+                },
+                {
+                  "action": "list_family_agreements",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "有哪些约定",
+                      "有什么约定",
+                      "什么约定",
+                      "列出约定",
+                      "都有哪些约定",
+                      "约定了什么",
+                      "约定是什么",
+                      "我们约定了什么",
+                      "我们的约定是什么",
+                      "约定什么"
+                    ],
+                    "not_contains": []
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "family_agreements",
+                      "key": "entries",
+                      "save_as": "agreements"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您家商量好的约定有：{agreements}",
+                      "missing_template": "目前还没有记录家庭约定。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "bc594a8a4d6447629c44efc2f1a14043",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872446.011157,
+          "detail": {
+            "attempt": 2,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "save_family_agreement",
+                "status": "passed"
+              },
+              {
+                "action": "list_family_agreements",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "8ac41b9e51034ef88459fe247211aa7e",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872446.0143244,
+          "detail": {
+            "attempt": 2,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "e4c22ff7a42c4c998dc3120c35697f28",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872462.6643548,
+          "detail": {
+            "attempt": 2,
+            "status": "completed",
+            "passed": true,
+            "blocking": false,
+            "issues": [
+              "保存时直接使用raw_request会保留“记一下”等口语前缀，存储内容不够干净，建议在保存前做轻量清理或提示。",
+              "触发短语还可增加，例如“记个约定”、“我们约定”、“家庭约定”等，提高自然说法命中率。",
+              "列表回复文案可以更自然，例如“您家商量好的约定有：...”或“目前家庭约定有：...”，并根据数量调整。"
+            ],
+            "revision_feedback": "建议下一轮合成器：1) 在保存步骤对raw_request做简单前缀剥离（如去掉开头的“记一下/记着/记好”），仅保存约定内容；2) 扩充保存与列出的触发短语，覆盖更多口语表达；3) 优化列表回复，如为空时使用更亲切的语气；4) 确保保存和列出的匹配不冲突（如“约定是什么”同时出现在两个路由时，确保列出优先）。"
+          }
+        },
+        {
+          "id": "88141e09fad6402cb793de905a8ce587",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872462.6680992,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 2
+          }
+        },
+        {
+          "id": "322cdad0073a41a7ad76d8e591f3760e",
+          "job_id": "6ab456dcdcf0440b8fcd44b01e231fcc",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872462.6773667,
+          "detail": {
+            "capability_name": "skill_fb015377aa74",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "记下家庭约定：晚饭后一起散步",
+          "assistant": "好的，您家的约定“记下家庭约定：晚饭后一起散步”我记下了。",
+          "elapsed_ms": 813.17,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "告诉我保存过的家庭约定",
+          "assistant": "您家商量好的约定有：记下家庭约定：晚饭后一起散步",
+          "elapsed_ms": 752.74,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 785.5
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 729.97
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 29878.56
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 47352.96
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 47340.64
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 16646.76
+          }
+        ]
+      }
+    },
+    {
+      "id": "W15",
+      "kind": "workflow",
+      "prompt": "请增加一个开心事记录功能，让我记下每天值得高兴的小事，以后可以回顾。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 90724.2,
+      "answer": "您需要的“开心事记录”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "26d044f7b8e140fb94961199102b0f79",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_fd3d3c6fdd8e",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "fa154e449d8647cf89468ae9703135a2",
+          "job_id": "26d044f7b8e140fb94961199102b0f79",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872464.523854,
+          "detail": {
+            "requirement": "请增加一个开心事记录功能，让我记下每天值得高兴的小事，以后可以回顾。"
+          }
+        },
+        {
+          "id": "f974182aa91c4f5fae13440f62726806",
+          "job_id": "26d044f7b8e140fb94961199102b0f79",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872464.5275106,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "040ac5a9841b44a49dbe61140c1d0ca1",
+          "job_id": "26d044f7b8e140fb94961199102b0f79",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872526.9671464,
+          "detail": {
+            "attempt": 1,
+            "title": "开心事记录",
+            "workflow": {
+              "schema_version": 1,
+              "title": "开心事记录",
+              "description": "记录和回顾每天值得高兴的小事，让美好回忆得以留存。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "record_happy_moment",
+                  "match": {
+                    "contains_any": [
+                      "记一下",
+                      "记下",
+                      "记录",
+                      "记个",
+                      "帮我记",
+                      "写下来"
+                    ],
+                    "not_contains": [
+                      "回顾",
+                      "看看",
+                      "查看",
+                      "有哪些",
+                      "什么"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "happy_moments",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 100
+                    },
+                    {
+                      "op": "state.increment",
+                      "namespace": "happy_moments",
+                      "key": "count",
+                      "amount": 1,
+                      "save_as": "count"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，已记下您说的这件开心事。愿您常怀这份好心情。"
+                    }
+                  ]
+                },
+                {
+                  "action": "review_happy_moments",
+                  "match": {
+                    "contains_any": [
+                      "回顾",
+                      "看看",
+                      "查看",
+                      "有哪些"
+                    ],
+                    "not_contains": [
+                      "记一下",
+                      "记下",
+                      "记个",
+                      "帮我记",
+                      "写下来"
+                    ]
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.get",
+                      "namespace": "happy_moments",
+                      "key": "count",
+                      "save_as": "count"
+                    },
+                    {
+                      "op": "state.get",
+                      "namespace": "happy_moments",
+                      "key": "entries",
+                      "save_as": "entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您共记录了{count}件开心事：{entries}",
+                      "missing_template": "您还没有记录过开心事，现在就可以记一件。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "f0ab1a8bf24b4763a58297ca9672fb22",
+          "job_id": "26d044f7b8e140fb94961199102b0f79",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872526.9719706,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "record_happy_moment",
+                "status": "passed"
+              },
+              {
+                "action": "review_happy_moments",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "dd83e75943a948deb2c4e26655b9877a",
+          "job_id": "26d044f7b8e140fb94961199102b0f79",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872526.975644,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "889d1a3b268b4c45baf9ca2cacbbdbd3",
+          "job_id": "26d044f7b8e140fb94961199102b0f79",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872553.1910472,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": true,
+            "blocking": false,
+            "issues": [],
+            "revision_feedback": "记录和回顾核心路径已覆盖，可直接使用。建议下一轮记录时对raw_request做轻量前缀处理，去掉“记一下/记个/帮我记”等引导词后再保存，使回顾内容更干净自然；回顾回复若条目较多，可逐条编号展示，避免直接输出列表结构，增强陪伴感。"
+          }
+        },
+        {
+          "id": "3897d3b555bc48029f058ab6c3727e05",
+          "job_id": "26d044f7b8e140fb94961199102b0f79",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872553.1947172,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "1c76c0f19f9e4d058023506f41539806",
+          "job_id": "26d044f7b8e140fb94961199102b0f79",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872553.2072966,
+          "detail": {
+            "capability_name": "skill_fd3d3c6fdd8e",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "记一件开心事：今天孙女给我打电话了",
+          "assistant": "好的，已记下您说的这件开心事。愿您常怀这份好心情。",
+          "elapsed_ms": 1178.47,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "让我回顾之前的开心事",
+          "assistant": "您共记录了1件开心事：记一件开心事：今天孙女给我打电话了",
+          "elapsed_ms": 800.79,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 1147.65
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 775.96
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 62436.38
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 26211.47
+          }
+        ]
+      }
+    },
+    {
+      "id": "W16",
+      "kind": "workflow",
+      "prompt": "请开发一个物品借出记录功能，能保存我把什么借给了谁，之后可以查询全部记录。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 29312.33,
+      "answer": "您需要的“物品借出记录”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "cd3629719604476ab2699b1f5dd955dc",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_2f15df9dcae9",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "c9b0e4e309214cf6a14c5adcc4addd58",
+          "job_id": "cd3629719604476ab2699b1f5dd955dc",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872555.439858,
+          "detail": {
+            "requirement": "请开发一个物品借出记录功能，能保存我把什么借给了谁，之后可以查询全部记录。"
+          }
+        },
+        {
+          "id": "fc20c35ac8544272bed1c124f07fa74e",
+          "job_id": "cd3629719604476ab2699b1f5dd955dc",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872555.4433606,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "35e04035921d457b9e3ab3fe63af5960",
+          "job_id": "cd3629719604476ab2699b1f5dd955dc",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872565.9619536,
+          "detail": {
+            "attempt": 1,
+            "title": "物品借出记录",
+            "workflow": {
+              "schema_version": 1,
+              "title": "物品借出记录",
+              "description": "记录您把东西借给了谁，并能随时查看所有借出记录。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "record_lending",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "借给",
+                      "借出",
+                      "借了",
+                      "给谁"
+                    ],
+                    "not_contains": []
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "lending",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 20
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，我帮您记下了：{request}。之后您随时问我，我都能帮您查。"
+                    }
+                  ]
+                },
+                {
+                  "action": "list_lending_records",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "借出记录",
+                      "借给谁了",
+                      "借了什么东西",
+                      "记录有哪些"
+                    ],
+                    "not_contains": []
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "lending",
+                      "key": "entries",
+                      "save_as": "entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您目前的借出记录有：{entries}。如果不是很全，也可以随时告诉我补上。",
+                      "missing_template": "目前还没有借出记录，需要我帮您记下第一笔吗？"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "47cc5d6e3de6422b882f9e238f25c2f7",
+          "job_id": "cd3629719604476ab2699b1f5dd955dc",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872565.969468,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "record_lending",
+                "status": "passed"
+              },
+              {
+                "action": "list_lending_records",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "20f0b1e9e8254bc5855a1670a3e0d4e5",
+          "job_id": "cd3629719604476ab2699b1f5dd955dc",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872565.9725168,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "7d8e4512d436475f96fad8eff2a35317",
+          "job_id": "cd3629719604476ab2699b1f5dd955dc",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872583.1042042,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": true,
+            "blocking": false,
+            "issues": [
+              "查询触发短语未覆盖原始需求中的“查询全部记录”，建议在list_lending_records的contains_any中补充“查询全部记录”“全部借出记录”等常见说法，避免用户按需求原话无法唤起查询。",
+              "记录保存的是raw_request，查询展示时会原样返回，可能带有“记一下”等口语前缀，建议在回复模板中对entries做轻量整理（例如去掉口语前缀）以提升可读性。"
+            ],
+            "revision_feedback": "整体流程完整，记录与查询均可用，回复语气自然。建议重点补充查询触发词，特别是“查询全部记录”这一原需求短语；同时可在展示借出记录时对raw_request做简单清理，让记录更清爽。"
+          }
+        },
+        {
+          "id": "a65c11b41bcf40b8a06f8ea638b28e83",
+          "job_id": "cd3629719604476ab2699b1f5dd955dc",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872583.10821,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "78d297f07c434482801f885ecfc84724",
+          "job_id": "cd3629719604476ab2699b1f5dd955dc",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872583.1170712,
+          "detail": {
+            "capability_name": "skill_2f15df9dcae9",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "记一下，我把雨伞借给了李叔叔",
+          "assistant": "好的，我帮您记下了：记一下，我把雨伞借给了李叔叔。之后您随时问我，我都能帮您查。",
+          "elapsed_ms": 798.08,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "查看之前的物品借出记录",
+          "assistant": "您目前的借出记录有：记一下，我把雨伞借给了李叔叔。如果不是很全，也可以随时告诉我补上。",
+          "elapsed_ms": 742.71,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 773.86
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 718.81
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 10515.42
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 17128.14
+          }
+        ]
+      }
+    },
+    {
+      "id": "W17",
+      "kind": "workflow",
+      "prompt": "请实现一个复诊问题记录功能，平时保存我想咨询医生的问题，复诊前可以一起查看。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 52577.93,
+      "answer": "您需要的“复诊问题记录”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "9a34372e5f474533b1eb854b3a5b064f",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_48f302ef7ba7",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "d14665116a094586be3a38501760e721",
+          "job_id": "9a34372e5f474533b1eb854b3a5b064f",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872584.9558427,
+          "detail": {
+            "requirement": "请实现一个复诊问题记录功能，平时保存我想咨询医生的问题，复诊前可以一起查看。"
+          }
+        },
+        {
+          "id": "d45ce8fb9a614927b6a654536400bde8",
+          "job_id": "9a34372e5f474533b1eb854b3a5b064f",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872584.9593542,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "e4138d7293224e9b97b138db88b66b2b",
+          "job_id": "9a34372e5f474533b1eb854b3a5b064f",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872623.2797847,
+          "detail": {
+            "attempt": 1,
+            "title": "复诊问题记录",
+            "workflow": {
+              "schema_version": 1,
+              "title": "复诊问题记录",
+              "description": "帮您把想咨询医生的问题先存起来，复诊前说一声，我帮您一起翻出来看。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "save_clinic_question",
+                  "match": {
+                    "contains_any": [
+                      "记一下",
+                      "记下",
+                      "存一下",
+                      "别忘了问",
+                      "帮我记",
+                      "记着"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "clinic_questions",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 20
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好嘞，我帮您记下了。复诊前您说一声，我陪您一起看。"
+                    }
+                  ]
+                },
+                {
+                  "action": "list_clinic_questions",
+                  "match": {
+                    "contains_any": [
+                      "看看",
+                      "查看",
+                      "复诊前",
+                      "有哪些",
+                      "列表",
+                      "我的问题",
+                      "我要问的"
+                    ]
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "clinic_questions",
+                      "key": "entries",
+                      "save_as": "questions"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您让我记下的问题都在这里：{questions}。如果还没记过，现在就可以说给我听。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "e1eb07b956664dcd86d1fe60594a2bc6",
+          "job_id": "9a34372e5f474533b1eb854b3a5b064f",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872623.2843266,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "save_clinic_question",
+                "status": "passed"
+              },
+              {
+                "action": "list_clinic_questions",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "9e9c74646ab9485fb882c335e6d760ca",
+          "job_id": "9a34372e5f474533b1eb854b3a5b064f",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872623.2874336,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "6734be75a3444eac949be8d12f276d27",
+          "job_id": "9a34372e5f474533b1eb854b3a5b064f",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872635.3007705,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": true,
+            "blocking": false,
+            "issues": [],
+            "revision_feedback": "整体功能完整，保存和查看动作均可用。建议：1) 保存时可在回复中回显原文，如“我记下了：{原文}”，让用户确认没记错；2) 可考虑用自然语言处理去掉“记一下”等口语前缀，使记录更精简；3) 可增加“有哪些要问的”“我想问什么”等触发词，让唤起更自然；4) 列表为空时的回复已友好，若想更贴心可改成“您还没存过问题，现在可以说‘记一下……’”。这些都属于润色建议，不影响当前可用性。"
+          }
+        },
+        {
+          "id": "14c99e08d94c446296c5a355f29e0f81",
+          "job_id": "9a34372e5f474533b1eb854b3a5b064f",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872635.305347,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "d078449878c446138df6a136e8265c9c",
+          "job_id": "9a34372e5f474533b1eb854b3a5b064f",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872635.3137093,
+          "detail": {
+            "capability_name": "skill_48f302ef7ba7",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "记下一个复诊问题：最近睡觉容易醒",
+          "assistant": "好嘞，我帮您记下了。复诊前您说一声，我陪您一起看。",
+          "elapsed_ms": 1466.82,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "查看我准备的复诊问题",
+          "assistant": "您让我记下的问题都在这里：记下一个复诊问题：最近睡觉容易醒。如果还没记过，现在就可以说给我听。",
+          "elapsed_ms": 692.12,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 1442.58
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 669.06
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 38317.08
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 12010.19
+          }
+        ]
+      }
+    },
+    {
+      "id": "W18",
+      "kind": "workflow",
+      "prompt": "请增加一个老照片故事功能，可以保存我讲的照片故事，以后想听时再列出来。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 57457.16,
+      "answer": "您需要的“老照片故事存档与回听”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "b50e85e0cf4d4b6fb51a1a1a78e1197c",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_ed4990573d90",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "fe821cb3900648a2bff4a5a5b408689b",
+          "job_id": "b50e85e0cf4d4b6fb51a1a1a78e1197c",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872637.7600844,
+          "detail": {
+            "requirement": "请增加一个老照片故事功能，可以保存我讲的照片故事，以后想听时再列出来。"
+          }
+        },
+        {
+          "id": "5691f0e1f19847f29931c50c8e2230fa",
+          "job_id": "b50e85e0cf4d4b6fb51a1a1a78e1197c",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872637.7716131,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bf0580fd77d74f2a818a3851cb156e6d",
+          "job_id": "b50e85e0cf4d4b6fb51a1a1a78e1197c",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872677.517995,
+          "detail": {
+            "attempt": 1,
+            "title": "老照片故事存档与回听",
+            "workflow": {
+              "schema_version": 1,
+              "title": "老照片故事存档与回听",
+              "description": "保存用户讲述的老照片背后的故事，并在用户想听时列出已保存的故事",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "save_photo_story",
+                  "match": {
+                    "contains_all": [
+                      "故事"
+                    ],
+                    "contains_any": [
+                      "保存",
+                      "记一下",
+                      "记住",
+                      "记录",
+                      "存一下",
+                      "照片",
+                      "老照片"
+                    ],
+                    "not_contains": [
+                      "列出",
+                      "听听",
+                      "看看",
+                      "有哪些",
+                      "找找"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "photo_stories",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 20
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好，我把您讲的这段照片故事记下来了。以后您想听的时候，说一声就好。"
+                    }
+                  ]
+                },
+                {
+                  "action": "list_photo_stories",
+                  "match": {
+                    "contains_all": [
+                      "故事"
+                    ],
+                    "contains_any": [
+                      "列出",
+                      "听听",
+                      "看看",
+                      "有哪些",
+                      "找找"
+                    ],
+                    "not_contains": [
+                      "保存",
+                      "记一下",
+                      "记住",
+                      "记录",
+                      "存一下"
+                    ]
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "photo_stories",
+                      "key": "entries",
+                      "save_as": "stories"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您保存过的照片故事有：\n{stories}",
+                      "missing_template": "您还没有保存过照片故事。下次讲的时候，我来帮您记下来。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "e8f40a29ee3946a29d137e146252ba9a",
+          "job_id": "b50e85e0cf4d4b6fb51a1a1a78e1197c",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872677.5218775,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "save_photo_story",
+                "status": "passed"
+              },
+              {
+                "action": "list_photo_stories",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "67fe1ea482084ecf94c463c4670caed4",
+          "job_id": "b50e85e0cf4d4b6fb51a1a1a78e1197c",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872677.5250192,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "0703e81b56a34eafbc5d90c46c4f0a4a",
+          "job_id": "b50e85e0cf4d4b6fb51a1a1a78e1197c",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872693.4376404,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": true,
+            "blocking": false,
+            "issues": [
+              "列表触发词还不够全面，像“听一下”“讲给我听”“重新听”等自然说法可能无法命中。",
+              "当用户同时表达保存和回听意图（如“记一下这个故事，以后想看看”）时，当前两个路由都不会命中，建议增加对混合意图的处理或明确优先级。",
+              "保存时直接使用raw_request，会把“记一下”等口语前缀也存进去，建议在存储前适当清理或提醒。",
+              "列表回复直接拼接所有故事，内容较长时可读性一般，建议添加序号或按时间排序。"
+            ],
+            "revision_feedback": "建议在list_photo_stories的contains_any中增加“听一下”“讲给我听”等短语；为同时含保存和回听意图的请求增加一个路由或调整not_contains条件，例如优先保存并提示可随时回听；保存时若使用raw_request，可先清洗掉常见前缀词；列表模板可改为带编号的换行格式。"
+          }
+        },
+        {
+          "id": "c9e0aaee3535422fb1065ca52c65b950",
+          "job_id": "b50e85e0cf4d4b6fb51a1a1a78e1197c",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872693.440889,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "971bdb31d8aa40f292f6fda514a3fda0",
+          "job_id": "b50e85e0cf4d4b6fb51a1a1a78e1197c",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872693.4497027,
+          "detail": {
+            "capability_name": "skill_ed4990573d90",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "保存一个照片故事：这是我第一次去北京时拍的",
+          "assistant": "好，我把您讲的这段照片故事记下来了。以后您想听的时候，说一声就好。",
+          "elapsed_ms": 836.52,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "告诉我之前保存的照片故事",
+          "assistant": "您保存过的照片故事有：\n保存一个照片故事：这是我第一次去北京时拍的",
+          "elapsed_ms": 865.29,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 811.91
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 841.47
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 39743.27
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 15903.88
+          }
+        ]
+      }
+    },
+    {
+      "id": "W19",
+      "kind": "workflow",
+      "prompt": "请新增一个养花记录功能，能逐条保存浇水换盆这些小事，也能查看历史。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 174529.3,
+      "answer": "您需要的“养花记录”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "057417702b424916a0183b1a5f20248b",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_6794af33226e",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "9d4c38eacbd84666b7ad05b6c6805025",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872695.503847,
+          "detail": {
+            "requirement": "请新增一个养花记录功能，能逐条保存浇水换盆这些小事，也能查看历史。"
+          }
+        },
+        {
+          "id": "5ee0e44a5fd74b2d8bc953b7b64ea8dd",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872695.5074503,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "2fafd9f7021040d388b5d793552ac6c5",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872736.1761997,
+          "detail": {
+            "attempt": 1,
+            "title": "养花记录",
+            "workflow": {
+              "schema_version": 1,
+              "title": "养花记录",
+              "description": "帮助您记下浇水、换盆等养花小事，并能查看历史记录。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "save_plant_care_note",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "浇水",
+                      "换盆",
+                      "施肥",
+                      "修剪",
+                      "松土",
+                      "杀虫",
+                      "记录一下",
+                      "记一下"
+                    ],
+                    "not_contains": [
+                      "历史",
+                      "看看",
+                      "查看",
+                      "有哪些",
+                      "清单",
+                      "列表"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.put",
+                      "namespace": "plant_care",
+                      "key": "last",
+                      "value": "$request"
+                    },
+                    {
+                      "op": "state.append",
+                      "namespace": "plant_care",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 50
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，已记下：{last}。",
+                      "missing_template": "好的，已记下您说的。"
+                    }
+                  ]
+                },
+                {
+                  "action": "list_plant_care_notes",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "历史",
+                      "看看",
+                      "查看",
+                      "有哪些",
+                      "清单",
+                      "记录"
+                    ],
+                    "not_contains": [
+                      "记一下",
+                      "记录一下"
+                    ]
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "plant_care",
+                      "key": "entries",
+                      "save_as": "entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您最近的养花记录有：{entries}",
+                      "missing_template": "您还没有养花记录，可以记下第一条。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "dfe1f423e25547f288089334d4d67b86",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "candidate_validation",
+          "status": "failed",
+          "created_at": 1786872736.180745,
+          "detail": {
+            "attempt": 1,
+            "error": "回复模板包含无效占位符"
+          }
+        },
+        {
+          "id": "2c0a84617ed2416eb95704d80d413da5",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872750.657092,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": false,
+            "blocking": false,
+            "issues": [
+              "验证报告显示回复模板包含无效占位符，需修正模板变量后再交付，否则保存/查看动作虽已定义但可能不可用。请检查 {last} 与 {entries} 是否与步骤输出变量一致。"
+            ],
+            "revision_feedback": "请修正回复模板中的占位符，确保与 state.put/state.list 输出的变量一致。保存模板可改为“好的，已记下：{last}”；列表模板保持“您最近的养花记录有：{entries}”。如果 DSL 不识别大括号变量，请改用合法引用方式。注意不要移除保存与历史查看这两个核心动作。"
+          }
+        },
+        {
+          "id": "ac07cd3a5b934f90a40c783249d2100b",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "candidate_revision",
+          "status": "requested",
+          "created_at": 1786872750.6616259,
+          "detail": {
+            "attempt": 1,
+            "revision_feedback": "请修正回复模板中的占位符，确保与 state.put/state.list 输出的变量一致。保存模板可改为“好的，已记下：{last}”；列表模板保持“您最近的养花记录有：{entries}”。如果 DSL 不识别大括号变量，请改用合法引用方式。注意不要移除保存与历史查看这两个核心动作。"
+          }
+        },
+        {
+          "id": "c9778d2a680747b9b237890643896105",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872769.6133807,
+          "detail": {
+            "attempt": 2,
+            "title": "养花记录",
+            "workflow": {
+              "schema_version": 1,
+              "title": "养花记录",
+              "description": "帮助您记下浇水、换盆等养花小事，并能查看历史记录。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "save_plant_care_note",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "浇水",
+                      "换盆",
+                      "施肥",
+                      "修剪",
+                      "松土",
+                      "杀虫",
+                      "记录一下",
+                      "记一下"
+                    ],
+                    "not_contains": [
+                      "历史",
+                      "看看",
+                      "查看",
+                      "有哪些",
+                      "清单",
+                      "列表"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.put",
+                      "namespace": "plant_care",
+                      "key": "last",
+                      "value": "$request"
+                    },
+                    {
+                      "op": "state.append",
+                      "namespace": "plant_care",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 50
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，已记下：{last}。",
+                      "missing_template": "好的，已记下您说的。"
+                    }
+                  ]
+                },
+                {
+                  "action": "list_plant_care_notes",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "历史",
+                      "看看",
+                      "查看",
+                      "有哪些",
+                      "清单",
+                      "记录"
+                    ],
+                    "not_contains": [
+                      "记一下",
+                      "记录一下"
+                    ]
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "plant_care",
+                      "key": "entries",
+                      "save_as": "entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您最近的养花记录有：{entries}",
+                      "missing_template": "您还没有养花记录，可以记下第一条。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "74b2fd1d7f8e4ac19b69fd25873e97dd",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "candidate_validation",
+          "status": "failed",
+          "created_at": 1786872769.6178539,
+          "detail": {
+            "attempt": 2,
+            "error": "回复模板包含无效占位符"
+          }
+        },
+        {
+          "id": "c4a7311a8ddd4da4a44e0e6dc2ecc686",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872815.7085292,
+          "detail": {
+            "attempt": 2,
+            "status": "completed",
+            "passed": false,
+            "blocking": false,
+            "issues": [
+              "保存路由的回复模板使用了无效占位符 {last}，导致工作流验证失败、保存后无法正常确认。",
+              "路由匹配存在意图重叠：“浇水记录”会被保存路由命中并当作新记录，而不是查询历史；“帮我记录”这类说法也可能被列表路由误判为查历史。"
+            ],
+            "revision_feedback": "请先修复回复模板：不要把 state 的 key 直接当作模板占位符，建议通过 save_as 暴露要回显的原始请求文本，或使用 missing_template 中的通用确认语“好的，已记下您说的。”，避免无效占位符。同时优化路由匹配：给列表路由增加更明确的查询触发词（如“查看/历史/有哪些/看看/列表/清单”），并把“记录”类意图尽量收口到保存路由；若保留“记录”作为列表触发，请调整路由顺序或增加排除条件，避免“浇水记录”被保存成一条新记录。"
+          }
+        },
+        {
+          "id": "af6a91f88a9147bdb27746414be4a969",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "candidate_revision",
+          "status": "requested",
+          "created_at": 1786872815.712013,
+          "detail": {
+            "attempt": 2,
+            "revision_feedback": "请先修复回复模板：不要把 state 的 key 直接当作模板占位符，建议通过 save_as 暴露要回显的原始请求文本，或使用 missing_template 中的通用确认语“好的，已记下您说的。”，避免无效占位符。同时优化路由匹配：给列表路由增加更明确的查询触发词（如“查看/历史/有哪些/看看/列表/清单”），并把“记录”类意图尽量收口到保存路由；若保留“记录”作为列表触发，请调整路由顺序或增加排除条件，避免“浇水记录”被保存成一条新记录。"
+          }
+        },
+        {
+          "id": "43b4ca144b3742b3b943951ac8428a2a",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872856.9855578,
+          "detail": {
+            "attempt": 3,
+            "title": "养花记录",
+            "workflow": {
+              "schema_version": 1,
+              "title": "养花记录",
+              "description": "帮助您记下浇水、换盆等养花小事，并能查看历史记录。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "list_plant_care_notes",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "历史",
+                      "看看",
+                      "查看",
+                      "有哪些",
+                      "列表",
+                      "清单",
+                      "记录"
+                    ],
+                    "not_contains": [
+                      "记录一下",
+                      "记一下"
+                    ]
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.get",
+                      "namespace": "plant_care",
+                      "key": "entries",
+                      "save_as": "entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "您最近的养花记录有：{entries}",
+                      "missing_template": "您还没有养花记录，可以记下第一条。"
+                    }
+                  ]
+                },
+                {
+                  "action": "save_plant_care_note",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "浇水",
+                      "换盆",
+                      "施肥",
+                      "修剪",
+                      "松土",
+                      "杀虫",
+                      "记录一下",
+                      "记一下"
+                    ],
+                    "not_contains": [
+                      "历史",
+                      "看看",
+                      "查看",
+                      "有哪些",
+                      "列表",
+                      "清单"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "plant_care",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 50
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，已记下您说的。",
+                      "missing_template": "好的，已记下您说的。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "4f740dd9d60a4b6db3b547efdefa4a44",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872856.9899535,
+          "detail": {
+            "attempt": 3,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "list_plant_care_notes",
+                "status": "passed"
+              },
+              {
+                "action": "save_plant_care_note",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "bef580560dc8483bb1fd77d1c96c51b8",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872856.9932373,
+          "detail": {
+            "attempt": 3,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "7282fd4496884158bc466a80571bfc71",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872868.2771459,
+          "detail": {
+            "attempt": 3,
+            "status": "completed",
+            "passed": true,
+            "blocking": false,
+            "issues": [],
+            "revision_feedback": "核心功能完整：保存和查询均可用，且沙盒测试通过。建议后续在展示历史时，可对保存的原始表述做轻量清洗（如前缀“记一下”），让列表更干净；但当前不影响使用，故不阻断。"
+          }
+        },
+        {
+          "id": "e117893dc2d24da3b3aed450a615d705",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872868.2809453,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 3
+          }
+        },
+        {
+          "id": "558a295fa3524a5daaf432312a494c15",
+          "job_id": "057417702b424916a0183b1a5f20248b",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872868.2911494,
+          "detail": {
+            "capability_name": "skill_6794af33226e",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [
+        {
+          "stage": "candidate_validation",
+          "detail": {
+            "attempt": 1,
+            "error": "回复模板包含无效占位符"
+          }
+        },
+        {
+          "stage": "candidate_validation",
+          "detail": {
+            "attempt": 2,
+            "error": "回复模板包含无效占位符"
+          }
+        }
+      ],
+      "turns": [
+        {
+          "user": "记下养花记录：今天给兰花换盆了",
+          "assistant": "好的，已记下您说的。",
+          "elapsed_ms": 840.92,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "查看以前的养花记录",
+          "assistant": "您最近的养花记录有：记下养花记录：今天给兰花换盆了",
+          "elapsed_ms": 810.34,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 815.56
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 785.48
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 40665.39
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 14473.01
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 18948.25
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 46087.36
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 41269.76
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 11276.71
+          }
+        ]
+      }
+    },
+    {
+      "id": "W20",
+      "kind": "workflow",
+      "prompt": "请创建一个来电备忘功能，能保存谁打过电话和说了什么，以后可以查询。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 60919.67,
+      "answer": "您需要的“来电备忘”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "5665b91c327b4e3c8ce70e5cca74e8a8",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_73512efad9fb",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "990c94c373c34d8c80e0ec1a5edbfd25",
+          "job_id": "5665b91c327b4e3c8ce70e5cca74e8a8",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786872870.251843,
+          "detail": {
+            "requirement": "请创建一个来电备忘功能，能保存谁打过电话和说了什么，以后可以查询。"
+          }
+        },
+        {
+          "id": "83a690fc747343e482ab780b5dd3ebdd",
+          "job_id": "5665b91c327b4e3c8ce70e5cca74e8a8",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786872870.255342,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "efdf0793d7e645ffa2f5941335400e79",
+          "job_id": "5665b91c327b4e3c8ce70e5cca74e8a8",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786872915.9923844,
+          "detail": {
+            "attempt": 1,
+            "title": "来电备忘",
+            "workflow": {
+              "schema_version": 1,
+              "title": "来电备忘",
+              "description": "帮您记下谁来过电话、说了什么，之后想查随时可以翻看。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "query_call_memo",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "谁打过",
+                      "谁打电话",
+                      "来电记录",
+                      "电话记录",
+                      "说了什么",
+                      "说过什么",
+                      "上次打电话"
+                    ],
+                    "not_contains": []
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "call_memo",
+                      "key": "entries",
+                      "save_as": "call_entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "查到了，您存过的来电备忘有：{call_entries}。想听哪一条，您跟我说一声。",
+                      "missing_template": "您还没存过来电记录，等有电话来我帮您记着。"
+                    }
+                  ]
+                },
+                {
+                  "action": "record_call",
+                  "match": {
+                    "contains_all": [
+                      "电话",
+                      "记"
+                    ],
+                    "contains_any": [],
+                    "not_contains": [
+                      "谁",
+                      "什么",
+                      "吗",
+                      "哪"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "call_memo",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 20
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好，我帮您记住了：{request}。之后问起谁来过电话，我翻给您看。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "bd779a9e90a04304accc410482772612",
+          "job_id": "5665b91c327b4e3c8ce70e5cca74e8a8",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786872915.9962833,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "query_call_memo",
+                "status": "passed"
+              },
+              {
+                "action": "record_call",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "ffe044a347bb4d2689007e478a77c378",
+          "job_id": "5665b91c327b4e3c8ce70e5cca74e8a8",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786872915.9997802,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "4268126d38404c62894ca780a2618a20",
+          "job_id": "5665b91c327b4e3c8ce70e5cca74e8a8",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786872929.3532684,
+          "detail": {
+            "attempt": 1,
+            "status": "unavailable",
+            "passed": true,
+            "issues": [
+              "技能模型未返回可用的质量审查JSON"
+            ],
+            "revision_feedback": ""
+          }
+        },
+        {
+          "id": "fad9e694ad5e49edb5772becc0c5c04c",
+          "job_id": "5665b91c327b4e3c8ce70e5cca74e8a8",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786872929.357836,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "bce0046ef7c94494afaa85dcdd21c562",
+          "job_id": "5665b91c327b4e3c8ce70e5cca74e8a8",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786872929.3671467,
+          "detail": {
+            "capability_name": "skill_73512efad9fb",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "记下来电备忘：女儿说晚上八点再打来",
+          "assistant": "好，我帮您记住了：记下来电备忘：女儿说晚上八点再打来。之后问起谁来过电话，我翻给您看。",
+          "elapsed_ms": 936.29,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "查看之前的来电备忘",
+          "assistant": "查到了，您存过的来电备忘有：记下来电备忘：女儿说晚上八点再打来。想听哪一条，您跟我说一声。",
+          "elapsed_ms": 771.58,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 910.63
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 746.88
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 45733.91
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 13350.1
+          }
+        ]
+      }
+    }
+  ]
+}

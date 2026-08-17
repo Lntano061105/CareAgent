@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-08-15T19:31:51+08:00",
+  "synthetic_data": true,
+  "real_audio_used": false,
+  "source_database": "/media/usb-sda1/SmartCareRobot_Suanneng/test_artifacts/scheduled_reminder_pipeline/scheduled_reminder_test.db",
+  "simulation_database": "/media/usb-sda1/SmartCareRobot_Suanneng/test_artifacts/scheduled_reminder_pipeline/scheduled_reminder_trigger_simulation_20260815_193150.db",
+  "simulated_run_at": "2026-08-15T19:31:51+08:00",
+  "events": [
+    {
+      "id": "9c98c82073514b7dac0dad3b9d249bfe",
+      "user_id": "synthetic_scheduled_walk_user",
+      "capability_name": "active_health_reminder",
+      "source_id": "6806bcb1cef34b978e6feea876f110b0",
+      "run_at": 1786793511.594142,
+      "repeat_seconds": null,
+      "status": "fired",
+      "created_at": 1786793461.4803374,
+      "fired_at": 1786793511.6361852,
+      "error": null,
+      "payload": {
+        "title": "钟下楼散步",
+        "schedule": "晚上7点"
+      }
+    }
+  ],
+  "scheduled_notifications": [
+    {
+      "id": "343e5cdaf19f4a3b808dc94cea73e6b7",
+      "user_id": "synthetic_scheduled_walk_user",
+      "channel": "voice",
+      "event_type": "scheduled_reminder",
+      "content": "提醒您，现在该钟下楼散步了。",
+      "status": "queued",
+      "created_at": 1786793511.634016,
+      "delivered_at": null,
+      "error": null
+    }
+  ],
+  "model_calls": {
+    "ordinary": 0,
+    "skill": 0
+  },
+  "checks": {
+    "copied_one_event": true,
+    "scheduler_fired": true,
+    "event_status_fired": true,
+    "scheduled_notification_created": true,
+    "notification_queued": true,
+    "not_claimed_delivered": true,
+    "skill_model_not_called": true
+  },
+  "failure_count": 0
+}

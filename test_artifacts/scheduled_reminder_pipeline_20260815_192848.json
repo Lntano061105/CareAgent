@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-08-15T19:28:48+08:00",
+  "synthetic_data": true,
+  "real_audio_used": false,
+  "database": "/media/usb-sda1/SmartCareRobot_Suanneng/test_artifacts/scheduled_reminder_pipeline/scheduled_reminder_test.db",
+  "prompt": "??7?????????",
+  "cleanup": {
+    "before": {
+      "active_skill_rows": 0,
+      "test_user_reminders": 0,
+      "test_user_scheduled_events": 0
+    },
+    "deleted_rows": {
+      "capability_state": 0,
+      "capability_usage": 0,
+      "scheduled_events": 0,
+      "capability_jobs": 0,
+      "reminders": 0,
+      "notifications": 0,
+      "dynamic_capabilities": 0
+    },
+    "after": {
+      "active_skill_rows": 0,
+      "test_user_reminders": 0,
+      "test_user_scheduled_events": 0
+    }
+  },
+  "request": {
+    "answer": "我在呢。您可以和我聊聊，也可以让我帮您记血压、血糖、体重、用药和健康提醒。您现在最想说哪件事？",
+    "intent": "general_chat",
+    "risk": "routine",
+    "status": "completed",
+    "elapsed_ms": 56.83,
+    "evidence": []
+  },
+  "pipeline": {
+    "capability_job": null,
+    "build_events": [],
+    "active_capabilities": [],
+    "reminders": [],
+    "scheduled_events": [],
+    "notifications": [],
+    "model_calls": {
+      "conversation": 1,
+      "skill": 0
+    },
+    "seed_template_note": "???????????????????DSL???????????????????????"
+  },
+  "restart": {
+    "active_capabilities": [],
+    "scheduled_events": [],
+    "notifications": [],
+    "model_calls": {
+      "conversation": 0,
+      "skill": 0
+    }
+  },
+  "checks": {
+    "clean_start_no_active_skill": true,
+    "request_completed": true,
+    "intent_is_reminder": false,
+    "tool_succeeded": false,
+    "first_request_started_build": false,
+    "background_build_finished": true,
+    "job_completed": false,
+    "allowlisted_template_used": false,
+    "skill_activated": false,
+    "reminder_persisted": false,
+    "scheduled_event_pending": false,
+    "scheduled_for_19_00": false,
+    "creation_notification_queued": false,
+    "nothing_claimed_as_spoken": true,
+    "hot_loaded_after_restart": false,
+    "event_survived_restart": false,
+    "conversation_model_not_called": false,
+    "skill_model_not_called": true
+  },
+  "failure_count": 13,
+  "known_issue": "???VoiceOutput??????pending???????????????????????????????"
+}

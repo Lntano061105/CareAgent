@@ -1,0 +1,436 @@
+{
+  "generated_at": "2026-08-15T16:06:59+08:00",
+  "synthetic_data": true,
+  "request": "我发现这是一个还没有的功能。我正在后台分析现有工具并尝试生成一个受限工作流；通过测试和安全检查后会立即启用，成功或失败都会用语音告诉您。",
+  "job": {
+    "id": "cf847cd1d0b741b8b9067d12a3dbf0cd",
+    "user_id": "synthetic_skill_user",
+    "requirement": "请增加一个随手记功能，能保存我说的日常小事，以后我询问时再告诉我。",
+    "capability_name": "skill_6fb5a3b68380",
+    "template_name": "declarative_workflow",
+    "status": "completed",
+    "error": null,
+    "created_at": 1786781203.5230558,
+    "completed_at": 1786781219.7140086,
+    "config": {
+      "requirement": "请增加一个随手记功能，能保存我说的日常小事，以后我询问时再告诉我。",
+      "workflow": {
+        "schema_version": 1,
+        "title": "随手记",
+        "description": "保存和查询日常小事记录",
+        "permissions": [
+          "state:read",
+          "state:write"
+        ],
+        "routes": [
+          {
+            "action": "save_note",
+            "match": {
+              "contains_all": [],
+              "contains_any": [
+                "记",
+                "记住",
+                "记一下",
+                "帮记"
+              ],
+              "not_contains": []
+            },
+            "extractor": "raw_request",
+            "steps": [
+              {
+                "op": "state.append",
+                "namespace": "notes",
+                "key": "entries",
+                "value": "$request",
+                "max_items": 100
+              },
+              {
+                "op": "respond",
+                "template": "已记下这件小事。",
+                "missing_template": "保存失败，请重试。"
+              }
+            ]
+          },
+          {
+            "action": "retrieve_notes",
+            "match": {
+              "contains_all": [],
+              "contains_any": [
+                "记过",
+                "记录",
+                "之前记的",
+                "告诉我记的"
+              ],
+              "not_contains": []
+            },
+            "extractor": "none",
+            "steps": [
+              {
+                "op": "state.list",
+                "namespace": "notes",
+                "key": "entries",
+                "save_as": "entries"
+              },
+              {
+                "op": "respond",
+                "template": "您记录的日常小事如下：{entries}",
+                "missing_template": "您还没有记录过任何小事。"
+              }
+            ]
+          }
+        ]
+      },
+      "sandbox": {
+        "routes_tested": 2,
+        "results": [
+          {
+            "action": "save_note",
+            "status": "passed"
+          },
+          {
+            "action": "retrieve_notes",
+            "status": "passed"
+          }
+        ],
+        "isolation": "in_memory_no_tool_execution"
+      },
+      "feedback": null
+    }
+  },
+  "build_events": [
+    {
+      "id": "25b9a362d3604994b766fe70b53b9a9c",
+      "job_id": "cf847cd1d0b741b8b9067d12a3dbf0cd",
+      "stage": "analyze_requirement",
+      "status": "completed",
+      "created_at": 1786781203.525216,
+      "detail": {
+        "requirement": "请增加一个随手记功能，能保存我说的日常小事，以后我询问时再告诉我。"
+      }
+    },
+    {
+      "id": "4d3c7245bc9747dd922be6a34fc33647",
+      "job_id": "cf847cd1d0b741b8b9067d12a3dbf0cd",
+      "stage": "search_tools",
+      "status": "completed",
+      "created_at": 1786781203.5277865,
+      "detail": {
+        "available_tools": [
+          {
+            "name": "analyze_metric_trend",
+            "description": "分析健康指标趋势",
+            "category": "metric"
+          },
+          {
+            "name": "basic_health_risk_screening",
+            "description": "根据已有记录执行基础风险筛查",
+            "category": "risk"
+          },
+          {
+            "name": "check_drug_interaction",
+            "description": "整理需要核对相互作用的药物清单",
+            "category": "medication"
+          },
+          {
+            "name": "generate_lifestyle_advice",
+            "description": "生成基础饮食、运动或睡眠建议",
+            "category": "lifestyle"
+          },
+          {
+            "name": "interpret_health_indicator",
+            "description": "对最近一次健康指标做辅助解读",
+            "category": "metric"
+          },
+          {
+            "name": "list_health_reminders",
+            "description": "列出健康提醒",
+            "category": "reminder"
+          },
+          {
+            "name": "list_medications",
+            "description": "列出当前用药记录",
+            "category": "medication"
+          },
+          {
+            "name": "load_health_profile",
+            "description": "加载用户健康档案",
+            "category": "profile"
+          },
+          {
+            "name": "medication_uncertainty_guidance",
+            "description": "处理无法确认是否已经服药的情况",
+            "category": "medication"
+          },
+          {
+            "name": "parse_checkup_text",
+            "description": "保存并结构化体检报告文本",
+            "category": "checkup"
+          },
+          {
+            "name": "query_metric_history",
+            "description": "查询历史健康指标",
+            "category": "metric"
+          },
+          {
+            "name": "record_health_metrics",
+            "description": "记录血压、血糖、体重、心率或体温",
+            "category": "metric"
+          },
+          {
+            "name": "record_lifestyle",
+            "description": "记录饮食、运动或睡眠事件",
+            "category": "lifestyle"
+          },
+          {
+            "name": "record_medication",
+            "description": "记录用户陈述的当前用药",
+            "category": "medication"
+          },
+          {
+            "name": "set_health_reminder",
+            "description": "建立健康提醒记录",
+            "category": "reminder"
+          },
+          {
+            "name": "update_health_profile",
+            "description": "更新用户主动提供的健康档案字段",
+            "category": "profile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2fd5a2a7ef274d648ef5c73e2035e3a2",
+      "job_id": "cf847cd1d0b741b8b9067d12a3dbf0cd",
+      "stage": "synthesize_workflow",
+      "status": "completed",
+      "created_at": 1786781219.7034812,
+      "detail": {
+        "title": "随手记",
+        "workflow": {
+          "schema_version": 1,
+          "title": "随手记",
+          "description": "保存和查询日常小事记录",
+          "permissions": [
+            "state:read",
+            "state:write"
+          ],
+          "routes": [
+            {
+              "action": "save_note",
+              "match": {
+                "contains_all": [],
+                "contains_any": [
+                  "记",
+                  "记住",
+                  "记一下",
+                  "帮记"
+                ],
+                "not_contains": []
+              },
+              "extractor": "raw_request",
+              "steps": [
+                {
+                  "op": "state.append",
+                  "namespace": "notes",
+                  "key": "entries",
+                  "value": "$request",
+                  "max_items": 100
+                },
+                {
+                  "op": "respond",
+                  "template": "已记下这件小事。",
+                  "missing_template": "保存失败，请重试。"
+                }
+              ]
+            },
+            {
+              "action": "retrieve_notes",
+              "match": {
+                "contains_all": [],
+                "contains_any": [
+                  "记过",
+                  "记录",
+                  "之前记的",
+                  "告诉我记的"
+                ],
+                "not_contains": []
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "state.list",
+                  "namespace": "notes",
+                  "key": "entries",
+                  "save_as": "entries"
+                },
+                {
+                  "op": "respond",
+                  "template": "您记录的日常小事如下：{entries}",
+                  "missing_template": "您还没有记录过任何小事。"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "c88c2bc20ff04c269c73ea4c9088c564",
+      "job_id": "cf847cd1d0b741b8b9067d12a3dbf0cd",
+      "stage": "sandbox_test",
+      "status": "completed",
+      "created_at": 1786781219.7068045,
+      "detail": {
+        "routes_tested": 2,
+        "results": [
+          {
+            "action": "save_note",
+            "status": "passed"
+          },
+          {
+            "action": "retrieve_notes",
+            "status": "passed"
+          }
+        ],
+        "isolation": "in_memory_no_tool_execution"
+      }
+    },
+    {
+      "id": "34d65904f2bd4ea7831d438d5a965547",
+      "job_id": "cf847cd1d0b741b8b9067d12a3dbf0cd",
+      "stage": "permission_security_scan",
+      "status": "completed",
+      "created_at": 1786781219.7080677,
+      "detail": {
+        "permissions": [
+          "state:read",
+          "state:write"
+        ],
+        "forbidden_fields": "none"
+      }
+    },
+    {
+      "id": "abace6c8c4f24dc997298d3ca6b68ca1",
+      "job_id": "cf847cd1d0b741b8b9067d12a3dbf0cd",
+      "stage": "hot_load",
+      "status": "ready",
+      "created_at": 1786781219.7091594,
+      "detail": {
+        "workflow_schema_version": 1
+      }
+    },
+    {
+      "id": "5a797ce4a8754b749061c24c82406a30",
+      "job_id": "cf847cd1d0b741b8b9067d12a3dbf0cd",
+      "stage": "hot_load",
+      "status": "completed",
+      "created_at": 1786781219.712834,
+      "detail": {
+        "capability_name": "skill_6fb5a3b68380",
+        "version": 1
+      }
+    }
+  ],
+  "active_capabilities": [
+    {
+      "id": "7347b571b0ed4fc9a6fde7f2b88ab5c9",
+      "name": "skill_6fb5a3b68380",
+      "template_name": "declarative_workflow",
+      "version": 1,
+      "status": "active",
+      "created_at": 1786781219.7115684,
+      "activated_at": 1786781219.7115686,
+      "error": null,
+      "config": {
+        "scope": "restricted_workflow",
+        "kind": "declarative_workflow",
+        "requirement": "请增加一个随手记功能，能保存我说的日常小事，以后我询问时再告诉我。",
+        "workflow": {
+          "schema_version": 1,
+          "title": "随手记",
+          "description": "保存和查询日常小事记录",
+          "permissions": [
+            "state:read",
+            "state:write"
+          ],
+          "routes": [
+            {
+              "action": "save_note",
+              "match": {
+                "contains_all": [],
+                "contains_any": [
+                  "记",
+                  "记住",
+                  "记一下",
+                  "帮记"
+                ],
+                "not_contains": []
+              },
+              "extractor": "raw_request",
+              "steps": [
+                {
+                  "op": "state.append",
+                  "namespace": "notes",
+                  "key": "entries",
+                  "value": "$request",
+                  "max_items": 100
+                },
+                {
+                  "op": "respond",
+                  "template": "已记下这件小事。",
+                  "missing_template": "保存失败，请重试。"
+                }
+              ]
+            },
+            {
+              "action": "retrieve_notes",
+              "match": {
+                "contains_all": [],
+                "contains_any": [
+                  "记过",
+                  "记录",
+                  "之前记的",
+                  "告诉我记的"
+                ],
+                "not_contains": []
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "state.list",
+                  "namespace": "notes",
+                  "key": "entries",
+                  "save_as": "entries"
+                },
+                {
+                  "op": "respond",
+                  "template": "您记录的日常小事如下：{entries}",
+                  "missing_template": "您还没有记录过任何小事。"
+                }
+              ]
+            }
+          ]
+        },
+        "sandbox": {
+          "routes_tested": 2,
+          "results": [
+            {
+              "action": "save_note",
+              "status": "passed"
+            },
+            {
+              "action": "retrieve_notes",
+              "status": "passed"
+            }
+          ],
+          "isolation": "in_memory_no_tool_execution"
+        }
+      }
+    }
+  ],
+  "voice_events": [
+    "您刚才需要的“随手记”功能已经创建好了，不用重启，现在就可以使用。"
+  ],
+  "failures": []
+}

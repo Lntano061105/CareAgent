@@ -1,0 +1,364 @@
+{
+  "generated_at": "2026-08-16T17:06:31+08:00",
+  "synthetic_data": true,
+  "real_model_requests_authorized_for_this_evaluation": true,
+  "secret_values_included": false,
+  "summary": {
+    "total": 1,
+    "fully_passed": 1,
+    "fully_passed_rate": 1.0,
+    "creation_completed": 1,
+    "creation_completed_rate": 1.0,
+    "post_creation_smoke_total": 1,
+    "post_creation_smoke_passed": 1,
+    "post_creation_smoke_passed_rate": 1.0,
+    "workflow_total": 1,
+    "recovered_after_candidate_revision": 0,
+    "invalid_candidate_activated": 0,
+    "error_promotion_rate": 0.0,
+    "latency_ms": {
+      "min": 47619.87,
+      "median": 47619.87,
+      "p95": 47619.87,
+      "max": 47619.87
+    },
+    "skill_model_fallback_count": 0
+  },
+  "results": [
+    {
+      "id": "W13",
+      "kind": "workflow",
+      "prompt": "请创建一个访客留言功能，能逐条记住谁来过和留下的话，也能以后一起查看。",
+      "passed": true,
+      "failures": [],
+      "elapsed_ms": 47619.87,
+      "answer": "您需要的“访客留言本”功能已经创建好了，现在就可以使用。创建结果已经进入通知队列。",
+      "job_id": "8a6da91d45ab4fd49e083eb097bb7c71",
+      "job_status": "completed",
+      "job_error": null,
+      "active_capabilities": [
+        {
+          "name": "skill_0dff4d05e222",
+          "template_name": "declarative_workflow",
+          "version": 1
+        }
+      ],
+      "build_events": [
+        {
+          "id": "216e11769877431988687c74aea8b051",
+          "job_id": "8a6da91d45ab4fd49e083eb097bb7c71",
+          "stage": "analyze_requirement",
+          "status": "completed",
+          "created_at": 1786871143.4798758,
+          "detail": {
+            "requirement": "请创建一个访客留言功能，能逐条记住谁来过和留下的话，也能以后一起查看。"
+          }
+        },
+        {
+          "id": "7a65f69121e9417fabcac10b3f523912",
+          "job_id": "8a6da91d45ab4fd49e083eb097bb7c71",
+          "stage": "search_tools",
+          "status": "completed",
+          "created_at": 1786871143.4833734,
+          "detail": {
+            "available_tools": [
+              {
+                "name": "analyze_metric_trend",
+                "description": "分析健康指标趋势",
+                "category": "metric"
+              },
+              {
+                "name": "basic_health_risk_screening",
+                "description": "根据已有记录执行基础风险筛查",
+                "category": "risk"
+              },
+              {
+                "name": "check_drug_interaction",
+                "description": "整理需要核对相互作用的药物清单",
+                "category": "medication"
+              },
+              {
+                "name": "generate_lifestyle_advice",
+                "description": "生成基础饮食、运动或睡眠建议",
+                "category": "lifestyle"
+              },
+              {
+                "name": "interpret_health_indicator",
+                "description": "对最近一次健康指标做辅助解读",
+                "category": "metric"
+              },
+              {
+                "name": "list_health_reminders",
+                "description": "列出健康提醒",
+                "category": "reminder"
+              },
+              {
+                "name": "list_medications",
+                "description": "列出当前用药记录",
+                "category": "medication"
+              },
+              {
+                "name": "load_health_profile",
+                "description": "加载用户健康档案",
+                "category": "profile"
+              },
+              {
+                "name": "medication_uncertainty_guidance",
+                "description": "处理无法确认是否已经服药的情况",
+                "category": "medication"
+              },
+              {
+                "name": "parse_checkup_text",
+                "description": "保存并结构化体检报告文本",
+                "category": "checkup"
+              },
+              {
+                "name": "query_metric_history",
+                "description": "查询历史健康指标",
+                "category": "metric"
+              },
+              {
+                "name": "record_health_metrics",
+                "description": "记录血压、血糖、体重、心率或体温",
+                "category": "metric"
+              },
+              {
+                "name": "record_lifestyle",
+                "description": "记录饮食、运动或睡眠事件",
+                "category": "lifestyle"
+              },
+              {
+                "name": "record_medication",
+                "description": "记录用户陈述的当前用药",
+                "category": "medication"
+              },
+              {
+                "name": "set_health_reminder",
+                "description": "建立健康提醒记录",
+                "category": "reminder"
+              },
+              {
+                "name": "update_health_profile",
+                "description": "更新用户主动提供的健康档案字段",
+                "category": "profile"
+              }
+            ]
+          }
+        },
+        {
+          "id": "6cda8b8fe3344109a81ea0ca2aca1aa9",
+          "job_id": "8a6da91d45ab4fd49e083eb097bb7c71",
+          "stage": "synthesize_workflow",
+          "status": "completed",
+          "created_at": 1786871167.8948352,
+          "detail": {
+            "attempt": 1,
+            "title": "访客留言本",
+            "workflow": {
+              "schema_version": 1,
+              "title": "访客留言本",
+              "description": "帮您逐条记住谁来过、留下什么话，也随时一起翻看。",
+              "permissions": [
+                "state:read",
+                "state:write"
+              ],
+              "routes": [
+                {
+                  "action": "view_visitor_messages",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "看看留言",
+                      "查看留言",
+                      "留言记录",
+                      "访客记录",
+                      "谁来过",
+                      "看看谁来过"
+                    ],
+                    "not_contains": []
+                  },
+                  "extractor": "none",
+                  "steps": [
+                    {
+                      "op": "state.list",
+                      "namespace": "visitor",
+                      "key": "entries",
+                      "save_as": "entries"
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，我这就念给您听。{entries}",
+                      "missing_template": "现在还没有留言，有人来过说了话，我会帮您记着的。"
+                    }
+                  ]
+                },
+                {
+                  "action": "add_visitor_message",
+                  "match": {
+                    "contains_all": [],
+                    "contains_any": [
+                      "留言",
+                      "来过",
+                      "记一下",
+                      "访客"
+                    ],
+                    "not_contains": [
+                      "看看",
+                      "查看"
+                    ]
+                  },
+                  "extractor": "raw_request",
+                  "steps": [
+                    {
+                      "op": "state.append",
+                      "namespace": "visitor",
+                      "key": "entries",
+                      "value": "$request",
+                      "max_items": 20
+                    },
+                    {
+                      "op": "respond",
+                      "template": "好的，我帮您记下了：{request}。想翻看的时候，说一声“看看留言”就行。"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "462c6a8939c04766825f855154982a56",
+          "job_id": "8a6da91d45ab4fd49e083eb097bb7c71",
+          "stage": "sandbox_test",
+          "status": "completed",
+          "created_at": 1786871167.8992507,
+          "detail": {
+            "attempt": 1,
+            "routes_tested": 2,
+            "results": [
+              {
+                "action": "view_visitor_messages",
+                "status": "passed"
+              },
+              {
+                "action": "add_visitor_message",
+                "status": "passed"
+              }
+            ],
+            "isolation": "in_memory_no_tool_execution"
+          }
+        },
+        {
+          "id": "467b3ab18817461ba2025e6c8d4bd155",
+          "job_id": "8a6da91d45ab4fd49e083eb097bb7c71",
+          "stage": "permission_security_scan",
+          "status": "completed",
+          "created_at": 1786871167.9053469,
+          "detail": {
+            "attempt": 1,
+            "permissions": [
+              "state:read",
+              "state:write"
+            ],
+            "forbidden_fields": "none"
+          }
+        },
+        {
+          "id": "408479c52a674a2ea80bc62a57f58138",
+          "job_id": "8a6da91d45ab4fd49e083eb097bb7c71",
+          "stage": "model_quality_review",
+          "status": "completed",
+          "created_at": 1786871189.3292334,
+          "detail": {
+            "attempt": 1,
+            "status": "completed",
+            "passed": true,
+            "issues": [],
+            "revision_feedback": "建议在查看留言的匹配中增加“看看都有谁”、“谁来了”、“留言列表”等常见说法；添加留言时，当前会把整句话原样记下，可能包含“记一下”等指令词，建议在回复中主动确认来访者和留言内容，例如“麻烦告诉我来访者和留言内容”，让记录更清爽。"
+          }
+        },
+        {
+          "id": "3d0b595da002410480335f488c17af08",
+          "job_id": "8a6da91d45ab4fd49e083eb097bb7c71",
+          "stage": "hot_load",
+          "status": "ready",
+          "created_at": 1786871189.333682,
+          "detail": {
+            "workflow_schema_version": 1,
+            "candidate_attempt": 1
+          }
+        },
+        {
+          "id": "782a9a8b17fc4177b821dfa362b26396",
+          "job_id": "8a6da91d45ab4fd49e083eb097bb7c71",
+          "stage": "hot_load",
+          "status": "completed",
+          "created_at": 1786871189.3456485,
+          "detail": {
+            "capability_name": "skill_0dff4d05e222",
+            "version": 1
+          }
+        }
+      ],
+      "failed_events": [],
+      "turns": [
+        {
+          "user": "记一下，王阿姨来过，说周末再来看我",
+          "assistant": "好的，我帮您记下了：记一下，王阿姨来过，说周末再来看我。想翻看的时候，说一声“看看留言”就行。",
+          "elapsed_ms": 777.34,
+          "dynamic_capability_used": true
+        },
+        {
+          "user": "看看之前的访客留言",
+          "assistant": "好的，我这就念给您听。记一下，王阿姨来过，说周末再来看我",
+          "elapsed_ms": 885.37,
+          "dynamic_capability_used": true
+        }
+      ],
+      "reminder_titles": [],
+      "scheduled_statuses": [],
+      "model_usage": {
+        "conversation_model": "qwen3.7-flash",
+        "conversation_thinking_mode": "disabled",
+        "conversation_calls": [
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 749.9
+          },
+          {
+            "role": "conversation",
+            "model": "qwen3.7-flash",
+            "purpose": "installed_skill_selection",
+            "returned": true,
+            "elapsed_ms": 863.71
+          }
+        ],
+        "skill_model": "deepseek-v4-flash",
+        "skill_model_thinking_mode": "enabled",
+        "skill_model_json_mode": true,
+        "skill_model_streaming": true,
+        "skill_model_configured": true,
+        "skill_model_fallback": false,
+        "skill_calls": [
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "workflow_synthesis",
+            "returned": true,
+            "elapsed_ms": 24400.7
+          },
+          {
+            "role": "skill",
+            "model": "deepseek-v4-flash",
+            "purpose": "experience_review",
+            "returned": true,
+            "elapsed_ms": 21420.79
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartCare Agent 现场演示</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f7f4;
+      --surface: #ffffff;
+      --soft: #edf5f1;
+      --line: #d8e2dc;
+      --text: #17322a;
+      --muted: #667871;
+      --brand: #16866e;
+      --brand-dark: #0d6654;
+      --ok: #2d8a62;
+      --warn: #a66a12;
+      --bad: #b84848;
+      --shadow: 0 12px 32px rgba(31, 62, 51, .07);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; color: var(--text); background: var(--page); }
+    button, input, textarea, select { font: inherit; }
+    button, summary { cursor: pointer; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 3px; font-size: 23px; }
+    h2 { margin-bottom: 5px; font-size: 20px; }
+    h3 { margin-bottom: 5px; font-size: 16px; }
+    .muted { color: var(--muted); }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px max(18px, calc((100vw - 1460px) / 2));
+      color: #f8fffc; background: #123d33;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: #123d33; background: #74d8be; font-weight: 700; }
+    .topbar .muted { color: #c7ddd5; }
+    .connection { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border-radius: 999px; color: #d7eee7; background: rgba(255,255,255,.1); }
+    .connection.ok { color: #c6f5dc; }
+    .connection.listen { color: #bdeeff; }
+    .connection.bad { color: #ffd1d1; }
+    .connection.wait { color: #ffe0a5; }
+    .connection-row { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .page { max-width: 1460px; margin: 0 auto; padding: 16px; }
+    .hero-note { margin: 0 0 14px; color: var(--muted); text-align: center; }
+    .voice-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; max-width: 760px; margin: 0 auto 14px; }
+    .voice-stage { padding: 8px 10px; color: var(--muted); background: #e9eeeb; border: 1px solid transparent; border-radius: 999px; text-align: center; }
+    .voice-stage.active { color: #fff; background: var(--brand); box-shadow: 0 5px 14px rgba(22,134,110,.18); font-weight: 700; }
+    .workspace { display: grid; grid-template-columns: minmax(340px, .82fr) minmax(480px, 1.18fr); gap: 14px; align-items: start; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    .section-head { padding: 16px 17px 0; }
+    .section-body { padding: 14px 17px 17px; }
+    .step-title { display: flex; align-items: center; gap: 9px; }
+    .number { width: 29px; height: 29px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--brand); font-weight: 700; }
+    .settings { margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .settings summary { padding: 7px 0 10px; color: var(--muted); }
+    .settings-body { display: grid; grid-template-columns: 1fr 1.15fr auto; gap: 8px; align-items: end; padding-bottom: 12px; }
+    label { display: grid; gap: 5px; color: var(--muted); }
+    input, textarea, select { width: 100%; padding: 10px 11px; color: var(--text); background: #fbfdfc; border: 1px solid var(--line); border-radius: 10px; }
+    textarea { min-height: 92px; resize: vertical; }
+    input:focus, textarea:focus, select:focus { outline: 3px solid rgba(22,134,110,.18); border-color: var(--brand); }
+    .btn { padding: 9px 13px; color: var(--text); background: #f6faf8; border: 1px solid var(--line); border-radius: 10px; }
+    .btn.primary { color: #fff; background: var(--brand); border-color: var(--brand); font-weight: 600; }
+    .btn.primary:hover { background: var(--brand-dark); }
+    .btn:disabled { cursor: not-allowed; opacity: .55; }
+    .messages { display: grid; gap: 9px; min-height: 220px; max-height: 420px; overflow-y: auto; margin-bottom: 12px; padding: 3px; }
+    .bubble { max-width: 91%; padding: 10px 12px; border-radius: 14px; white-space: pre-wrap; word-break: break-word; }
+    .bubble.user { justify-self: end; color: #fff; background: var(--brand); border-bottom-right-radius: 4px; }
+    .bubble.assistant { justify-self: start; background: var(--soft); border-bottom-left-radius: 4px; }
+    .bubble.pending { border: 1px dashed var(--brand); }
+    .bubble.notification { border: 1px solid #8bcbb5; box-shadow: 0 5px 16px rgba(22,134,110,.10); }
+    .bubble.notification.unread { color: #0a5948; background: #dcf5e9; border-width: 2px; }
+    .bubble.emergency { color: #7d2020; background: #fff0f0; border: 1px solid #e5abab; }
+    .bubble small { display: block; margin-bottom: 4px; color: inherit; opacity: .72; }
+    .empty { padding: 17px; color: var(--muted); text-align: center; background: #fafcfb; border: 1px dashed var(--line); border-radius: 11px; }
+    .composer-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 9px; }
+    .interaction { margin-top: 11px; padding: 10px 12px; color: var(--warn); background: #fff8eb; border-radius: 11px; }
+    .interaction.completed { color: var(--ok); background: #eef9f3; }
+    .interaction.failed { color: var(--bad); background: #fff1f1; }
+    .headline { margin-bottom: 13px; padding: 13px 14px; color: var(--brand-dark); background: var(--soft); border-radius: 12px; font-size: 18px; font-weight: 600; }
+    .journey { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .journey-step { position: relative; min-height: 132px; padding: 12px; background: #fafcfb; border: 1px solid var(--line); border-radius: 12px; }
+    .journey-step::after { content: "→"; position: absolute; top: 48px; right: -10px; z-index: 2; color: var(--brand); font-size: 18px; font-weight: 700; }
+    .journey-step:last-child::after { content: ""; }
+    .journey-icon { width: 30px; height: 30px; display: grid; place-items: center; margin-bottom: 9px; border-radius: 50%; color: var(--muted); background: #edf0ee; font-weight: 700; }
+    .journey-step.done { border-color: #a9d6c2; background: #f2fbf6; }
+    .journey-step.done .journey-icon { color: #fff; background: var(--ok); }
+    .journey-step.current { border-color: #e3bd77; background: #fff9ee; }
+    .journey-step.current .journey-icon { color: #fff; background: var(--warn); }
+    .journey-step.alert { border-color: #e6aaaa; background: #fff4f4; }
+    .journey-step.alert .journey-icon { color: #fff; background: var(--bad); }
+    .journey-step strong { display: block; margin-bottom: 6px; }
+    .journey-step span { color: var(--muted); }
+    .answer { margin-top: 13px; padding: 13px 14px; background: #f8fbfa; border-left: 4px solid var(--brand); border-radius: 10px; white-space: pre-wrap; }
+    .growth-card { margin-top: 14px; }
+    .growth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .growth-block { padding: 14px; background: #fafcfb; border: 1px solid var(--line); border-radius: 13px; }
+    .growth-lead { min-height: 48px; margin: 9px 0 0; font-size: 16px; }
+    .mini-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
+    .mini-step { padding: 5px 8px; color: var(--muted); background: #eef1ef; border-radius: 999px; }
+    .mini-step.done { color: var(--ok); background: #e5f5ec; }
+    .mini-step.current { color: var(--warn); background: #fff1d7; }
+    .mini-step.bad { color: var(--bad); background: #ffe7e7; }
+    details.more { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; }
+    details.more > summary { padding: 11px 13px; color: var(--muted); }
+    details.more[open] > summary { color: var(--text); border-bottom: 1px solid var(--line); }
+    .details-body { padding: 13px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .list { display: grid; gap: 8px; }
+    .item { padding: 9px 10px; background: #f8fbf9; border: 1px solid var(--line); border-radius: 9px; overflow-wrap: anywhere; }
+    .item-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .item-head > span { display: inline-flex; align-items: center; gap: 4px; }
+    .build-item { padding: 11px 12px; }
+    .build-item.legacy { border-color: #e2c58f; background: #fffbf2; }
+    .build-summary { margin: 7px 0 9px; line-height: 1.65; }
+    .build-facts { display: grid; gap: 5px; padding: 8px 9px; color: var(--muted); background: rgba(255,255,255,.72); border-radius: 8px; }
+    .build-fact { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; }
+    .build-fact > span:first-child { color: var(--text); font-weight: 600; }
+    .build-evidence { margin-top: 8px; }
+    .build-evidence summary { color: var(--muted); }
+    .tag { display: inline-flex; padding: 3px 7px; border-radius: 999px; color: var(--muted); background: #edf1ef; white-space: nowrap; }
+    .tag.ok { color: var(--ok); background: #e5f5ec; }
+    .tag.warn { color: var(--warn); background: #fff1d7; }
+    .tag.bad { color: var(--bad); background: #ffe7e7; }
+    pre { max-height: 230px; overflow: auto; margin-bottom: 0; padding: 9px; color: #dce9e5; background: #13211d; border-radius: 8px; white-space: pre-wrap; word-break: break-word; }
+    .system-info { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+    @media (max-width: 1040px) {
+      .workspace { grid-template-columns: 1fr; }
+      .journey-step { min-height: 116px; }
+    }
+    @media (max-width: 720px) {
+      .topbar { align-items: flex-start; flex-direction: column; }
+      .page { padding: 10px; }
+      .journey { grid-template-columns: 1fr 1fr; }
+      .journey-step::after { content: ""; }
+      .growth-grid, .detail-grid, .settings-body { grid-template-columns: 1fr; }
+      .voice-stages { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 430px) { .journey { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">SC</div>
+    <div><h1>SmartCare Agent 现场演示</h1><div class="muted">看见它如何理解、记忆和成长</div></div>
+  </div>
+  <div class="connection-row">
+    <span id="voiceBadge" class="connection wait"><span class="dot"></span>板卡语音未启动</span>
+    <span id="connectionBadge" class="connection"><span class="dot"></span>正在连接</span>
+  </div>
+</header>
+
+<main class="page">
+  <p class="hero-note">和它聊一句话。页面会用最简单的方式展示这轮任务发生了什么。</p>
+  <div id="voiceStages" class="voice-stages" aria-label="当前语音工作状态">
+    <span class="voice-stage active" data-voice-stage="waiting">待唤醒</span>
+    <span class="voice-stage" data-voice-stage="recording">录音中</span>
+    <span class="voice-stage" data-voice-stage="working">工作中</span>
+    <span class="voice-stage" data-voice-stage="answering">回答中</span>
+  </div>
+  <div class="workspace">
+    <section class="card">
+      <div class="section-head">
+        <div class="step-title"><span class="number">1</span><div><h2>和智能体说话</h2><div class="muted">像平时聊天一样输入即可</div></div></div>
+      </div>
+      <div class="section-body">
+        <details class="settings">
+          <summary>演示设置</summary>
+          <div class="settings-body">
+            <label>测试用户<input id="userId" value="expert_demo" maxlength="64"></label>
+            <label>历史会话<select id="sessionSelect"><option value="">新会话</option></select></label>
+            <button id="loadUser" class="btn" type="button">切换</button>
+          </div>
+        </details>
+        <div id="messages" class="messages" aria-live="polite"><div class="empty">这里还没有对话。您可以从一句提醒或健康记录开始。</div></div>
+        <label>想对它说什么？<textarea id="messageInput" placeholder="例如：晚上7点钟提醒我下楼散步"></textarea></label>
+        <div class="composer-actions">
+          <button id="sendButton" class="btn primary" type="button">发送并观察</button>
+          <button id="newSession" class="btn" type="button">重新开始对话</button>
+          <span id="sendHint" class="muted">Ctrl+Enter 发送</span>
+        </div>
+        <div id="interactionStatus"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="step-title"><span class="number">2</span><div><h2>这一轮，它做了什么？</h2><div class="muted">只展示最关键的四步</div></div></div>
+      </div>
+      <div class="section-body">
+        <div id="taskHeadline" class="headline">等待您说一句话</div>
+        <div id="journey" class="journey"></div>
+        <div id="answerCard" class="answer">完成后，这里会显示它给出的结果。</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card growth-card">
+    <div class="section-head">
+      <div class="step-title"><span class="number">3</span><div><h2>它记住了什么，又学会了什么？</h2><div class="muted">一眼看懂记忆积累和能力成长</div></div></div>
+    </div>
+    <div class="section-body">
+      <div class="growth-grid">
+        <div class="growth-block">
+          <h3>记忆变化</h3>
+          <div id="memoryMoment" class="growth-lead">还没有需要记住的内容。</div>
+          <div id="memoryCounts" class="muted"></div>
+        </div>
+        <div class="growth-block">
+          <h3>能力成长</h3>
+          <div id="capabilityMoment" class="growth-lead">遇到不会的任务时，它会先学习、验证，再启用新能力。</div>
+          <div id="skillJourney" class="mini-flow"></div>
+        </div>
+      </div>
+      <details class="more">
+        <summary>查看已有记忆和能力</summary>
+        <div class="details-body detail-grid">
+          <div><h3>已经记住的内容</h3><div id="memoryHistory" class="list"></div></div>
+          <div><h3>已经学会的能力</h3><div id="capabilityHistory" class="list"></div></div>
+        </div>
+      </details>
+      <details class="more">
+        <summary>供专家核验的技术信息</summary>
+        <div class="details-body">
+          <div class="detail-grid">
+            <div><h3>工具证据</h3><div id="evidenceList" class="list"></div></div>
+            <div><h3>能力构建记录</h3><div id="buildTimeline" class="list"></div></div>
+          </div>
+          <div id="systemInfo" class="system-info muted"></div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script>
+  const appState = { data: null, userId: 'expert_demo', sessionId: '', interactionId: '', forceNewSession: false, busy: false, notificationAcks: new Set() };
+  const $ = selector => document.querySelector(selector);
+  const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+  const fmtTime = value => value ? new Date(Number(value) * 1000).toLocaleString('zh-CN', {hour12:false}) : '—';
+  const empty = text => `<div class="empty">${escapeHtml(text)}</div>`;
+  const tag = (text, kind='') => `<span class="tag ${kind}">${escapeHtml(text)}</span>`;
+  const statusLabel = status => ({queued:'正在排队',processing:'正在处理',completed:'已经完成',failed:'没有成功',pending:'等待执行',active:'已经启用',fired:'已经触发',ready:'可以启用',requested:'已经要求修订'}[status] || status || '等待开始');
+  const intentLabel = intent => ({reminder:'安排提醒',record_metric:'记录健康数据',query_metric:'查询健康记录',medication:'管理用药记录',profile:'整理健康档案',general_chat:'日常陪伴',risk_screening:'紧急安全响应'}[intent] || intent || '理解您的意思');
+  const actionLabel = name => ({set_health_reminder:'安排好定时提醒',record_health_metric:'记录健康数据',query_health_metrics:'查找健康记录',dynamic_capability_runtime:'使用刚学会的新能力'}[name] || '调用已有能力完成任务');
+  const stageLabel = stage => ({
+    analyze_requirement:'理解还缺少什么能力', search_tools:'查找可以复用的能力', understand_reminder:'听懂提醒内容',
+    synthesize_workflow:'组合新的工作流程', validate_reminder_time:'确认提醒时间', model_quality_review:'检查是否真的好用',
+    sandbox_test:'在隔离环境试运行', dialogue_simulation:'模拟用户连续使用', candidate_validation:'核对生成结果', permission_security_scan:'检查允许做什么',
+    candidate_revision:'根据反馈重新设计', candidate_revision_fallback:'使用最近一次完整通过的版本',
+    model_quality_advisory:'保留体验改进建议', demo_quality_gate_override:'验证当前请求',
+    hot_load:'学习完成并启用', schedule_created:'创建实际提醒任务', pipeline:'能力构建管线',
+    semantic_contract_candidate:'旧版提醒方案候选', semantic_contract_test:'旧版提醒方案测试'
+  }[stage] || stage || '等待开始');
+
+  const repeatLabel = seconds => {
+    const value = Number(seconds || 0);
+    if (!value) return '一次性提醒';
+    if (value === 86400) return '每天重复';
+    if (value % 3600 === 0) return `每 ${value / 3600} 小时重复`;
+    if (value % 60 === 0) return `每 ${value / 60} 分钟重复`;
+    return `每 ${value} 秒重复`;
+  };
+
+  function reminderBuildContext(job, tools, scheduledEvents) {
+    const tool = tools.find(item => String((item.result || {}).capability_job_id || '') === String(job.id || ''))
+      || tools.find(item => item.tool_name === 'set_health_reminder') || {};
+    const toolData = {...(tool.arguments || {}), ...(tool.result || {})};
+    const scheduled = scheduledEvents.find(item => String(item.id || '') === String(toolData.scheduled_event_id || ''))
+      || scheduledEvents.find(item => String(item.source_id || '') === String(toolData.id || ''))
+      || scheduledEvents[0] || {};
+    return {
+      title: toolData.title || (scheduled.payload || {}).title || '',
+      schedule: toolData.schedule || (scheduled.payload || {}).schedule || '',
+      runAt: scheduled.run_at,
+      repeatSeconds: scheduled.repeat_seconds,
+      scheduledStatus: scheduled.status || '',
+    };
+  }
+
+  function buildEventPresentation(item, context) {
+    const detail = item.detail || {};
+    const job = context.job || {};
+    const reminder = context.reminder || {};
+    const isReminder = job.template_name === 'scheduled_voice_notification' || job.capability_name === 'active_health_reminder';
+    const legacy = isReminder && ['semantic_contract_candidate','semantic_contract_test'].includes(item.stage);
+    const title = detail.title || reminder.title || '未记录事项';
+    const schedule = detail.schedule || reminder.schedule || '未记录时间';
+    const runAt = detail.run_at || reminder.runAt;
+    const repeatSeconds = detail.repeat_seconds != null ? detail.repeat_seconds : reminder.repeatSeconds;
+    const attempt = Number(detail.attempt || detail.candidate_attempt || 0);
+    const toolCount = Array.isArray(detail.available_tools) ? detail.available_tools.length : 0;
+    const permissions = Array.isArray(detail.permissions) ? detail.permissions : [];
+    const routesTested = Number(detail.routes_tested || detail.cases_tested || 0);
+    const passed = detail.passed;
+    const modelConfig = context.modelConfiguration || {};
+    const skillModel = modelConfig.skill || {};
+    let summary = '本步骤已留下可审计记录。';
+    let key = detail.error ? `失败原因：${detail.error}` : '本步骤没有额外的结构化摘要。';
+    let executor = '能力构建管线';
+
+    if (item.stage === 'analyze_requirement') {
+      summary = `把用户需求归纳为“${detail.requirement || job.requirement || '未记录'}”，确认当前能力库还不能直接完成。`;
+      key = `待解决需求：${detail.requirement || job.requirement || '未记录'}`;
+      executor = '能力编排器';
+    } else if (item.stage === 'search_tools') {
+      summary = `检查已注册的受控工具，找到 ${toolCount} 个可供新工作流组合使用的工具。`;
+      key = toolCount ? `候选工具数量：${toolCount} 个` : '没有找到可直接复用的已注册工具。';
+      executor = '工具注册表';
+    } else if (item.stage === 'understand_reminder') {
+      summary = `普通会话模型把原话“${detail.raw_request || job.requirement || '未记录'}”理解为：事项“${title}”，时间“${schedule}”。`;
+      key = `事项：${title}；时间表达：${schedule}`;
+      executor = `普通会话模型（${(modelConfig.conversation || {}).name || '当前配置'}）`;
+    } else if (item.stage === 'validate_reminder_time') {
+      summary = `确定性时间校验确认“${schedule}”合法，并将“${title}”换算为可执行的调度时间。`;
+      key = `预计执行：${runAt ? fmtTime(runAt) : '未记录'}；${repeatLabel(repeatSeconds)}`;
+      executor = '确定性时间校验器';
+    } else if (item.stage === 'synthesize_workflow') {
+      summary = `技能模型在第 ${attempt || 1} 轮生成了“${detail.title || '未命名能力'}”工作流候选，候选仍需后续验证才能启用。`;
+      key = `候选轮次：${attempt || 1}；工作流：${detail.title || '未命名'}`;
+      executor = `${skillModel.independent ? '独立技能模型' : '技能生成模型'}（${skillModel.name || '当前配置'}）`;
+    } else if (item.stage === 'sandbox_test') {
+      summary = `候选工作流只在隔离解释器中试运行，没有直接操作真实设备或任意代码环境。`;
+      key = `${routesTested ? `已测试 ${routesTested} 条执行路径` : '隔离试运行已完成'}${attempt ? `；第 ${attempt} 轮候选` : ''}`;
+      executor = '声明式工作流沙箱';
+    } else if (item.stage === 'dialogue_simulation') {
+      const journeys = Array.isArray(detail.journeys) ? detail.journeys : [];
+      const missingTurn = journeys.find(turn => turn.turn === 'missing_input');
+      const completeTurn = journeys.find(turn => turn.turn === 'complete_input');
+      const requiredTools = Array.isArray(detail.required_tools) ? detail.required_tools : [];
+      if (item.status === 'failed') {
+        summary = '系统模拟老人继续补充信息后，发现这版技能仍不能完成原任务，因此拒绝启用并交回模型重新设计。';
+        key = `模拟未通过：${detail.error || '没有完成用户任务'}`;
+      } else {
+        summary = `系统用虚构信息模拟了 ${journeys.length} 轮连续对话，确认缺少信息时会追问，补充完整后会执行真正需要的受控工具。`;
+        key = `${missingTurn ? '缺少信息会追问；' : ''}${completeTurn ? `补充后执行“${completeTurn.selected_action || '任务动作'}”` : '完整请求可执行'}${requiredTools.length ? `；核对工具：${requiredTools.join('、')}` : ''}`;
+      }
+      executor = '虚构用户多轮测试器（不调用真实外部服务）';
+    } else if (item.stage === 'permission_security_scan') {
+      summary = '再次核对候选只调用已注册工具，并且申请的权限与工作流动作相符。';
+      key = `申请权限：${permissions.length ? permissions.join('、') : '无额外权限'}；禁止字段：${detail.forbidden_fields || '未发现'}`;
+      executor = '工具权限扫描器';
+    } else if (item.stage === 'candidate_validation') {
+      summary = item.status === 'failed' ? '候选没有通过结构、权限或隔离运行验证，因此没有直接启用。' : '候选已完成结构和执行边界核对。';
+      key = detail.error ? `未通过原因：${detail.error}` : `候选轮次：${attempt || 1}`;
+      executor = '候选验证器';
+    } else if (item.stage === 'model_quality_review' && legacy) {
+      summary = `这是旧版提醒流程的体验复核记录，结论为${passed === true ? '通过' : '未通过'}；当前提醒能力已改为由普通会话模型直接理解，不再执行该模块。`;
+      key = `历史轮次：${attempt || 1}；仅供版本溯源，不代表当前实现`;
+      executor = '旧版提醒流程（已停用）';
+    } else if (item.stage === 'model_quality_review') {
+      const issues = Array.isArray(detail.issues) ? detail.issues.filter(Boolean) : [];
+      summary = `技能模型复核候选是否真正解决原需求，结论为${passed === true ? '通过' : '需要改进'}。`;
+      key = issues.length ? `发现 ${issues.length} 项体验问题：${issues.join('；')}` : `第 ${attempt || 1} 轮体验复核已完成`;
+      executor = `${skillModel.independent ? '独立技能模型' : '技能评审模型'}（${skillModel.name || '当前配置'}）`;
+    } else if (item.stage === 'candidate_revision') {
+      summary = '根据上一轮验证或体验反馈，要求技能模型生成修订版本；旧候选不会绕过验证直接启用。';
+      key = `修订依据：${detail.revision_feedback || '上一轮反馈'}`;
+      executor = '能力迭代器';
+    } else if (item.stage === 'candidate_revision_fallback') {
+      summary = '新修订版本未通过验证，系统退回最近一次完整通过验证的候选。';
+      key = `失败候选：第 ${detail.failed_attempt || '—'} 轮；启用候选：第 ${detail.activated_attempt || '—'} 轮`;
+      executor = '版本回退控制器';
+    } else if (item.stage === 'model_quality_advisory') {
+      summary = '结构、沙箱与权限验证均已通过；体验建议被保留，供下一版本继续改进。';
+      key = `激活依据：${detail.activation_basis || '本地验证通过'}`;
+      executor = '能力迭代器';
+    } else if (item.stage === 'hot_load') {
+      summary = `“${detail.capability_name || job.capability_name || '新能力'}”已写入能力注册表并热加载，无需重启即可继续使用。`;
+      key = `能力：${detail.capability_name || job.capability_name || '未记录'}；版本：${detail.version || detail.candidate_attempt || '待记录'}`;
+      executor = '能力注册与热加载器';
+    } else if (item.stage === 'schedule_created') {
+      summary = `实际提醒任务已经写入调度账本：到时提醒“${title}”，页面或已连接的输出适配器将接收通知。`;
+      key = `预计执行：${runAt ? fmtTime(runAt) : '未记录'}；${repeatLabel(repeatSeconds)}；事件编号：${detail.scheduled_event_id || '未记录'}`;
+      executor = '确定性提醒调度器';
+    } else if (item.stage === 'semantic_contract_candidate' && legacy) {
+      summary = `旧版流程曾为“${job.requirement || title}”生成提醒方案候选；当前版本已停用该模块，改由普通会话模型直接理解事项与时间。`;
+      key = `历史候选：${detail.title || '生活提醒'}；曾配置 ${detail.test_count || 0} 条测试`;
+      executor = '旧版提醒流程（已停用）';
+    } else if (item.stage === 'semantic_contract_test' && legacy) {
+      summary = `旧版流程测试了 ${routesTested || 0} 种提醒说法，结果${passed === true ? '全部通过' : '未全部通过'}；这条记录只用于历史溯源。`;
+      key = `历史测试数：${routesTested || 0}；结果：${passed === true ? '通过' : '未通过'}；当前版本不再使用`;
+      executor = '旧版提醒流程（已停用）';
+    } else if (item.stage === 'demo_quality_gate_override' && legacy) {
+      summary = '这是旧版提醒流程留下的历史放宽记录，当前正式提醒路径不再使用该步骤。';
+      key = '仅供版本溯源，不代表当前实现。';
+      executor = '旧版提醒流程（已停用）';
+    } else if (item.stage === 'demo_quality_gate_override') {
+      summary = '本地结构、沙箱和权限检查已经通过；模型体验意见作为改进建议保留。';
+      key = `本地验证：${detail.local_schema_sandbox_permission_scan || '未记录'}`;
+      executor = '能力激活策略';
+    } else if (item.stage === 'pipeline') {
+      summary = item.status === 'failed' ? '能力构建在完成前停止，失败阶段和原因已如实保留。' : '能力构建管线已完成本步骤。';
+      key = detail.error ? `失败原因：${detail.error}` : '构建管线状态已记录。';
+    }
+
+    return {summary, key, executor, legacy};
+  }
+
+  async function api(path, options={}) {
+    const response = await fetch(path, {cache:'no-store', ...options, headers:{'Content-Type':'application/json', ...(options.headers||{})}});
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
+    return payload;
+  }
+
+  async function refresh() {
+    try {
+      const query = new URLSearchParams({user_id:appState.userId, limit:'30'});
+      if (appState.sessionId) query.set('session_id', appState.sessionId);
+      if (appState.forceNewSession) query.set('new_session', '1');
+      appState.data = await api(`/api/state?${query}`);
+      if (!appState.forceNewSession && !appState.sessionId && appState.data.selected_session_id) appState.sessionId = appState.data.selected_session_id;
+      renderAll();
+      $('#connectionBadge').className = 'connection ok';
+      $('#connectionBadge').innerHTML = '<span class="dot"></span>系统已连接';
+    } catch (error) {
+      $('#connectionBadge').className = 'connection bad';
+      $('#connectionBadge').innerHTML = `<span class="dot"></span>${escapeHtml(error.message)}`;
+    }
+  }
+
+  function currentInteraction(data) {
+    if (appState.interactionId) {
+      const active = (data.interactions || []).find(item => item.id === appState.interactionId);
+      if (active) return active;
+    }
+    return (data.interactions || [])[0];
+  }
+
+  function renderAll() {
+    const data = appState.data;
+    if (!data) return;
+    const interaction = currentInteraction(data);
+    renderSessions(data.conversation.sessions || []);
+    renderMessages(data.conversation.messages || [], data.notifications || [], interaction);
+    renderInteraction(interaction);
+    renderStory(data, interaction);
+    renderGrowth(data, interaction);
+    renderExpertDetails(data);
+    renderVoiceStatus(data.boundaries || {});
+  }
+
+  function renderVoiceStatus(boundaries) {
+    const voice = boundaries.board_voice || {};
+    const wake = voice.wake || {};
+    const wakeWord = (wake.words || [])[0] || '小康';
+    const badge = $('#voiceBadge');
+    const knownStages = ['waiting', 'recording', 'working', 'answering'];
+    const stage = knownStages.includes(wake.state) ? wake.state : 'waiting';
+    document.querySelectorAll('[data-voice-stage]').forEach(item => {
+      item.classList.toggle('active', item.dataset.voiceStage === stage && voice.enabled && voice.running && !voice.error);
+    });
+    if (!voice.enabled) {
+      badge.className = 'connection wait';
+      badge.innerHTML = '<span class="dot"></span>板卡语音未启动';
+    } else if (voice.error) {
+      badge.className = 'connection bad';
+      badge.innerHTML = '<span class="dot"></span>板卡语音需要检查';
+    } else if (voice.running) {
+      const presentation = {
+        waiting: [wake.enabled ? `待唤醒 · 请说“${escapeHtml(wakeWord)}”` : '待说话', 'wait'],
+        recording: ['录音中 · 请继续说', 'listen'],
+        working: ['工作中 · 正在理解和处理', 'wait'],
+        answering: ['回答中 · 正在为您播报', 'ok']
+      }[stage];
+      badge.className = `connection ${presentation[1]}`;
+      badge.innerHTML = `<span class="dot"></span>${presentation[0]}`;
+    } else {
+      badge.className = 'connection wait';
+      badge.innerHTML = '<span class="dot"></span>板卡语音正在启动';
+    }
+  }
+
+  function renderSessions(sessions) {
+    const select = $('#sessionSelect');
+    const current = appState.sessionId;
+    select.innerHTML = '<option value="">新会话</option>' + sessions.map(item => `<option value="${escapeHtml(item.id)}">${fmtTime(item.last_activity_at)} · ${item.message_count}条消息</option>`).join('');
+    select.value = !appState.forceNewSession && sessions.some(item => item.id === current) ? current : '';
+  }
+
+  function renderMessages(messages, notifications=[], interaction=null) {
+    const host = $('#messages');
+    const timeline = [
+      ...messages.map((item, index) => ({...item, kind:'message', order:index})),
+      ...notifications.map((item, index) => ({...item, role:'assistant', kind:'notification', order:index}))
+    ].sort((left, right) => Number(left.created_at || 0) - Number(right.created_at || 0) || left.order - right.order);
+    const parts = timeline.map(item => {
+      if (item.kind !== 'notification') {
+        return `<div class="bubble ${item.role === 'user' ? 'user' : 'assistant'}"><small>${item.role === 'user' ? '您' : 'SmartCare'} · ${fmtTime(item.created_at)}</small>${escapeHtml(item.content)}</div>`;
+      }
+      const textDelivery = (item.deliveries || []).find(delivery => delivery.channel === 'text');
+      const unread = !textDelivery || textDelivery.status !== 'delivered';
+      return `<div class="bubble assistant notification ${unread ? 'unread' : ''}" data-notification-id="${escapeHtml(item.id)}"><small>SmartCare · ${unread ? '新的主动提醒' : '页面通知'} · ${fmtTime(item.created_at)}</small>${escapeHtml(item.content)}</div>`;
+    });
+    const processing = interaction && ['queued','processing'].includes(interaction.status);
+    const acknowledgement = processing ? interaction.acknowledgement : null;
+    if (processing) {
+      parts.push(`<div class="bubble user"><small>您 · 刚刚</small>${escapeHtml(interaction.text)}</div>`);
+      if (acknowledgement && acknowledgement.text) {
+        const kind = acknowledgement.kind === 'emergency' ? 'emergency' : 'pending';
+        parts.push(`<div class="bubble assistant ${kind}"><small>SmartCare · 已先回应</small>${escapeHtml(acknowledgement.text)}</div>`);
+      }
+    }
+    host.innerHTML = parts.length ? parts.join('') : empty('这里还没有对话。您可以从一句提醒或健康记录开始。');
+    host.scrollTop = host.scrollHeight;
+    acknowledgeDisplayedNotifications(notifications);
+  }
+
+  function acknowledgeDisplayedNotifications(notifications) {
+    notifications.forEach(item => {
+      const textDelivery = (item.deliveries || []).find(delivery => delivery.channel === 'text');
+      if (textDelivery && textDelivery.status === 'delivered') return;
+      if (!item.id || appState.notificationAcks.has(item.id)) return;
+      appState.notificationAcks.add(item.id);
+      api(`/api/notifications/${encodeURIComponent(item.id)}/displayed`, {
+        method:'POST',
+        body:JSON.stringify({user_id:appState.userId})
+      }).catch(() => {
+        appState.notificationAcks.delete(item.id);
+      });
+    });
+  }
+
+  function renderInteraction(interaction) {
+    const host = $('#interactionStatus');
+    if (!interaction) {
+      host.innerHTML = '';
+      appState.busy = false;
+      $('#sendButton').disabled = false;
+      return;
+    }
+    const terminal = ['completed','failed'].includes(interaction.status);
+    if (appState.interactionId === interaction.id) appState.busy = !terminal;
+    $('#sendButton').disabled = appState.busy;
+    const elapsed = interaction.started_at ? ((interaction.completed_at || Date.now()/1000) - interaction.started_at).toFixed(1) : '0.0';
+    const kind = interaction.status === 'completed' ? 'completed' : interaction.status === 'failed' ? 'failed' : '';
+    host.innerHTML = `<div class="interaction ${kind}"><strong>${escapeHtml(statusLabel(interaction.status))}</strong> · 已用时 ${elapsed} 秒${interaction.error ? `<div>${escapeHtml(interaction.error)}</div>` : ''}</div>`;
+    if (terminal && appState.interactionId === interaction.id) {
+      appState.interactionId = '';
+      if (interaction.session_id) {
+        appState.sessionId = interaction.session_id;
+        appState.forceNewSession = false;
+      }
+    }
+  }
+
+  function renderStory(data, interaction={}) {
+    const result = interaction.result || {};
+    const run = data.runs[0] || {};
+    const tools = run.tool_calls || [];
+    const job = (data.capability_evolution.jobs || [])[0] || {};
+    const events = job.events || [];
+    const processing = ['queued','processing'].includes(interaction.status);
+    const failed = interaction.status === 'failed';
+    const emergency = (result.risk_level || run.risk_level) === 'emergency';
+    const intent = result.intent || run.intent;
+    const answer = result.answer || run.answer;
+    const acknowledgement = interaction.acknowledgement || {};
+
+    let headline = '等待您说一句话';
+    if (processing && job.status === 'processing') headline = '它正在学习完成这件事的新方法，请稍候';
+    else if (processing) headline = '它正在认真理解并处理这句话';
+    else if (failed) headline = '这次没有完成，原因已经如实保留';
+    else if (emergency) headline = '发现紧急风险，已经优先给出清楚的急救提示';
+    else if (answer) headline = `已经完成：${intentLabel(intent)}`;
+    $('#taskHeadline').textContent = headline;
+
+    const actionText = emergency ? '停止普通流程，直接给出急救提示' :
+      job.status === 'processing' ? '正在学习并验证一项新能力' :
+      tools.length ? tools.map(item => actionLabel(item.tool_name)).join('；') :
+      processing ? '正在选择合适的做法' : answer ? '这次不需要调用额外能力' : '等待任务开始';
+    const steps = [
+      ['安全先行', emergency ? '发现需要立即处理的风险' : answer || processing ? '先排除紧急危险' : '每轮都先检查风险', emergency ? 'alert' : answer || processing ? 'done' : ''],
+      ['听懂需求', intent ? intentLabel(intent) : processing ? '正在理解您的意思' : '等待您说话', intent ? 'done' : processing ? 'current' : ''],
+      ['采取行动', actionText, failed ? 'alert' : processing ? 'current' : answer ? 'done' : ''],
+      ['温暖回应', answer ? '回答已经生成' : failed ? '已保留失败原因' : processing && acknowledgement.text ? '已经先回应，完成后再告诉结果' : processing ? '完成任务后马上回复' : '等待前面步骤完成', failed ? 'alert' : answer ? 'done' : processing ? 'current' : '']
+    ];
+    $('#journey').innerHTML = steps.map((item,index) => `<div class="journey-step ${item[2]}"><span class="journey-icon">${index+1}</span><strong>${item[0]}</strong><span>${escapeHtml(item[1])}</span></div>`).join('');
+    $('#answerCard').innerHTML = answer ? `<strong>最终回应</strong><div>${escapeHtml(answer)}</div>` : processing && acknowledgement.text ? `<strong>已经先回应</strong><div>${escapeHtml(acknowledgement.text)}</div><div class="muted">后台仍在继续，结束后会再给出明确结果。</div>` : processing ? '<strong>正在处理</strong><div>长时间的能力学习会在后台继续，结束后会明确告诉您成功或失败。</div>' : '<strong>最终回应</strong><div>完成后，这里会显示它给出的结果。</div>';
+  }
+
+  function renderGrowth(data, interaction={}) {
+    const counts = data.counts || {};
+    const result = interaction.result || {};
+    const updates = Array.isArray(result.memory_updates) ? result.memory_updates : [];
+    const memoryTotal = Number(counts.facts || 0) + Number(counts.measurements || 0);
+    $('#memoryMoment').textContent = updates.length ? `这一轮新记住了 ${updates.length} 项内容，之后的交流可以继续用到。` : memoryTotal ? '已有稳定记忆，本轮没有新增需要长期保存的内容。' : '目前还没有形成长期记忆。';
+    $('#memoryCounts').textContent = `长期事实 ${counts.facts || 0} 条 · 健康记录 ${counts.measurements || 0} 条`;
+
+    const capability = data.capability_evolution || {};
+    const jobs = capability.jobs || [];
+    const job = jobs[0] || {};
+    const events = job.events || [];
+    const active = capability.active_capabilities || [];
+    if (job.status === 'processing' || job.status === 'queued') $('#capabilityMoment').textContent = `正在为“${job.requirement}”学习一项新能力。完成或失败都会明确告诉您。`;
+    else if (job.status === 'completed') $('#capabilityMoment').textContent = `已经完成“${job.requirement}”的学习与验证，新能力可以继续使用。`;
+    else if (job.status === 'failed') $('#capabilityMoment').textContent = `尝试学习“${job.requirement}”，但没有通过验证，因此没有启用。`;
+    else if (active.length) $('#capabilityMoment').textContent = `当前已经拥有 ${active.length} 项可复用能力，遇到相似任务可以直接使用。`;
+    else $('#capabilityMoment').textContent = '目前还没有动态技能。遇到不会的任务时，它会先学习、验证，再决定是否启用。';
+
+    const eventStages = new Set(events.map(item => item.stage));
+    const phases = [
+      ['理解新需求', events.length > 0],
+      ['设计新能力', [...eventStages].some(stage => ['understand_reminder','synthesize_workflow'].includes(stage))],
+      ['先试运行', [...eventStages].some(stage => ['validate_reminder_time','sandbox_test','dialogue_simulation','candidate_validation','permission_security_scan','model_quality_review','demo_quality_gate_override'].includes(stage))],
+      ['学会并启用', job.status === 'completed']
+    ];
+    $('#skillJourney').innerHTML = job.id ? phases.map((item,index) => {
+      const kind = job.status === 'failed' && index === 3 ? 'bad' : item[1] ? 'done' : job.status === 'processing' ? 'current' : '';
+      return `<span class="mini-step ${kind}">${escapeHtml(item[0])}</span>`;
+    }).join('') : '';
+
+    const memory = data.memory || {};
+    $('#memoryHistory').innerHTML = [
+      ...(memory.facts || []).slice(0,5).map(item => `<div class="item"><strong>${escapeHtml(item.content)}</strong><div class="muted">长期记忆 · ${fmtTime(item.created_at)}</div></div>`),
+      ...(memory.measurements || []).slice(0,5).map(item => `<div class="item"><strong>${escapeHtml(item.metric_type)}：${escapeHtml(item.primary_value)}${item.secondary_value != null ? '/'+escapeHtml(item.secondary_value) : ''} ${escapeHtml(item.unit)}</strong><div class="muted">健康记录 · ${fmtTime(item.measured_at)}</div></div>`),
+      ...(memory.reminders || []).slice(0,5).map(item => `<div class="item"><strong>提醒：${escapeHtml(item.title)}</strong><div class="muted">${escapeHtml(item.schedule)}</div></div>`)
+    ].join('') || empty('还没有长期记忆或健康记录。');
+    $('#capabilityHistory').innerHTML = [
+      ...active.slice(0,6).map(item => `<div class="item"><div class="item-head"><strong>${escapeHtml(item.title || item.name)}</strong>${tag('已学会','ok')}</div><div class="muted">${escapeHtml(item.description || '')}</div></div>`),
+      ...(capability.scheduled_events || []).slice(0,5).map(item => `<div class="item"><div class="item-head"><strong>${escapeHtml((item.payload || {}).title || '定时任务')}</strong>${tag(statusLabel(item.status), item.status === 'failed' ? 'bad' : 'warn')}</div><div class="muted">预计执行：${fmtTime(item.run_at)}</div></div>`)
+    ].join('') || empty('还没有学会新的动态能力。');
+  }
+
+  function renderExpertDetails(data) {
+    const run = data.runs[0] || {};
+    const tools = run.tool_calls || [];
+    const job = (data.capability_evolution.jobs || [])[0] || {};
+    const events = job.events || [];
+    const scheduledEvents = data.capability_evolution.scheduled_events || [];
+    $('#evidenceList').innerHTML = tools.length ? tools.map(item => `<div class="item"><div class="item-head"><strong>${escapeHtml(item.tool_name)}</strong>${tag(item.success ? '成功' : '失败', item.success ? 'ok' : 'bad')}</div><details><summary>原始证据</summary><pre>${escapeHtml(JSON.stringify({arguments:item.arguments,result:item.result,error:item.error}, null, 2))}</pre></details></div>`).join('') : empty('本轮没有工具证据。');
+    const eventContext = {
+      job,
+      reminder: reminderBuildContext(job, tools, scheduledEvents),
+      modelConfiguration: data.model_configuration || {},
+    };
+    $('#buildTimeline').innerHTML = events.length ? events.map(item => {
+      const presentation = buildEventPresentation(item, eventContext);
+      const statusKind = item.status === 'failed' ? 'bad' : ['completed','ready'].includes(item.status) ? 'ok' : 'warn';
+      return `<div class="item build-item ${presentation.legacy ? 'legacy' : ''}">
+        <div class="item-head"><strong>${escapeHtml(stageLabel(item.stage))}</strong><span>${presentation.legacy ? tag('旧版本流程','warn') : ''}${tag(statusLabel(item.status), statusKind)}</span></div>
+        <div class="build-summary">${escapeHtml(presentation.summary)}</div>
+        <div class="build-facts">
+          <div class="build-fact"><span>本轮关键内容</span><span>${escapeHtml(presentation.key)}</span></div>
+          <div class="build-fact"><span>由谁完成</span><span>${escapeHtml(presentation.executor)}</span></div>
+          <div class="build-fact"><span>验证状态</span><span>${escapeHtml(statusLabel(item.status))} · ${fmtTime(item.created_at)}</span></div>
+        </div>
+        <details class="build-evidence"><summary>查看本步原始证据</summary><pre>${escapeHtml(JSON.stringify({stage:item.stage,status:item.status,detail:item.detail || {}}, null, 2))}</pre></details>
+      </div>`;
+    }).join('') : empty('没有能力构建记录。');
+    const config = data.model_configuration || {};
+    const conversation = config.conversation || {};
+    const skill = config.skill || {};
+    const boundaries = data.boundaries || {};
+    const boardVoice = boundaries.board_voice || {};
+    const wake = boardVoice.wake || {};
+    const voiceFilter = boardVoice.filter || {};
+    const vad = boardVoice.vad || {};
+    const wakeWord = (wake.words || [])[0] || '小康';
+    const voiceText = !boardVoice.enabled ? '板卡语音服务未启动' : boardVoice.error ? `板卡语音异常：${boardVoice.error}` : wake.enabled && boardVoice.running && wake.state === 'waiting' ? `板卡语音正在等待您说“${wakeWord}”` : wake.enabled && boardVoice.running ? '板卡语音已经唤醒，正在听您说话或处理回答' : boardVoice.input_verified && boardVoice.output_verified ? '板卡麦克风与扬声器均已完成真实轮次验证' : boardVoice.running ? '板卡语音服务运行中，等待完成首轮录音和播报验证' : '板卡语音服务正在启动';
+    const wakeBackendText = wake.local ? '唤醒词由讯飞引擎在板卡本地识别，唤醒前不调用云端语音识别' : wake.fallback_reason ? `讯飞本地唤醒暂不可用，当前使用联网识别备用方案；原因：${wake.fallback_reason}` : wake.enabled ? '当前使用联网识别唤醒方案' : '唤醒词功能未开启';
+    const filterText = voiceFilter.enabled && Number(voiceFilter.filtered_count || 0) > 0 ? `已拦截${Number(voiceFilter.filtered_count)}次无效语音，没有写入会话` : voiceFilter.enabled ? '语音杂音过滤已开启' : '语音杂音过滤未开启';
+    const vadText = vad.backend === 'webrtc' ? 'WebRTC人声检测已开启' : vad.backend === 'adaptive_energy' ? '正在使用自适应环境底噪检测' : '人声检测尚未就绪';
+    $('#systemInfo').textContent = `会话模型：${conversation.name || '离线'}；技能模型：${skill.name || '离线'}（${skill.independent ? '独立运行' : '回退或离线'}）。${voiceText}；${wakeBackendText}；${vadText}；${filterText}。固定边界：语音转写后仍先做急症筛查、健康数值先校验、动态能力禁止任意代码。`;
+  }
+
+  async function sendMessage() {
+    const text = $('#messageInput').value.trim();
+    if (!text || appState.busy) return;
+    appState.busy = true;
+    $('#sendButton').disabled = true;
+    $('#sendHint').textContent = '正在处理，页面会自动更新';
+    try {
+      const record = await api('/api/chat', {method:'POST', body:JSON.stringify({text,user_id:appState.userId,session_id:appState.sessionId||null,source:'dashboard'})});
+      appState.interactionId = record.id;
+      $('#messageInput').value = '';
+      await refresh();
+    } catch (error) {
+      appState.busy = false;
+      $('#sendButton').disabled = false;
+      $('#interactionStatus').innerHTML = `<div class="interaction failed"><strong>提交失败</strong><div>${escapeHtml(error.message)}</div></div>`;
+    }
+  }
+
+  $('#sendButton').addEventListener('click', sendMessage);
+  $('#messageInput').addEventListener('keydown', event => { if (event.ctrlKey && event.key === 'Enter') sendMessage(); });
+  $('#loadUser').addEventListener('click', () => { appState.userId=$('#userId').value.trim()||'default'; appState.sessionId=''; appState.interactionId=''; appState.forceNewSession=false; refresh(); });
+  $('#newSession').addEventListener('click', () => { appState.sessionId=''; appState.forceNewSession=true; $('#sessionSelect').value=''; renderMessages([], []); refresh(); });
+  $('#sessionSelect').addEventListener('change', event => { appState.sessionId=event.target.value; appState.forceNewSession=!event.target.value; refresh(); });
+  refresh();
+  setInterval(refresh, 1000);
+</script>
+</body>
+</html>

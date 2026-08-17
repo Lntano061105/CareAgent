@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-08-15T21:45:23+08:00",
+  "synthetic_data": true,
+  "model_usage": {
+    "conversation_model": "qwen3.7-flash",
+    "conversation_thinking_mode": "disabled",
+    "skill_model": "deepseek-v4-flash",
+    "skill_model_thinking_mode": "enabled",
+    "skill_model_json_mode": true,
+    "independent_skill_model_configured": true,
+    "skill_model_fallback": false,
+    "synthesis_response_received": false
+  },
+  "build_elapsed_ms": 62337.85,
+  "request": "您需要的“新功能”功能没有创建成功：没有生成可验证的声明式工作流。失败结果已经记录。创建结果已经通过语音通知您。",
+  "job": {
+    "id": "0042662b111b48a58f70414d81b11b10",
+    "user_id": "synthetic_skill_user",
+    "requirement": "请增加一个随手记功能，能保存我说的日常小事，以后我询问时再告诉我。",
+    "capability_name": "skill_6fb5a3b68380",
+    "template_name": "declarative_workflow",
+    "status": "failed",
+    "error": "没有生成可验证的声明式工作流",
+    "created_at": 1786801460.8512378,
+    "completed_at": 1786801523.1016066,
+    "config": {
+      "requirement": "请增加一个随手记功能，能保存我说的日常小事，以后我询问时再告诉我。",
+      "existing_workflow": null,
+      "feedback": null
+    }
+  },
+  "build_events": [
+    {
+      "id": "15584aeff0a54b25bb2831af618a2d4a",
+      "job_id": "0042662b111b48a58f70414d81b11b10",
+      "stage": "analyze_requirement",
+      "status": "completed",
+      "created_at": 1786801460.8925464,
+      "detail": {
+        "requirement": "请增加一个随手记功能，能保存我说的日常小事，以后我询问时再告诉我。"
+      }
+    },
+    {
+      "id": "137d17869e9e4989b7b6c00d83c5aa98",
+      "job_id": "0042662b111b48a58f70414d81b11b10",
+      "stage": "search_tools",
+      "status": "completed",
+      "created_at": 1786801460.8962572,
+      "detail": {
+        "available_tools": [
+          {
+            "name": "analyze_metric_trend",
+            "description": "分析健康指标趋势",
+            "category": "metric"
+          },
+          {
+            "name": "basic_health_risk_screening",
+            "description": "根据已有记录执行基础风险筛查",
+            "category": "risk"
+          },
+          {
+            "name": "check_drug_interaction",
+            "description": "整理需要核对相互作用的药物清单",
+            "category": "medication"
+          },
+          {
+            "name": "generate_lifestyle_advice",
+            "description": "生成基础饮食、运动或睡眠建议",
+            "category": "lifestyle"
+          },
+          {
+            "name": "interpret_health_indicator",
+            "description": "对最近一次健康指标做辅助解读",
+            "category": "metric"
+          },
+          {
+            "name": "list_health_reminders",
+            "description": "列出健康提醒",
+            "category": "reminder"
+          },
+          {
+            "name": "list_medications",
+            "description": "列出当前用药记录",
+            "category": "medication"
+          },
+          {
+            "name": "load_health_profile",
+            "description": "加载用户健康档案",
+            "category": "profile"
+          },
+          {
+            "name": "medication_uncertainty_guidance",
+            "description": "处理无法确认是否已经服药的情况",
+            "category": "medication"
+          },
+          {
+            "name": "parse_checkup_text",
+            "description": "保存并结构化体检报告文本",
+            "category": "checkup"
+          },
+          {
+            "name": "query_metric_history",
+            "description": "查询历史健康指标",
+            "category": "metric"
+          },
+          {
+            "name": "record_health_metrics",
+            "description": "记录血压、血糖、体重、心率或体温",
+            "category": "metric"
+          },
+          {
+            "name": "record_lifestyle",
+            "description": "记录饮食、运动或睡眠事件",
+            "category": "lifestyle"
+          },
+          {
+            "name": "record_medication",
+            "description": "记录用户陈述的当前用药",
+            "category": "medication"
+          },
+          {
+            "name": "set_health_reminder",
+            "description": "建立健康提醒记录",
+            "category": "reminder"
+          },
+          {
+            "name": "update_health_profile",
+            "description": "更新用户主动提供的健康档案字段",
+            "category": "profile"
+          }
+        ]
+      }
+    },
+    {
+      "id": "22837ff983d340879f2e5e155f664b5d",
+      "job_id": "0042662b111b48a58f70414d81b11b10",
+      "stage": "pipeline",
+      "status": "failed",
+      "created_at": 1786801523.097352,
+      "detail": {
+        "error": "没有生成可验证的声明式工作流"
+      }
+    }
+  ],
+  "active_capabilities": [],
+  "voice_events": [
+    "您刚才需要的新功能没有创建成功：没有生成可验证的声明式工作流。我已经保留了失败记录。"
+  ],
+  "dialogue": [],
+  "failures": [
+    "real model workflow was not activated",
+    "missing build stages: hot_load, permission_security_scan, sandbox_test, synthesize_workflow"
+  ]
+}

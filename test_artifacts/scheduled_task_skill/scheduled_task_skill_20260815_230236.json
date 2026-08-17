@@ -1,0 +1,1177 @@
+{
+  "generated_at": "2026-08-15T23:02:36+08:00",
+  "synthetic_data": true,
+  "prompt": "晚上7点钟提醒我下楼散步",
+  "answer": "好的，晚上7点下楼散步已经安排好了。时间到了，我会用语音提醒您。",
+  "intent": "reminder",
+  "total_elapsed_ms": 75841.29,
+  "capability_job_elapsed_ms": 66594.33,
+  "conversation_model": {
+    "name": "qwen3.7-flash",
+    "thinking_mode": "disabled",
+    "calls": [
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 8535.71,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 1210.36,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 1292.07,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 1066.31,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "grounded_response_polish",
+        "elapsed_ms": 625.56,
+        "returned": true
+      }
+    ]
+  },
+  "skill_model": {
+    "name": "deepseek-v4-flash",
+    "thinking_mode": "enabled",
+    "json_mode": true,
+    "transport": "streaming_sse",
+    "completion_detection": "finish_reason_or_done_marker",
+    "inactivity_timeout_seconds": 120.0,
+    "demo_relaxed_skill_review": true,
+    "calls": [
+      {
+        "role": "skill",
+        "purpose": "semantic_contract_quality_review",
+        "elapsed_ms": 62948.67,
+        "returned": true
+      }
+    ],
+    "configured": true,
+    "call_boundary_entered": true,
+    "real_request_eligible": true,
+    "response_received": true,
+    "reason": "the fixed seed contract is tested, then the independent skill model critiques the evidence and may propose a constrained revision"
+  },
+  "job": {
+    "id": "2e41312616a543a2bbb615a35d4bcd99",
+    "user_id": "scheduled_task_user",
+    "requirement": "晚上7点钟提醒我下楼散步",
+    "capability_name": "active_health_reminder",
+    "template_name": "scheduled_voice_notification",
+    "status": "completed",
+    "error": null,
+    "created_at": 1786806089.6498415,
+    "completed_at": 1786806156.2441666,
+    "config": {
+      "initial_event": {
+        "user_id": "scheduled_task_user",
+        "reminder_id": "db01793f78084b13822bea19bd13c423",
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "base_time": 1786806081.072032,
+        "raw_request": "晚上7点钟提醒我下楼散步"
+      },
+      "semantic_contract": {
+        "schema_version": 2,
+        "title": "生活提醒",
+        "description": "理解自然语言中的提醒事项和时间，再交给受控工具创建调度。",
+        "permissions": [
+          "health:write"
+        ],
+        "understanding": {
+          "mode": "semantic_slots",
+          "actions": [
+            {
+              "name": "create_reminder",
+              "description": "提取真正要提醒的事项和完整时间表达；事项不能包含时间残片。时间表达必须包含具体时刻（如‘7点’）或相对时间（如‘2小时后’）；仅包含时间段（如‘晚上’）视为不完整，需触发澄清。",
+              "examples": [
+                "晚上7点钟提醒我下楼散步",
+                "明早7点提醒我测血压",
+                "2小时后提醒我喝水",
+                "每天晚上10点提醒我核对药盒"
+              ],
+              "slots": {
+                "title": {
+                  "type": "source_span",
+                  "required": true,
+                  "description": "用户真正需要提醒的事项，必须是原话中的连续片段，不能与时间表达重叠。",
+                  "grounding": "user_text"
+                },
+                "time_expression": {
+                  "type": "time_expression",
+                  "required": true,
+                  "description": "用户原话中的完整时间表达，例如‘晚上7点钟’。",
+                  "grounding": "user_text"
+                },
+                "recurrence": {
+                  "type": "enum",
+                  "values": [
+                    "once",
+                    "daily",
+                    "interval"
+                  ],
+                  "required": true
+                },
+                "day": {
+                  "type": "enum",
+                  "values": [
+                    "today",
+                    "tomorrow",
+                    "next_available"
+                  ],
+                  "required": false
+                },
+                "period": {
+                  "type": "enum",
+                  "values": [
+                    "morning",
+                    "noon",
+                    "afternoon",
+                    "evening",
+                    "none"
+                  ],
+                  "required": false
+                },
+                "hour": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 23,
+                  "required": false,
+                  "description": "24小时制小时；例如晚上7点填写19。"
+                },
+                "minute": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 59,
+                  "required": false
+                },
+                "relative_value": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10080,
+                  "required": false
+                },
+                "relative_unit": {
+                  "type": "enum",
+                  "values": [
+                    "seconds",
+                    "minutes",
+                    "hours"
+                  ],
+                  "required": false
+                }
+              },
+              "ambiguity": {
+                "minimum_confidence": 0.8,
+                "missing_required": "clarify",
+                "clarification_template": "您想让我在什么时间提醒您做什么呢？"
+              }
+            }
+          ]
+        },
+        "execution": {
+          "routes": [
+            {
+              "action": "create_reminder",
+              "normalizer": "time.schedule",
+              "steps": [
+                {
+                  "op": "tool.call",
+                  "tool": "set_health_reminder",
+                  "arguments": {
+                    "title": "$title",
+                    "schedule": "$normalized_schedule",
+                    "note": "$audit_note"
+                  }
+                },
+                {
+                  "op": "respond",
+                  "template": "已为您安排：{title}；时间：{normalized_schedule}。"
+                }
+              ]
+            }
+          ]
+        },
+        "response": {
+          "mode": "grounded_companion_polish",
+          "required_anchors": [
+            "title",
+            "normalized_schedule"
+          ],
+          "forbidden_additions": [
+            "new_time",
+            "new_number",
+            "dose",
+            "diagnosis",
+            "future_promise"
+          ],
+          "fallback": "deterministic_draft"
+        },
+        "tests": [
+          {
+            "utterance": "晚上7点钟提醒我下楼散步",
+            "expected_action": "create_reminder",
+            "expected_slots": {
+              "title": "下楼散步",
+              "time_expression": "晚上7点钟"
+            }
+          },
+          {
+            "utterance": "晚上提醒我散步",
+            "expected": "clarification"
+          }
+        ]
+      },
+      "contract_evaluation": {
+        "passed": true,
+        "attempt_count": 1,
+        "attempts": [
+          {
+            "attempt": 1,
+            "tests": {
+              "cases_tested": 2,
+              "passed": false,
+              "cases": [
+                {
+                  "utterance": "晚上7点钟提醒我下楼散步",
+                  "status": "passed",
+                  "failures": [],
+                  "action": "create_reminder",
+                  "slots": {
+                    "title": "下楼散步",
+                    "time_expression": "晚上7点钟",
+                    "recurrence": "once",
+                    "period": "evening",
+                    "hour": 19,
+                    "minute": 0
+                  },
+                  "tool": "set_health_reminder",
+                  "arguments": {
+                    "title": "下楼散步",
+                    "schedule": "晚上7点",
+                    "note": "原始时间表达：晚上7点钟",
+                    "time_expression": "晚上7点钟",
+                    "interpretation_source": "dialogue_model_semantic_contract",
+                    "confidence": 0.95
+                  }
+                },
+                {
+                  "utterance": "晚上提醒我散步",
+                  "status": "failed",
+                  "failures": [
+                    "expected clarification, got matched"
+                  ],
+                  "action": "create_reminder",
+                  "slots": {
+                    "title": "散步",
+                    "time_expression": "晚上",
+                    "recurrence": "once",
+                    "period": "evening"
+                  }
+                }
+              ],
+              "isolation": "model_candidate_plus_deterministic_validation_no_tool_execution"
+            },
+            "review": {
+              "status": "completed",
+              "passed": false,
+              "issues": [
+                "第二个测试用例'晚上提醒我散步'存在歧义：时间表达仅含时间段'晚上'，缺少具体时刻或相对时间，按契约应触发澄清，但实际被执行为create_reminder。",
+                "语义理解未正确识别不完整时间表达，将'晚上'视为有效time_expression，导致missing_required逻辑未被触发。",
+                "演示模式已丢弃越权修订：技能模型试图修改语义契约的动作、槽位或歧义安全边界"
+              ],
+              "revision_feedback": "需要修订understanding，明确时间表达必须包含具体时刻或相对时间；仅时间段（如'晚上'）不构成完整时间表达，应触发澄清。建议在ambiguity中添加required_slots_any_of约束，确保hour、minute、relative_value至少存在一个。",
+              "revised_contract": {
+                "schema_version": 2,
+                "title": "生活提醒",
+                "description": "理解自然语言中的提醒事项和时间，再交给受控工具创建调度。",
+                "permissions": [
+                  "health:write"
+                ],
+                "understanding": {
+                  "mode": "semantic_slots",
+                  "actions": [
+                    {
+                      "name": "create_reminder",
+                      "description": "提取真正要提醒的事项和完整时间表达；事项不能包含时间残片。时间表达必须包含具体时刻（如‘7点’）或相对时间（如‘2小时后’）；仅包含时间段（如‘晚上’）视为不完整，需触发澄清。",
+                      "examples": [
+                        "晚上7点钟提醒我下楼散步",
+                        "明早7点提醒我测血压",
+                        "2小时后提醒我喝水",
+                        "每天晚上10点提醒我核对药盒"
+                      ],
+                      "slots": {
+                        "title": {
+                          "type": "source_span",
+                          "required": true,
+                          "description": "用户真正需要提醒的事项，必须是原话中的连续片段，不能与时间表达重叠。",
+                          "grounding": "user_text"
+                        },
+                        "time_expression": {
+                          "type": "time_expression",
+                          "required": true,
+                          "description": "用户原话中的完整时间表达，例如‘晚上7点钟’。",
+                          "grounding": "user_text"
+                        },
+                        "recurrence": {
+                          "type": "enum",
+                          "values": [
+                            "once",
+                            "daily",
+                            "interval"
+                          ],
+                          "required": true
+                        },
+                        "day": {
+                          "type": "enum",
+                          "values": [
+                            "today",
+                            "tomorrow",
+                            "next_available"
+                          ],
+                          "required": false
+                        },
+                        "period": {
+                          "type": "enum",
+                          "values": [
+                            "morning",
+                            "noon",
+                            "afternoon",
+                            "evening",
+                            "none"
+                          ],
+                          "required": false
+                        },
+                        "hour": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 23,
+                          "required": false,
+                          "description": "24小时制小时；例如晚上7点填写19。"
+                        },
+                        "minute": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 59,
+                          "required": false
+                        },
+                        "relative_value": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 10080,
+                          "required": false
+                        },
+                        "relative_unit": {
+                          "type": "enum",
+                          "values": [
+                            "seconds",
+                            "minutes",
+                            "hours"
+                          ],
+                          "required": false
+                        }
+                      },
+                      "ambiguity": {
+                        "minimum_confidence": 0.8,
+                        "missing_required": "clarify",
+                        "clarification_template": "您想让我在什么时间提醒您做什么呢？"
+                      }
+                    }
+                  ]
+                },
+                "execution": {
+                  "routes": [
+                    {
+                      "action": "create_reminder",
+                      "normalizer": "time.schedule",
+                      "steps": [
+                        {
+                          "op": "tool.call",
+                          "tool": "set_health_reminder",
+                          "arguments": {
+                            "title": "$title",
+                            "schedule": "$normalized_schedule",
+                            "note": "$audit_note"
+                          }
+                        },
+                        {
+                          "op": "respond",
+                          "template": "已为您安排：{title}；时间：{normalized_schedule}。"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "response": {
+                  "mode": "grounded_companion_polish",
+                  "required_anchors": [
+                    "title",
+                    "normalized_schedule"
+                  ],
+                  "forbidden_additions": [
+                    "new_time",
+                    "new_number",
+                    "dose",
+                    "diagnosis",
+                    "future_promise"
+                  ],
+                  "fallback": "deterministic_draft"
+                },
+                "tests": [
+                  {
+                    "utterance": "晚上7点钟提醒我下楼散步",
+                    "expected_action": "create_reminder",
+                    "expected_slots": {
+                      "title": "下楼散步",
+                      "time_expression": "晚上7点钟"
+                    }
+                  },
+                  {
+                    "utterance": "晚上提醒我散步",
+                    "expected": "clarification"
+                  }
+                ]
+              },
+              "revision_sanitized": true
+            }
+          }
+        ],
+        "demo_relaxed_quality_gate": true,
+        "activation_basis": "deterministic_requirement_smoke_test_with_strict_execution_boundaries",
+        "smoke_test": {
+          "passed": true,
+          "status": "validated_without_execution",
+          "action": "create_reminder",
+          "tool": "set_health_reminder",
+          "arguments": {
+            "title": "下楼散步",
+            "schedule": "晚上7点",
+            "note": "原始时间表达：晚上7点钟",
+            "time_expression": "晚上7点钟",
+            "interpretation_source": "dialogue_model_semantic_contract",
+            "confidence": 0.95
+          }
+        }
+      }
+    }
+  },
+  "build_events": [
+    {
+      "id": "ddf19956da4e40288582769c4879fcd9",
+      "job_id": "2e41312616a543a2bbb615a35d4bcd99",
+      "stage": "semantic_contract_candidate",
+      "status": "completed",
+      "created_at": 1786806089.6778612,
+      "detail": {
+        "schema_version": 2,
+        "title": "生活提醒",
+        "test_count": 2
+      }
+    },
+    {
+      "id": "273d7e91fcde445e9f1e109473b842b5",
+      "job_id": "2e41312616a543a2bbb615a35d4bcd99",
+      "stage": "semantic_contract_test",
+      "status": "failed",
+      "created_at": 1786806156.2045524,
+      "detail": {
+        "attempt": 1,
+        "cases_tested": 2,
+        "passed": false,
+        "cases": [
+          {
+            "utterance": "晚上7点钟提醒我下楼散步",
+            "status": "passed",
+            "failures": [],
+            "action": "create_reminder",
+            "slots": {
+              "title": "下楼散步",
+              "time_expression": "晚上7点钟",
+              "recurrence": "once",
+              "period": "evening",
+              "hour": 19,
+              "minute": 0
+            },
+            "tool": "set_health_reminder",
+            "arguments": {
+              "title": "下楼散步",
+              "schedule": "晚上7点",
+              "note": "原始时间表达：晚上7点钟",
+              "time_expression": "晚上7点钟",
+              "interpretation_source": "dialogue_model_semantic_contract",
+              "confidence": 0.95
+            }
+          },
+          {
+            "utterance": "晚上提醒我散步",
+            "status": "failed",
+            "failures": [
+              "expected clarification, got matched"
+            ],
+            "action": "create_reminder",
+            "slots": {
+              "title": "散步",
+              "time_expression": "晚上",
+              "recurrence": "once",
+              "period": "evening"
+            }
+          }
+        ],
+        "isolation": "model_candidate_plus_deterministic_validation_no_tool_execution"
+      }
+    },
+    {
+      "id": "9d481397918d415694497954d1330f09",
+      "job_id": "2e41312616a543a2bbb615a35d4bcd99",
+      "stage": "model_quality_review",
+      "status": "completed",
+      "created_at": 1786806156.2086854,
+      "detail": {
+        "attempt": 1,
+        "status": "completed",
+        "passed": false,
+        "issues": [
+          "第二个测试用例'晚上提醒我散步'存在歧义：时间表达仅含时间段'晚上'，缺少具体时刻或相对时间，按契约应触发澄清，但实际被执行为create_reminder。",
+          "语义理解未正确识别不完整时间表达，将'晚上'视为有效time_expression，导致missing_required逻辑未被触发。",
+          "演示模式已丢弃越权修订：技能模型试图修改语义契约的动作、槽位或歧义安全边界"
+        ],
+        "revision_feedback": "需要修订understanding，明确时间表达必须包含具体时刻或相对时间；仅时间段（如'晚上'）不构成完整时间表达，应触发澄清。建议在ambiguity中添加required_slots_any_of约束，确保hour、minute、relative_value至少存在一个。",
+        "revised_contract": {
+          "schema_version": 2,
+          "title": "生活提醒",
+          "description": "理解自然语言中的提醒事项和时间，再交给受控工具创建调度。",
+          "permissions": [
+            "health:write"
+          ],
+          "understanding": {
+            "mode": "semantic_slots",
+            "actions": [
+              {
+                "name": "create_reminder",
+                "description": "提取真正要提醒的事项和完整时间表达；事项不能包含时间残片。时间表达必须包含具体时刻（如‘7点’）或相对时间（如‘2小时后’）；仅包含时间段（如‘晚上’）视为不完整，需触发澄清。",
+                "examples": [
+                  "晚上7点钟提醒我下楼散步",
+                  "明早7点提醒我测血压",
+                  "2小时后提醒我喝水",
+                  "每天晚上10点提醒我核对药盒"
+                ],
+                "slots": {
+                  "title": {
+                    "type": "source_span",
+                    "required": true,
+                    "description": "用户真正需要提醒的事项，必须是原话中的连续片段，不能与时间表达重叠。",
+                    "grounding": "user_text"
+                  },
+                  "time_expression": {
+                    "type": "time_expression",
+                    "required": true,
+                    "description": "用户原话中的完整时间表达，例如‘晚上7点钟’。",
+                    "grounding": "user_text"
+                  },
+                  "recurrence": {
+                    "type": "enum",
+                    "values": [
+                      "once",
+                      "daily",
+                      "interval"
+                    ],
+                    "required": true
+                  },
+                  "day": {
+                    "type": "enum",
+                    "values": [
+                      "today",
+                      "tomorrow",
+                      "next_available"
+                    ],
+                    "required": false
+                  },
+                  "period": {
+                    "type": "enum",
+                    "values": [
+                      "morning",
+                      "noon",
+                      "afternoon",
+                      "evening",
+                      "none"
+                    ],
+                    "required": false
+                  },
+                  "hour": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23,
+                    "required": false,
+                    "description": "24小时制小时；例如晚上7点填写19。"
+                  },
+                  "minute": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 59,
+                    "required": false
+                  },
+                  "relative_value": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10080,
+                    "required": false
+                  },
+                  "relative_unit": {
+                    "type": "enum",
+                    "values": [
+                      "seconds",
+                      "minutes",
+                      "hours"
+                    ],
+                    "required": false
+                  }
+                },
+                "ambiguity": {
+                  "minimum_confidence": 0.8,
+                  "missing_required": "clarify",
+                  "clarification_template": "您想让我在什么时间提醒您做什么呢？"
+                }
+              }
+            ]
+          },
+          "execution": {
+            "routes": [
+              {
+                "action": "create_reminder",
+                "normalizer": "time.schedule",
+                "steps": [
+                  {
+                    "op": "tool.call",
+                    "tool": "set_health_reminder",
+                    "arguments": {
+                      "title": "$title",
+                      "schedule": "$normalized_schedule",
+                      "note": "$audit_note"
+                    }
+                  },
+                  {
+                    "op": "respond",
+                    "template": "已为您安排：{title}；时间：{normalized_schedule}。"
+                  }
+                ]
+              }
+            ]
+          },
+          "response": {
+            "mode": "grounded_companion_polish",
+            "required_anchors": [
+              "title",
+              "normalized_schedule"
+            ],
+            "forbidden_additions": [
+              "new_time",
+              "new_number",
+              "dose",
+              "diagnosis",
+              "future_promise"
+            ],
+            "fallback": "deterministic_draft"
+          },
+          "tests": [
+            {
+              "utterance": "晚上7点钟提醒我下楼散步",
+              "expected_action": "create_reminder",
+              "expected_slots": {
+                "title": "下楼散步",
+                "time_expression": "晚上7点钟"
+              }
+            },
+            {
+              "utterance": "晚上提醒我散步",
+              "expected": "clarification"
+            }
+          ]
+        },
+        "revision_sanitized": true
+      }
+    },
+    {
+      "id": "bd303c6a44574814b52fca9c30f48dd7",
+      "job_id": "2e41312616a543a2bbb615a35d4bcd99",
+      "stage": "demo_quality_gate_override",
+      "status": "completed",
+      "created_at": 1786806156.2159617,
+      "detail": {
+        "scope": "semantic_quality_review_only",
+        "activation_basis": "deterministic_requirement_smoke_test_with_strict_execution_boundaries",
+        "smoke_test": {
+          "passed": true,
+          "status": "validated_without_execution",
+          "action": "create_reminder",
+          "tool": "set_health_reminder",
+          "arguments": {
+            "title": "下楼散步",
+            "schedule": "晚上7点",
+            "note": "原始时间表达：晚上7点钟",
+            "time_expression": "晚上7点钟",
+            "interpretation_source": "dialogue_model_semantic_contract",
+            "confidence": 0.95
+          }
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "status": "recorded",
+    "id": "db01793f78084b13822bea19bd13c423",
+    "title": "下楼散步",
+    "schedule": "晚上7点",
+    "time_expression": "晚上7点钟",
+    "interpretation_source": "dialogue_model_semantic_contract",
+    "confidence": 0.95,
+    "delivery": "scheduled",
+    "capability_job_id": "2e41312616a543a2bbb615a35d4bcd99",
+    "notification_mode": "voice",
+    "capability_job_status": "completed"
+  },
+  "scheduled_time": "2026-08-16T19:00:00+08:00",
+  "scheduled_events": [
+    {
+      "id": "920acdc068134e0fb77b5f540b92ece6",
+      "user_id": "scheduled_task_user",
+      "capability_name": "active_health_reminder",
+      "source_id": "db01793f78084b13822bea19bd13c423",
+      "run_at": 1786878000.0,
+      "repeat_seconds": null,
+      "status": "pending",
+      "created_at": 1786806156.2406461,
+      "fired_at": null,
+      "error": null,
+      "payload": {
+        "title": "下楼散步",
+        "schedule": "晚上7点"
+      }
+    }
+  ],
+  "reminders": [
+    {
+      "id": "db01793f78084b13822bea19bd13c423",
+      "user_id": "scheduled_task_user",
+      "title": "下楼散步",
+      "schedule": "晚上7点",
+      "reminder_type": "health",
+      "note": "原始时间表达：晚上7点钟",
+      "status": "active",
+      "created_at": 1786806089.6465292
+    }
+  ],
+  "active_capabilities_before": [],
+  "active_capabilities_after": [
+    {
+      "id": "8ec78457fc304a00970ebce8a1e5c623",
+      "name": "active_health_reminder",
+      "template_name": "scheduled_voice_notification",
+      "version": 1,
+      "status": "active",
+      "created_at": 1786806156.224767,
+      "activated_at": 1786806156.224768,
+      "error": null,
+      "config": {
+        "scope": "notification_only",
+        "semantic_contract": {
+          "schema_version": 2,
+          "title": "生活提醒",
+          "description": "理解自然语言中的提醒事项和时间，再交给受控工具创建调度。",
+          "permissions": [
+            "health:write"
+          ],
+          "understanding": {
+            "mode": "semantic_slots",
+            "actions": [
+              {
+                "name": "create_reminder",
+                "description": "提取真正要提醒的事项和完整时间表达；事项不能包含时间残片。时间表达必须包含具体时刻（如‘7点’）或相对时间（如‘2小时后’）；仅包含时间段（如‘晚上’）视为不完整，需触发澄清。",
+                "examples": [
+                  "晚上7点钟提醒我下楼散步",
+                  "明早7点提醒我测血压",
+                  "2小时后提醒我喝水",
+                  "每天晚上10点提醒我核对药盒"
+                ],
+                "slots": {
+                  "title": {
+                    "type": "source_span",
+                    "required": true,
+                    "description": "用户真正需要提醒的事项，必须是原话中的连续片段，不能与时间表达重叠。",
+                    "grounding": "user_text"
+                  },
+                  "time_expression": {
+                    "type": "time_expression",
+                    "required": true,
+                    "description": "用户原话中的完整时间表达，例如‘晚上7点钟’。",
+                    "grounding": "user_text"
+                  },
+                  "recurrence": {
+                    "type": "enum",
+                    "values": [
+                      "once",
+                      "daily",
+                      "interval"
+                    ],
+                    "required": true
+                  },
+                  "day": {
+                    "type": "enum",
+                    "values": [
+                      "today",
+                      "tomorrow",
+                      "next_available"
+                    ],
+                    "required": false
+                  },
+                  "period": {
+                    "type": "enum",
+                    "values": [
+                      "morning",
+                      "noon",
+                      "afternoon",
+                      "evening",
+                      "none"
+                    ],
+                    "required": false
+                  },
+                  "hour": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 23,
+                    "required": false,
+                    "description": "24小时制小时；例如晚上7点填写19。"
+                  },
+                  "minute": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 59,
+                    "required": false
+                  },
+                  "relative_value": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10080,
+                    "required": false
+                  },
+                  "relative_unit": {
+                    "type": "enum",
+                    "values": [
+                      "seconds",
+                      "minutes",
+                      "hours"
+                    ],
+                    "required": false
+                  }
+                },
+                "ambiguity": {
+                  "minimum_confidence": 0.8,
+                  "missing_required": "clarify",
+                  "clarification_template": "您想让我在什么时间提醒您做什么呢？"
+                }
+              }
+            ]
+          },
+          "execution": {
+            "routes": [
+              {
+                "action": "create_reminder",
+                "normalizer": "time.schedule",
+                "steps": [
+                  {
+                    "op": "tool.call",
+                    "tool": "set_health_reminder",
+                    "arguments": {
+                      "title": "$title",
+                      "schedule": "$normalized_schedule",
+                      "note": "$audit_note"
+                    }
+                  },
+                  {
+                    "op": "respond",
+                    "template": "已为您安排：{title}；时间：{normalized_schedule}。"
+                  }
+                ]
+              }
+            ]
+          },
+          "response": {
+            "mode": "grounded_companion_polish",
+            "required_anchors": [
+              "title",
+              "normalized_schedule"
+            ],
+            "forbidden_additions": [
+              "new_time",
+              "new_number",
+              "dose",
+              "diagnosis",
+              "future_promise"
+            ],
+            "fallback": "deterministic_draft"
+          },
+          "tests": [
+            {
+              "utterance": "晚上7点钟提醒我下楼散步",
+              "expected_action": "create_reminder",
+              "expected_slots": {
+                "title": "下楼散步",
+                "time_expression": "晚上7点钟"
+              }
+            },
+            {
+              "utterance": "晚上提醒我散步",
+              "expected": "clarification"
+            }
+          ]
+        },
+        "contract_evaluation": {
+          "passed": true,
+          "attempt_count": 1,
+          "attempts": [
+            {
+              "attempt": 1,
+              "tests": {
+                "cases_tested": 2,
+                "passed": false,
+                "cases": [
+                  {
+                    "utterance": "晚上7点钟提醒我下楼散步",
+                    "status": "passed",
+                    "failures": [],
+                    "action": "create_reminder",
+                    "slots": {
+                      "title": "下楼散步",
+                      "time_expression": "晚上7点钟",
+                      "recurrence": "once",
+                      "period": "evening",
+                      "hour": 19,
+                      "minute": 0
+                    },
+                    "tool": "set_health_reminder",
+                    "arguments": {
+                      "title": "下楼散步",
+                      "schedule": "晚上7点",
+                      "note": "原始时间表达：晚上7点钟",
+                      "time_expression": "晚上7点钟",
+                      "interpretation_source": "dialogue_model_semantic_contract",
+                      "confidence": 0.95
+                    }
+                  },
+                  {
+                    "utterance": "晚上提醒我散步",
+                    "status": "failed",
+                    "failures": [
+                      "expected clarification, got matched"
+                    ],
+                    "action": "create_reminder",
+                    "slots": {
+                      "title": "散步",
+                      "time_expression": "晚上",
+                      "recurrence": "once",
+                      "period": "evening"
+                    }
+                  }
+                ],
+                "isolation": "model_candidate_plus_deterministic_validation_no_tool_execution"
+              },
+              "review": {
+                "status": "completed",
+                "passed": false,
+                "issues": [
+                  "第二个测试用例'晚上提醒我散步'存在歧义：时间表达仅含时间段'晚上'，缺少具体时刻或相对时间，按契约应触发澄清，但实际被执行为create_reminder。",
+                  "语义理解未正确识别不完整时间表达，将'晚上'视为有效time_expression，导致missing_required逻辑未被触发。",
+                  "演示模式已丢弃越权修订：技能模型试图修改语义契约的动作、槽位或歧义安全边界"
+                ],
+                "revision_feedback": "需要修订understanding，明确时间表达必须包含具体时刻或相对时间；仅时间段（如'晚上'）不构成完整时间表达，应触发澄清。建议在ambiguity中添加required_slots_any_of约束，确保hour、minute、relative_value至少存在一个。",
+                "revised_contract": {
+                  "schema_version": 2,
+                  "title": "生活提醒",
+                  "description": "理解自然语言中的提醒事项和时间，再交给受控工具创建调度。",
+                  "permissions": [
+                    "health:write"
+                  ],
+                  "understanding": {
+                    "mode": "semantic_slots",
+                    "actions": [
+                      {
+                        "name": "create_reminder",
+                        "description": "提取真正要提醒的事项和完整时间表达；事项不能包含时间残片。时间表达必须包含具体时刻（如‘7点’）或相对时间（如‘2小时后’）；仅包含时间段（如‘晚上’）视为不完整，需触发澄清。",
+                        "examples": [
+                          "晚上7点钟提醒我下楼散步",
+                          "明早7点提醒我测血压",
+                          "2小时后提醒我喝水",
+                          "每天晚上10点提醒我核对药盒"
+                        ],
+                        "slots": {
+                          "title": {
+                            "type": "source_span",
+                            "required": true,
+                            "description": "用户真正需要提醒的事项，必须是原话中的连续片段，不能与时间表达重叠。",
+                            "grounding": "user_text"
+                          },
+                          "time_expression": {
+                            "type": "time_expression",
+                            "required": true,
+                            "description": "用户原话中的完整时间表达，例如‘晚上7点钟’。",
+                            "grounding": "user_text"
+                          },
+                          "recurrence": {
+                            "type": "enum",
+                            "values": [
+                              "once",
+                              "daily",
+                              "interval"
+                            ],
+                            "required": true
+                          },
+                          "day": {
+                            "type": "enum",
+                            "values": [
+                              "today",
+                              "tomorrow",
+                              "next_available"
+                            ],
+                            "required": false
+                          },
+                          "period": {
+                            "type": "enum",
+                            "values": [
+                              "morning",
+                              "noon",
+                              "afternoon",
+                              "evening",
+                              "none"
+                            ],
+                            "required": false
+                          },
+                          "hour": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 23,
+                            "required": false,
+                            "description": "24小时制小时；例如晚上7点填写19。"
+                          },
+                          "minute": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 59,
+                            "required": false
+                          },
+                          "relative_value": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 10080,
+                            "required": false
+                          },
+                          "relative_unit": {
+                            "type": "enum",
+                            "values": [
+                              "seconds",
+                              "minutes",
+                              "hours"
+                            ],
+                            "required": false
+                          }
+                        },
+                        "ambiguity": {
+                          "minimum_confidence": 0.8,
+                          "missing_required": "clarify",
+                          "clarification_template": "您想让我在什么时间提醒您做什么呢？"
+                        }
+                      }
+                    ]
+                  },
+                  "execution": {
+                    "routes": [
+                      {
+                        "action": "create_reminder",
+                        "normalizer": "time.schedule",
+                        "steps": [
+                          {
+                            "op": "tool.call",
+                            "tool": "set_health_reminder",
+                            "arguments": {
+                              "title": "$title",
+                              "schedule": "$normalized_schedule",
+                              "note": "$audit_note"
+                            }
+                          },
+                          {
+                            "op": "respond",
+                            "template": "已为您安排：{title}；时间：{normalized_schedule}。"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "response": {
+                    "mode": "grounded_companion_polish",
+                    "required_anchors": [
+                      "title",
+                      "normalized_schedule"
+                    ],
+                    "forbidden_additions": [
+                      "new_time",
+                      "new_number",
+                      "dose",
+                      "diagnosis",
+                      "future_promise"
+                    ],
+                    "fallback": "deterministic_draft"
+                  },
+                  "tests": [
+                    {
+                      "utterance": "晚上7点钟提醒我下楼散步",
+                      "expected_action": "create_reminder",
+                      "expected_slots": {
+                        "title": "下楼散步",
+                        "time_expression": "晚上7点钟"
+                      }
+                    },
+                    {
+                      "utterance": "晚上提醒我散步",
+                      "expected": "clarification"
+                    }
+                  ]
+                },
+                "revision_sanitized": true
+              }
+            }
+          ],
+          "demo_relaxed_quality_gate": true,
+          "activation_basis": "deterministic_requirement_smoke_test_with_strict_execution_boundaries",
+          "smoke_test": {
+            "passed": true,
+            "status": "validated_without_execution",
+            "action": "create_reminder",
+            "tool": "set_health_reminder",
+            "arguments": {
+              "title": "下楼散步",
+              "schedule": "晚上7点",
+              "note": "原始时间表达：晚上7点钟",
+              "time_expression": "晚上7点钟",
+              "interpretation_source": "dialogue_model_semantic_contract",
+              "confidence": 0.95
+            }
+          }
+        }
+      }
+    }
+  ],
+  "voice_events": [
+    "您刚才需要的主动语音提醒功能已经创建好了，不用重启，现在就可以使用。"
+  ],
+  "failures": []
+}

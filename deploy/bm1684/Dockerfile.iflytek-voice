@@ -1,0 +1,15 @@
+ARG BASE_IMAGE=ubuntu:22.04
+FROM ${BASE_IMAGE}
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends alsa-utils ca-certificates libstdc++6 python3 python3-pip \
+    && python3 -m pip install --no-cache-dir --only-binary=:all: webrtcvad-wheels==2.0.14 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+ENV PYTHONPATH=/workspace/src \
+    PYTHONUNBUFFERED=1
+
+CMD ["python3", "-m", "smartcare_agent.dashboard", "--help"]

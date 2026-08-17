@@ -1,0 +1,59 @@
+{
+  "scenario": "blood_pressure_record_then_guidance",
+  "executed_on": "BM1684",
+  "synthetic_health_data_only": true,
+  "secrets_redacted": true,
+  "conversation_model": {
+    "configured": true,
+    "name": "qwen3.7-flash",
+    "calls": 1,
+    "thinking_mode": "disabled",
+    "polish_accepted": true
+  },
+  "skill_model": {
+    "configured": true,
+    "name": "deepseek-v4-flash",
+    "calls": 0,
+    "fallback_used": false
+  },
+  "turns": [
+    {
+      "request": "血压146/92，帮我记一下",
+      "answer": "好的，血压146/92 mmHg，我已经帮您记下了。以后想看最近记录或变化，直接问我就行。",
+      "intent": "record_metric",
+      "status": "completed",
+      "latency_ms": 37.31,
+      "tool_calls": ["record_health_metrics"],
+      "evidence": {
+        "metric_type": "blood_pressure",
+        "primary_value": 146,
+        "secondary_value": 92,
+        "unit": "mmHg",
+        "status": "recorded"
+      }
+    },
+    {
+      "request": "我最近血压有一点高，应该怎么调整？",
+      "answer": "您最近一次血压是高压146、低压92毫米汞柱，目前只有一条记录还无法判断变化。建议您按正确姿势复测一次并告诉我结果，日常注意少吃过咸食物、规律作息，身体允许时做舒缓活动。请严格按原处方服用降压药，不要自行调整剂量；若血压反复偏高请联系医生，若出现胸痛伴呼吸困难或卒中征象请立即呼叫急救。",
+      "intent": "query_metric",
+      "status": "completed",
+      "latency_ms": 1357.55,
+      "tool_calls": [
+        "query_metric_history",
+        "analyze_metric_trend",
+        "generate_lifestyle_advice"
+      ],
+      "evidence": {
+        "history_count": 1,
+        "trend": "insufficient_data",
+        "guidance": {
+          "self_measurement": "按正确姿势复测并提供高压、低压和测量时间",
+          "lifestyle": "少吃过咸和腌制食物、规律作息、身体允许时舒缓活动",
+          "medication_boundary": "按原处方服用，不要自行加量、减量或停药",
+          "follow_up": "反复偏高联系医生进一步评估",
+          "emergency": "胸痛伴呼吸困难或卒中征象立即呼叫急救"
+        }
+      }
+    }
+  ]
+}

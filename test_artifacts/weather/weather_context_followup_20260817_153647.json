@@ -1,0 +1,1187 @@
+{
+  "generated_at": "2026-08-17T15:36:47+08:00",
+  "synthetic_data": true,
+  "secrets_redacted": true,
+  "physical_voice_tested": false,
+  "database_isolation": "temporary",
+  "conversation_model": {
+    "configured": true,
+    "name": "qwen3.7-flash",
+    "thinking_mode": "disabled",
+    "calls": [
+      {
+        "role": "conversation",
+        "purpose": "capability_gap_analysis",
+        "elapsed_ms": 815.31,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "general_companion_response",
+        "elapsed_ms": 1088.96,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "installed_skill_intent_selection",
+        "elapsed_ms": 759.55,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "installed_skill_intent_selection",
+        "elapsed_ms": 1070.69,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "grounded_response_polish",
+        "elapsed_ms": 889.89,
+        "returned": true
+      }
+    ]
+  },
+  "skill_model": {
+    "configured": true,
+    "name": "deepseek-v4-flash",
+    "selection": "independent_skill_model",
+    "thinking_mode": "enabled",
+    "calls": [
+      {
+        "role": "skill",
+        "purpose": "workflow_synthesis",
+        "elapsed_ms": 60035.01,
+        "returned": true
+      },
+      {
+        "role": "skill",
+        "purpose": "workflow_synthesis",
+        "elapsed_ms": 61869.29,
+        "returned": true
+      }
+    ]
+  },
+  "turns": [
+    {
+      "request": "今天天气怎么样，我出门要不要带伞？",
+      "answer": "好的，您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。",
+      "intent": "general_chat",
+      "status": "completed",
+      "session_id": "20260817_153438_ed90ad97",
+      "latency_ms": 124681.4,
+      "tool_calls": [
+        "dynamic_capability_runtime"
+      ],
+      "evidence": [
+        {
+          "tool_name": "dynamic_capability_runtime",
+          "success": true,
+          "data": {
+            "capability_name": "skill_50fbd8711cbb",
+            "template_name": "declarative_workflow",
+            "action": "ask_location_for_weather",
+            "created_now": true,
+            "capability_job_id": "52dbe3070ee64cf29623e7d6d817825e",
+            "trace": [],
+            "slots": {
+              "request": "今天天气怎么样，我出门要不要带伞？"
+            },
+            "pending_dialogue": {
+              "status": "awaiting_user_input",
+              "expected_inputs": [
+                "location"
+              ]
+            }
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "request": "我在深圳。",
+      "answer": "中国 广东 深圳现在有雷暴和小冰雹，气温28.7℃。今天最高32.6℃、最低26.8℃。今天最高降水概率87%。按这个预报，出门带把伞更稳妥。",
+      "intent": "weather",
+      "status": "completed",
+      "session_id": "20260817_153438_ed90ad97",
+      "latency_ms": 4754.04,
+      "tool_calls": [
+        "dynamic_capability_runtime",
+        "get_current_weather"
+      ],
+      "evidence": [
+        {
+          "tool_name": "get_current_weather",
+          "success": true,
+          "data": {
+            "status": "ok",
+            "requested_location": "深圳",
+            "location": "中国 广东 深圳",
+            "observed_at": "2026-08-17T15:30",
+            "timezone": "Asia/Shanghai",
+            "condition": "有雷暴和小冰雹",
+            "weather_code": 96,
+            "temperature_c": 28.7,
+            "apparent_temperature_c": 36,
+            "relative_humidity_percent": 89,
+            "precipitation_mm": 0.6,
+            "wind_speed_kmh": 3.9,
+            "temperature_max_c": 32.6,
+            "temperature_min_c": 26.8,
+            "precipitation_probability_percent": 87,
+            "source": "Open-Meteo"
+          },
+          "error": null
+        },
+        {
+          "tool_name": "dynamic_capability_runtime",
+          "success": true,
+          "data": {
+            "capability_name": "skill_50fbd8711cbb",
+            "template_name": "declarative_workflow",
+            "action": "query_weather_with_umbrella_advice",
+            "trace": [
+              {
+                "op": "tool.call",
+                "tool": "get_current_weather",
+                "success": true
+              }
+            ],
+            "slots": {
+              "request": "我在深圳。",
+              "location": "深圳",
+              "weather_info": {
+                "status": "ok",
+                "requested_location": "深圳",
+                "location": "中国 广东 深圳",
+                "observed_at": "2026-08-17T15:30",
+                "timezone": "Asia/Shanghai",
+                "condition": "有雷暴和小冰雹",
+                "weather_code": 96,
+                "temperature_c": 28.7,
+                "apparent_temperature_c": 36,
+                "relative_humidity_percent": 89,
+                "precipitation_mm": 0.6,
+                "wind_speed_kmh": 3.9,
+                "temperature_max_c": 32.6,
+                "temperature_min_c": 26.8,
+                "precipitation_probability_percent": 87,
+                "source": "Open-Meteo"
+              }
+            },
+            "resolved_pending_dialogue": {
+              "original_request": "今天天气怎么样，我出门要不要带伞？",
+              "assistant_follow_up": "好的，您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。",
+              "expected_inputs": [
+                "location"
+              ]
+            }
+          },
+          "error": null
+        }
+      ]
+    }
+  ],
+  "capability_job": {
+    "id": "52dbe3070ee64cf29623e7d6d817825e",
+    "user_id": "synthetic_weather_context_demo",
+    "requirement": "今天天气怎么样，我出门要不要带伞？",
+    "capability_name": "skill_50fbd8711cbb",
+    "template_name": "declarative_workflow",
+    "status": "completed",
+    "error": null,
+    "created_at": 1786952079.9782102,
+    "completed_at": 1786952201.9319546,
+    "config": {
+      "requirement": "今天天气怎么样，我出门要不要带伞？",
+      "required_tools": [
+        "get_current_weather"
+      ],
+      "capability_plan": {
+        "user_goal": "让用户了解今天天气，并根据降水概率得到是否带伞的出行建议",
+        "required_tools": [
+          "get_current_weather"
+        ],
+        "required_permissions": [
+          "external:weather"
+        ],
+        "required_inputs": [
+          "location"
+        ],
+        "success_criteria": [
+          "用户提供城市时，返回该城市当前天气和当日降水概率",
+          "根据降水概率给出是否带伞的明确建议",
+          "用户未提供城市时，自然追问城市名",
+          "回复使用自然敬语并带有轻柔关怀，不虚构结果"
+        ],
+        "safety_rules": [
+          "flat_response_placeholders_only",
+          "least_privilege",
+          "no_unverified_completion_claim",
+          "registered_tools_only",
+          "sandbox_before_activation"
+        ],
+        "test_journeys": [
+          {
+            "name": "complete_input",
+            "expected": "tool_call",
+            "example_request": "今天上海天气怎么样，我出门要带伞吗？"
+          },
+          {
+            "name": "missing_input",
+            "expected": "follow_up",
+            "example_request": "今天天气怎么样，我出门要不要带伞？"
+          }
+        ]
+      },
+      "workflow": {
+        "schema_version": 1,
+        "title": "今日天气与带伞建议",
+        "description": "查询用户指定城市的当前天气和当日降水概率，结合降水情况给出是否带伞的出行建议；城市缺失时先自然追问城市名。",
+        "permissions": [
+          "external:weather"
+        ],
+        "routes": [
+          {
+            "action": "query_weather_with_umbrella_advice",
+            "match": {
+              "contains_all": [],
+              "contains_any": [
+                "天气",
+                "带伞",
+                "下雨"
+              ],
+              "not_contains": []
+            },
+            "extractor": "none",
+            "steps": [
+              {
+                "op": "tool.call",
+                "tool": "get_current_weather",
+                "arguments": {
+                  "location": "$location"
+                },
+                "save_as": "weather_info"
+              },
+              {
+                "op": "respond",
+                "template": "好的，我帮您看了下天气：{weather_info}。出门带不带伞，主要看降水概率；概率高就带上，概率低就不用。路上注意安全，您多当心。"
+              }
+            ]
+          },
+          {
+            "action": "ask_location_for_weather",
+            "match": {
+              "contains_all": [],
+              "contains_any": [
+                "天气",
+                "带伞",
+                "下雨"
+              ],
+              "not_contains": []
+            },
+            "extractor": "none",
+            "steps": [
+              {
+                "op": "respond",
+                "template": "好的，您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。"
+              }
+            ]
+          }
+        ]
+      },
+      "sandbox": {
+        "routes_tested": 2,
+        "results": [
+          {
+            "action": "query_weather_with_umbrella_advice",
+            "status": "passed"
+          },
+          {
+            "action": "ask_location_for_weather",
+            "status": "passed"
+          }
+        ],
+        "isolation": "in_memory_no_tool_execution"
+      },
+      "dialogue_simulation": {
+        "passed": true,
+        "mode": "multi_turn_stubbed_user_simulation",
+        "real_tool_execution": false,
+        "required_tools": [
+          "get_current_weather"
+        ],
+        "journeys": [
+          {
+            "turn": "missing_input",
+            "user": "今天天气怎么样，我出门要不要带伞？",
+            "selected_action": "ask_location_for_weather",
+            "assistant": "好的，您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。",
+            "tool_called": false,
+            "result": "follow_up_required"
+          },
+          {
+            "turn": "complete_input",
+            "user": "深圳，今天天气怎么样，我出门要不要带伞？",
+            "selected_action": "query_weather_with_umbrella_advice",
+            "slots": {
+              "location": "深圳"
+            },
+            "expected_tool": "get_current_weather",
+            "tool_called": true,
+            "result": "passed_with_stubbed_tool"
+          }
+        ]
+      },
+      "feedback": null,
+      "evolution": {
+        "attempt_count": 2,
+        "model_review_status": "deferred",
+        "quality_review_deferred": true,
+        "activation_basis": "registered_tool_contract_validated",
+        "attempts": [
+          {
+            "attempt": 1,
+            "capability_plan": {
+              "user_goal": "帮老年人查询今天天气，并结合降水概率给出出门是否带伞的建议",
+              "required_tools": [
+                "get_current_weather"
+              ],
+              "required_permissions": [
+                "external:weather"
+              ],
+              "required_inputs": [
+                "location"
+              ],
+              "success_criteria": [
+                "收到城市名时调用 get_current_weather 并返回实时天气与降水概率",
+                "回复中自然包含降水概率或是否带伞的建议",
+                "未提供城市时自然追问城市名",
+                "不虚构未完成的查询结果或未来承诺"
+              ],
+              "safety_rules": [
+                "flat_response_placeholders_only",
+                "least_privilege",
+                "no_unverified_completion_claim",
+                "registered_tools_only",
+                "sandbox_before_activation"
+              ],
+              "test_journeys": [
+                {
+                  "name": "complete_input_with_location",
+                  "expected": "tool_call",
+                  "example_request": "北京今天天气怎么样，出门要带伞吗？"
+                },
+                {
+                  "name": "missing_input_no_location",
+                  "expected": "follow_up",
+                  "example_request": "今天天气怎么样，我出门要不要带伞？"
+                },
+                {
+                  "name": "location_only_weather",
+                  "expected": "tool_call",
+                  "example_request": "上海今天天气怎么样？"
+                }
+              ]
+            },
+            "validation": {
+              "passed": false,
+              "attempt": 1,
+              "capability_plan": {},
+              "sandbox": {},
+              "security": {},
+              "dialogue_simulation": {},
+              "error": "能力规划的测试旅程取值无效"
+            },
+            "review": {
+              "passed": false,
+              "blocking": false,
+              "status": "skipped",
+              "deterministic_validation_passed": false,
+              "issues": [],
+              "revision_feedback": "",
+              "reason": "deterministic_validation_failed",
+              "review_on": "user_feedback_or_later_version"
+            }
+          },
+          {
+            "attempt": 2,
+            "capability_plan": {
+              "user_goal": "让用户了解今天天气，并根据降水概率得到是否带伞的出行建议",
+              "required_tools": [
+                "get_current_weather"
+              ],
+              "required_permissions": [
+                "external:weather"
+              ],
+              "required_inputs": [
+                "location"
+              ],
+              "success_criteria": [
+                "用户提供城市时，返回该城市当前天气和当日降水概率",
+                "根据降水概率给出是否带伞的明确建议",
+                "用户未提供城市时，自然追问城市名",
+                "回复使用自然敬语并带有轻柔关怀，不虚构结果"
+              ],
+              "safety_rules": [
+                "flat_response_placeholders_only",
+                "least_privilege",
+                "no_unverified_completion_claim",
+                "registered_tools_only",
+                "sandbox_before_activation"
+              ],
+              "test_journeys": [
+                {
+                  "name": "complete_input",
+                  "expected": "tool_call",
+                  "example_request": "今天上海天气怎么样，我出门要带伞吗？"
+                },
+                {
+                  "name": "missing_input",
+                  "expected": "follow_up",
+                  "example_request": "今天天气怎么样，我出门要不要带伞？"
+                }
+              ]
+            },
+            "validation": {
+              "passed": true,
+              "attempt": 2,
+              "capability_plan": {
+                "user_goal": "让用户了解今天天气，并根据降水概率得到是否带伞的出行建议",
+                "required_tools": [
+                  "get_current_weather"
+                ],
+                "required_permissions": [
+                  "external:weather"
+                ],
+                "required_inputs": [
+                  "location"
+                ],
+                "success_criteria_count": 4,
+                "safety_rules": [
+                  "flat_response_placeholders_only",
+                  "least_privilege",
+                  "no_unverified_completion_claim",
+                  "registered_tools_only",
+                  "sandbox_before_activation"
+                ],
+                "test_journeys": [
+                  {
+                    "name": "complete_input",
+                    "expected": "tool_call",
+                    "example_request": "今天上海天气怎么样，我出门要带伞吗？"
+                  },
+                  {
+                    "name": "missing_input",
+                    "expected": "follow_up",
+                    "example_request": "今天天气怎么样，我出门要不要带伞？"
+                  }
+                ],
+                "consistent": true
+              },
+              "sandbox": {
+                "routes_tested": 2,
+                "results": [
+                  {
+                    "action": "query_weather_with_umbrella_advice",
+                    "status": "passed"
+                  },
+                  {
+                    "action": "ask_location_for_weather",
+                    "status": "passed"
+                  }
+                ],
+                "isolation": "in_memory_no_tool_execution"
+              },
+              "security": {
+                "permissions": [
+                  "external:weather"
+                ],
+                "forbidden_fields": "none"
+              },
+              "dialogue_simulation": {
+                "passed": true,
+                "mode": "multi_turn_stubbed_user_simulation",
+                "real_tool_execution": false,
+                "required_tools": [
+                  "get_current_weather"
+                ],
+                "journeys": [
+                  {
+                    "turn": "missing_input",
+                    "user": "今天天气怎么样，我出门要不要带伞？",
+                    "selected_action": "ask_location_for_weather",
+                    "assistant": "好的，您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。",
+                    "tool_called": false,
+                    "result": "follow_up_required"
+                  },
+                  {
+                    "turn": "complete_input",
+                    "user": "深圳，今天天气怎么样，我出门要不要带伞？",
+                    "selected_action": "query_weather_with_umbrella_advice",
+                    "slots": {
+                      "location": "深圳"
+                    },
+                    "expected_tool": "get_current_weather",
+                    "tool_called": true,
+                    "result": "passed_with_stubbed_tool"
+                  }
+                ]
+              }
+            },
+            "review": {
+              "passed": false,
+              "blocking": false,
+              "status": "deferred",
+              "deterministic_validation_passed": true,
+              "issues": [],
+              "revision_feedback": "",
+              "reason": "registered_tool_contract_fast_path",
+              "review_on": "user_feedback_or_later_version"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "build_events": [
+    {
+      "id": "40a82b55928d47bfb626bd83f93ee800",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "analyze_requirement",
+      "status": "completed",
+      "created_at": 1786952079.9822283,
+      "detail": {
+        "requirement": "今天天气怎么样，我出门要不要带伞？",
+        "synthesis_requirement": "今天天气怎么样，我出门要不要带伞？"
+      }
+    },
+    {
+      "id": "d2161a4c4ad24b4b810ca55c48a3554d",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "search_tools",
+      "status": "completed",
+      "created_at": 1786952079.9867399,
+      "detail": {
+        "available_tools": [
+          {
+            "name": "analyze_metric_trend",
+            "description": "分析健康指标趋势",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "basic_health_risk_screening",
+            "description": "根据已有记录执行基础风险筛查",
+            "category": "risk",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "check_drug_interaction",
+            "description": "整理需要核对相互作用的药物清单",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "generate_lifestyle_advice",
+            "description": "生成基础饮食、运动或睡眠建议",
+            "category": "lifestyle",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "get_current_weather",
+            "description": "使用固定受控接口查询指定城市的当前天气和当日预报；location必须来自本轮用户原话中的城市或地区，不能在技能中写死",
+            "category": "external_weather",
+            "permission": "external:weather",
+            "input_fields": [
+              "location"
+            ],
+            "output_fields": [
+              "requested_location",
+              "location",
+              "observed_at",
+              "timezone",
+              "condition",
+              "temperature_c",
+              "temperature_max_c",
+              "temperature_min_c",
+              "precipitation_probability_percent",
+              "source"
+            ],
+            "discovery_terms": [
+              "天气",
+              "气温",
+              "下雨",
+              "weather",
+              "forecast"
+            ]
+          },
+          {
+            "name": "interpret_health_indicator",
+            "description": "对最近一次健康指标做辅助解读",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "list_health_reminders",
+            "description": "列出健康提醒",
+            "category": "reminder",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "list_medications",
+            "description": "列出当前用药记录",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "load_health_profile",
+            "description": "加载用户健康档案",
+            "category": "profile",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "medication_uncertainty_guidance",
+            "description": "处理无法确认是否已经服药的情况",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "parse_checkup_text",
+            "description": "保存并结构化体检报告文本",
+            "category": "checkup",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "query_metric_history",
+            "description": "查询历史健康指标",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_health_metrics",
+            "description": "记录血压、血糖、体重、心率或体温",
+            "category": "metric",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_lifestyle",
+            "description": "记录饮食、运动或睡眠事件",
+            "category": "lifestyle",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_medication",
+            "description": "记录用户陈述的当前用药",
+            "category": "medication",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "set_health_reminder",
+            "description": "保存一条经过普通对话模型理解、确定性时间校验的提醒；title、schedule和note必须来自当前用户请求，技能不得写死示例值",
+            "category": "reminder",
+            "permission": "health:write",
+            "input_fields": [
+              "title",
+              "schedule",
+              "note"
+            ],
+            "output_fields": [
+              "id",
+              "title",
+              "schedule",
+              "status"
+            ],
+            "discovery_terms": [
+              "提醒",
+              "闹钟",
+              "定时"
+            ]
+          },
+          {
+            "name": "update_health_profile",
+            "description": "更新用户主动提供的健康档案字段",
+            "category": "profile",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          }
+        ],
+        "required_tools": [
+          "get_current_weather"
+        ]
+      }
+    },
+    {
+      "id": "7e510ff4527f427a89f2df145f0d8819",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "synthesize_workflow",
+      "status": "completed",
+      "created_at": 1786952140.0249405,
+      "detail": {
+        "attempt": 1,
+        "title": "今日天气与带伞建议",
+        "capability_plan": {
+          "user_goal": "帮老年人查询今天天气，并结合降水概率给出出门是否带伞的建议",
+          "required_tools": [
+            "get_current_weather"
+          ],
+          "required_permissions": [
+            "external:weather"
+          ],
+          "required_inputs": [
+            "location"
+          ],
+          "success_criteria": [
+            "收到城市名时调用 get_current_weather 并返回实时天气与降水概率",
+            "回复中自然包含降水概率或是否带伞的建议",
+            "未提供城市时自然追问城市名",
+            "不虚构未完成的查询结果或未来承诺"
+          ],
+          "safety_rules": [
+            "flat_response_placeholders_only",
+            "least_privilege",
+            "no_unverified_completion_claim",
+            "registered_tools_only",
+            "sandbox_before_activation"
+          ],
+          "test_journeys": [
+            {
+              "name": "complete_input_with_location",
+              "expected": "tool_call",
+              "example_request": "北京今天天气怎么样，出门要带伞吗？"
+            },
+            {
+              "name": "missing_input_no_location",
+              "expected": "follow_up",
+              "example_request": "今天天气怎么样，我出门要不要带伞？"
+            },
+            {
+              "name": "location_only_weather",
+              "expected": "tool_call",
+              "example_request": "上海今天天气怎么样？"
+            }
+          ]
+        },
+        "workflow": {
+          "schema_version": 1,
+          "title": "今日天气与带伞建议",
+          "description": "根据用户提供的城市查询当前天气和当日降水概率，自然给出出门是否带伞的建议；城市缺失时先追问城市名。",
+          "permissions": [
+            "external:weather"
+          ],
+          "routes": [
+            {
+              "action": "query_weather",
+              "match": {
+                "contains_all": [],
+                "contains_any": [
+                  "天气",
+                  "带伞"
+                ],
+                "not_contains": []
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "tool.call",
+                  "tool": "get_current_weather",
+                  "arguments": {
+                    "location": "$location"
+                  },
+                  "save_as": "weather_info"
+                },
+                {
+                  "op": "respond",
+                  "template": "为您查到了天气：{weather_info}。出门要不要带伞，可以参考降水概率；如果降水概率较高，别忘了带伞。雨天路滑，您多当心。",
+                  "missing_template": "您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。"
+                }
+              ]
+            },
+            {
+              "action": "ask_location",
+              "match": {
+                "contains_all": [],
+                "contains_any": [
+                  "天气",
+                  "带伞"
+                ],
+                "not_contains": []
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "respond",
+                  "template": "好的，您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "d25ea4f25426423ebd48963bad439d34",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "plan_workflow_validation",
+      "status": "failed",
+      "created_at": 1786952140.0319586,
+      "detail": {
+        "attempt": 1,
+        "error": "能力规划的测试旅程取值无效"
+      }
+    },
+    {
+      "id": "7c896ed3ae0b42499256363a4f43711d",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "candidate_validation",
+      "status": "failed",
+      "created_at": 1786952140.0344608,
+      "detail": {
+        "attempt": 1,
+        "error": "能力规划的测试旅程取值无效"
+      }
+    },
+    {
+      "id": "baa2fe39bc704bc0b50b3f5cbef16238",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "model_quality_review",
+      "status": "skipped",
+      "created_at": 1786952140.0364702,
+      "detail": {
+        "attempt": 1,
+        "passed": false,
+        "blocking": false,
+        "status": "skipped",
+        "deterministic_validation_passed": false,
+        "issues": [],
+        "revision_feedback": "",
+        "reason": "deterministic_validation_failed",
+        "review_on": "user_feedback_or_later_version"
+      }
+    },
+    {
+      "id": "78b73e1b6a214e72a5a168afe2c0cdc1",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "candidate_revision",
+      "status": "requested",
+      "created_at": 1786952140.0384738,
+      "detail": {
+        "attempt": 1,
+        "revision_feedback": "平台确定性验证错误：能力规划的测试旅程取值无效。必须先修复平台确定性验证错误，不能用体验建议覆盖、绕过或弱化它；工作流总路由为1到8条，每个match短语列表最多12条；match只是普通模型语义选择的少量提示，不得枚举时间词、事项词和同义词；合并执行行为相同的路由，优先最小充分设计。"
+      }
+    },
+    {
+      "id": "db30a67c16724cb598245d5e9d8d8342",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "synthesize_workflow",
+      "status": "completed",
+      "created_at": 1786952201.9099147,
+      "detail": {
+        "attempt": 2,
+        "title": "今日天气与带伞建议",
+        "capability_plan": {
+          "user_goal": "让用户了解今天天气，并根据降水概率得到是否带伞的出行建议",
+          "required_tools": [
+            "get_current_weather"
+          ],
+          "required_permissions": [
+            "external:weather"
+          ],
+          "required_inputs": [
+            "location"
+          ],
+          "success_criteria": [
+            "用户提供城市时，返回该城市当前天气和当日降水概率",
+            "根据降水概率给出是否带伞的明确建议",
+            "用户未提供城市时，自然追问城市名",
+            "回复使用自然敬语并带有轻柔关怀，不虚构结果"
+          ],
+          "safety_rules": [
+            "flat_response_placeholders_only",
+            "least_privilege",
+            "no_unverified_completion_claim",
+            "registered_tools_only",
+            "sandbox_before_activation"
+          ],
+          "test_journeys": [
+            {
+              "name": "complete_input",
+              "expected": "tool_call",
+              "example_request": "今天上海天气怎么样，我出门要带伞吗？"
+            },
+            {
+              "name": "missing_input",
+              "expected": "follow_up",
+              "example_request": "今天天气怎么样，我出门要不要带伞？"
+            }
+          ]
+        },
+        "workflow": {
+          "schema_version": 1,
+          "title": "今日天气与带伞建议",
+          "description": "查询用户指定城市的当前天气和当日降水概率，结合降水情况给出是否带伞的出行建议；城市缺失时先自然追问城市名。",
+          "permissions": [
+            "external:weather"
+          ],
+          "routes": [
+            {
+              "action": "query_weather_with_umbrella_advice",
+              "match": {
+                "contains_all": [],
+                "contains_any": [
+                  "天气",
+                  "带伞",
+                  "下雨"
+                ],
+                "not_contains": []
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "tool.call",
+                  "tool": "get_current_weather",
+                  "arguments": {
+                    "location": "$location"
+                  },
+                  "save_as": "weather_info"
+                },
+                {
+                  "op": "respond",
+                  "template": "好的，我帮您看了下天气：{weather_info}。出门带不带伞，主要看降水概率；概率高就带上，概率低就不用。路上注意安全，您多当心。"
+                }
+              ]
+            },
+            {
+              "action": "ask_location_for_weather",
+              "match": {
+                "contains_all": [],
+                "contains_any": [
+                  "天气",
+                  "带伞",
+                  "下雨"
+                ],
+                "not_contains": []
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "respond",
+                  "template": "好的，您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "38c3f50f253a459ab366d832dd325ce3",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "plan_workflow_validation",
+      "status": "completed",
+      "created_at": 1786952201.9129198,
+      "detail": {
+        "attempt": 2,
+        "user_goal": "让用户了解今天天气，并根据降水概率得到是否带伞的出行建议",
+        "required_tools": [
+          "get_current_weather"
+        ],
+        "required_permissions": [
+          "external:weather"
+        ],
+        "required_inputs": [
+          "location"
+        ],
+        "success_criteria_count": 4,
+        "safety_rules": [
+          "flat_response_placeholders_only",
+          "least_privilege",
+          "no_unverified_completion_claim",
+          "registered_tools_only",
+          "sandbox_before_activation"
+        ],
+        "test_journeys": [
+          {
+            "name": "complete_input",
+            "expected": "tool_call",
+            "example_request": "今天上海天气怎么样，我出门要带伞吗？"
+          },
+          {
+            "name": "missing_input",
+            "expected": "follow_up",
+            "example_request": "今天天气怎么样，我出门要不要带伞？"
+          }
+        ],
+        "consistent": true
+      }
+    },
+    {
+      "id": "e406e3f149c3446a8cecf8db01cd7146",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "sandbox_test",
+      "status": "completed",
+      "created_at": 1786952201.9149225,
+      "detail": {
+        "attempt": 2,
+        "routes_tested": 2,
+        "results": [
+          {
+            "action": "query_weather_with_umbrella_advice",
+            "status": "passed"
+          },
+          {
+            "action": "ask_location_for_weather",
+            "status": "passed"
+          }
+        ],
+        "isolation": "in_memory_no_tool_execution"
+      }
+    },
+    {
+      "id": "00da39ddba7c4be9b4f02e61547e5259",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "dialogue_simulation",
+      "status": "completed",
+      "created_at": 1786952201.9174244,
+      "detail": {
+        "attempt": 2,
+        "passed": true,
+        "mode": "multi_turn_stubbed_user_simulation",
+        "real_tool_execution": false,
+        "required_tools": [
+          "get_current_weather"
+        ],
+        "journeys": [
+          {
+            "turn": "missing_input",
+            "user": "今天天气怎么样，我出门要不要带伞？",
+            "selected_action": "ask_location_for_weather",
+            "assistant": "好的，您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。",
+            "tool_called": false,
+            "result": "follow_up_required"
+          },
+          {
+            "turn": "complete_input",
+            "user": "深圳，今天天气怎么样，我出门要不要带伞？",
+            "selected_action": "query_weather_with_umbrella_advice",
+            "slots": {
+              "location": "深圳"
+            },
+            "expected_tool": "get_current_weather",
+            "tool_called": true,
+            "result": "passed_with_stubbed_tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7658a7a1d5f2435a8f34115617922b66",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "permission_security_scan",
+      "status": "completed",
+      "created_at": 1786952201.9199321,
+      "detail": {
+        "attempt": 2,
+        "permissions": [
+          "external:weather"
+        ],
+        "forbidden_fields": "none"
+      }
+    },
+    {
+      "id": "92323604529949189be9f871e4ca1347",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "model_quality_review",
+      "status": "deferred",
+      "created_at": 1786952201.921936,
+      "detail": {
+        "attempt": 2,
+        "passed": false,
+        "blocking": false,
+        "status": "deferred",
+        "deterministic_validation_passed": true,
+        "issues": [],
+        "revision_feedback": "",
+        "reason": "registered_tool_contract_fast_path",
+        "review_on": "user_feedback_or_later_version"
+      }
+    },
+    {
+      "id": "3eee5c953f1a428fa43596079815e3eb",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "hot_load",
+      "status": "ready",
+      "created_at": 1786952201.9234357,
+      "detail": {
+        "workflow_schema_version": 1,
+        "candidate_attempt": 2,
+        "activation_basis": "registered_tool_contract_validated"
+      }
+    },
+    {
+      "id": "eafebc36473c4281ae47830aa19f4a9c",
+      "job_id": "52dbe3070ee64cf29623e7d6d817825e",
+      "stage": "hot_load",
+      "status": "completed",
+      "created_at": 1786952201.9299505,
+      "detail": {
+        "capability_name": "skill_50fbd8711cbb",
+        "version": 1
+      }
+    }
+  ],
+  "pending_context_after_first": {
+    "original_request": "今天天气怎么样，我出门要不要带伞？",
+    "assistant_follow_up": "好的，您想查哪个城市的天气呢？告诉我城市名，我帮您看看今天要不要带伞。",
+    "expected_inputs": [
+      "location"
+    ],
+    "session_id": "20260817_153438_ed90ad97",
+    "created_at": 1786952202.7381752
+  },
+  "pending_context_after_second": null,
+  "failures": []
+}

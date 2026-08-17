@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-08-15T22:45:42+08:00",
+  "synthetic_data": true,
+  "prompt": "晚上7点钟提醒我下楼散步",
+  "answer": "晚上7点下楼散步的提醒已保存。不过主动提醒功能没能成功安排，原因是技能模型在修改相关规则时遇到了限制，这个失败情况已经记录下来了。",
+  "intent": "reminder",
+  "total_elapsed_ms": 40615.57,
+  "capability_job_elapsed_ms": 37325.02,
+  "conversation_model": {
+    "name": "qwen3.7-flash",
+    "thinking_mode": "disabled",
+    "calls": [
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 2267.95,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 1034.9,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "semantic_interpretation",
+        "elapsed_ms": 1093.12,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "grounded_response_polish",
+        "elapsed_ms": 944.1,
+        "returned": true
+      }
+    ]
+  },
+  "skill_model": {
+    "name": "deepseek-v4-flash",
+    "thinking_mode": "enabled",
+    "json_mode": true,
+    "transport": "streaming_sse",
+    "completion_detection": "finish_reason_or_done_marker",
+    "inactivity_timeout_seconds": 120.0,
+    "calls": [
+      {
+        "role": "skill",
+        "purpose": "semantic_contract_quality_review",
+        "elapsed_ms": 35159.41,
+        "returned": true
+      }
+    ],
+    "configured": true,
+    "call_boundary_entered": true,
+    "real_request_eligible": true,
+    "response_received": true,
+    "reason": "the fixed seed contract is tested, then the independent skill model critiques the evidence and may propose a constrained revision"
+  },
+  "job": {
+    "id": "da690ac171af44fca1b5e431f5e65057",
+    "user_id": "scheduled_task_user",
+    "requirement": "晚上7点钟提醒我下楼散步",
+    "capability_name": "active_health_reminder",
+    "template_name": "scheduled_voice_notification",
+    "status": "failed",
+    "error": "技能模型试图修改语义契约的动作、槽位或歧义安全边界",
+    "created_at": 1786805104.0670114,
+    "completed_at": 1786805141.3920298,
+    "config": {
+      "initial_event": {
+        "user_id": "scheduled_task_user",
+        "reminder_id": "a792edbd3ee147dd87627f10094a2713",
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "base_time": 1786805101.7560296,
+        "raw_request": "晚上7点钟提醒我下楼散步"
+      }
+    }
+  },
+  "build_events": [
+    {
+      "id": "642dee802d9a4a298fcf54321a848e85",
+      "job_id": "da690ac171af44fca1b5e431f5e65057",
+      "stage": "semantic_contract_candidate",
+      "status": "completed",
+      "created_at": 1786805104.0932505,
+      "detail": {
+        "schema_version": 2,
+        "title": "生活提醒",
+        "test_count": 2
+      }
+    },
+    {
+      "id": "ae2947ba13074f7190690ee370f5f4e0",
+      "job_id": "da690ac171af44fca1b5e431f5e65057",
+      "stage": "semantic_contract_test",
+      "status": "failed",
+      "created_at": 1786805141.3879688,
+      "detail": {
+        "error": "技能模型试图修改语义契约的动作、槽位或歧义安全边界"
+      }
+    }
+  ],
+  "evidence": {
+    "status": "recorded",
+    "id": "a792edbd3ee147dd87627f10094a2713",
+    "title": "下楼散步",
+    "schedule": "晚上7点",
+    "time_expression": "晚上7点钟",
+    "interpretation_source": "dialogue_model_semantic_contract",
+    "confidence": 0.95,
+    "delivery": "failed",
+    "capability_job_id": "da690ac171af44fca1b5e431f5e65057",
+    "notification_mode": "voice",
+    "capability_job_status": "failed",
+    "delivery_error": "技能模型试图修改语义契约的动作、槽位或歧义安全边界"
+  },
+  "scheduled_time": null,
+  "scheduled_events": [],
+  "reminders": [
+    {
+      "id": "a792edbd3ee147dd87627f10094a2713",
+      "user_id": "scheduled_task_user",
+      "title": "下楼散步",
+      "schedule": "晚上7点",
+      "reminder_type": "health",
+      "note": "原始时间表达：晚上7点钟",
+      "status": "active",
+      "created_at": 1786805104.0631318
+    }
+  ],
+  "active_capabilities_before": [],
+  "active_capabilities_after": [],
+  "voice_events": [
+    "您刚才需要的新功能没有创建成功：技能模型试图修改语义契约的动作、槽位或歧义安全边界。我已经保留了失败记录。"
+  ],
+  "failures": [
+    "scheduled-task capability did not reach completed state",
+    "reminder was not scheduled after capability creation",
+    "scheduled event was not persisted",
+    "skill-model quality review was not recorded"
+  ]
+}

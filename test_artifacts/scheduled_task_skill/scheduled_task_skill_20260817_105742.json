@@ -1,0 +1,1115 @@
+{
+  "generated_at": "2026-08-17T10:57:42+08:00",
+  "synthetic_data": true,
+  "prompt": "晚上7点钟提醒我下楼散步",
+  "answer": "好的，提醒功能已为您准备好。晚上7点下楼散步的安排已经定好，时间到了我会用语音提醒您。",
+  "intent": "reminder",
+  "total_elapsed_ms": 91161.78,
+  "capability_job_elapsed_ms": 89382.84,
+  "conversation_model": {
+    "name": "qwen3.7-flash",
+    "thinking_mode": "disabled",
+    "calls": [
+      {
+        "role": "conversation",
+        "purpose": "reminder_understanding",
+        "elapsed_ms": 690.17,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "other",
+        "elapsed_ms": 677.2,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "grounded_response_polish",
+        "elapsed_ms": 1034.44,
+        "returned": true
+      }
+    ]
+  },
+  "skill_model": {
+    "name": "deepseek-v4-flash",
+    "thinking_mode": "enabled",
+    "json_mode": true,
+    "transport": "streaming_sse",
+    "completion_detection": "finish_reason_or_done_marker",
+    "inactivity_timeout_seconds": 120.0,
+    "demo_relaxed_skill_review": false,
+    "calls": [
+      {
+        "role": "skill",
+        "purpose": "workflow_synthesis",
+        "elapsed_ms": 88655.75,
+        "returned": true
+      }
+    ],
+    "configured": true,
+    "call_boundary_entered": true,
+    "real_request_eligible": true,
+    "response_received": true,
+    "first_pass_fast_path": true,
+    "reason": "first reminder uses bounded independent skill-model generation attempts; the first candidate that passes deterministic validation can hot load, while experience review is deferred to feedback or a later version"
+  },
+  "job": {
+    "id": "ecbb3b0023de4820adcb30c79d067269",
+    "user_id": "scheduled_task_user",
+    "requirement": "晚上7点钟提醒我下楼散步",
+    "capability_name": "active_health_reminder",
+    "template_name": "declarative_workflow",
+    "status": "completed",
+    "error": null,
+    "created_at": 1786935371.789783,
+    "completed_at": 1786935461.1726239,
+    "config": {
+      "requirement": "创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+      "required_tools": [
+        "set_health_reminder"
+      ],
+      "capability_plan": {
+        "user_goal": "让居家老人用一句话把想做的事和时间交代清楚后，创建一条健康生活提醒并交给确定性调度器安排；信息不足时只自然追问必要内容。",
+        "required_tools": [
+          "set_health_reminder"
+        ],
+        "required_permissions": [
+          "health:write"
+        ],
+        "required_inputs": [
+          "title",
+          "schedule",
+          "note"
+        ],
+        "success_criteria": [
+          "set_health_reminder被调用，title/schedule/note全部来自本轮用户原话的$占位符",
+          "工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排",
+          "信息不足时只追问事项和时间，不虚构提醒已生效",
+          "回复为短句口语化，使用“您”，避免字段播报和医疗诊断"
+        ],
+        "safety_rules": [
+          "flat_response_placeholders_only",
+          "least_privilege",
+          "no_unverified_completion_claim",
+          "registered_tools_only",
+          "sandbox_before_activation"
+        ],
+        "test_journeys": [
+          {
+            "name": "complete_input",
+            "expected": "tool_call",
+            "example_request": "提醒我明天早上八点吃降压药"
+          },
+          {
+            "name": "missing_input",
+            "expected": "follow_up",
+            "example_request": "能提醒我一下吗"
+          }
+        ]
+      },
+      "workflow": {
+        "schema_version": 1,
+        "title": "主动生活提醒",
+        "description": "根据用户本次提出的事项和已规范化时间，创建一条健康生活提醒，并交给确定性调度器安排；信息不足时只用口语追问必要内容。",
+        "permissions": [
+          "health:write"
+        ],
+        "routes": [
+          {
+            "action": "create_health_reminder",
+            "match": {
+              "contains_any": [
+                "提醒我",
+                "定时提醒",
+                "提醒一下",
+                "设个提醒",
+                "帮我记着"
+              ],
+              "not_contains": [
+                "能",
+                "可以",
+                "吗"
+              ]
+            },
+            "extractor": "none",
+            "steps": [
+              {
+                "op": "tool.call",
+                "tool": "set_health_reminder",
+                "arguments": {
+                  "title": "$title",
+                  "schedule": "$schedule",
+                  "note": "$note"
+                },
+                "save_as": "reminder_result"
+              },
+              {
+                "op": "respond",
+                "template": "好，我听清楚了。您说的事我已经交给时间安排管家去处理，您放心。"
+              }
+            ]
+          },
+          {
+            "action": "ask_reminder_missing_details",
+            "match": {
+              "contains_all": [
+                "提醒"
+              ]
+            },
+            "extractor": "none",
+            "steps": [
+              {
+                "op": "respond",
+                "template": "好的，您想在什么时间提醒自己做什么事呢？您慢慢说，我来帮您记下来。"
+              }
+            ]
+          }
+        ]
+      },
+      "sandbox": {
+        "routes_tested": 2,
+        "results": [
+          {
+            "action": "create_health_reminder",
+            "status": "passed"
+          },
+          {
+            "action": "ask_reminder_missing_details",
+            "status": "passed"
+          }
+        ],
+        "isolation": "in_memory_no_tool_execution"
+      },
+      "dialogue_simulation": {
+        "passed": true,
+        "mode": "multi_turn_stubbed_user_simulation",
+        "real_tool_execution": false,
+        "required_tools": [
+          "set_health_reminder"
+        ],
+        "journeys": [
+          {
+            "turn": "missing_input",
+            "user": "创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+            "selected_action": "ask_reminder_missing_details",
+            "assistant": "好的，您想在什么时间提醒自己做什么事呢？您慢慢说，我来帮您记下来。",
+            "tool_called": false,
+            "result": "follow_up_required"
+          },
+          {
+            "turn": "complete_input",
+            "user": "下楼散步，5分钟后，5分钟后提醒我下楼散步，创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+            "selected_action": "create_health_reminder",
+            "slots": {
+              "title": "下楼散步",
+              "schedule": "5分钟后",
+              "note": "5分钟后提醒我下楼散步"
+            },
+            "expected_tool": "set_health_reminder",
+            "tool_called": true,
+            "result": "passed_with_stubbed_tool"
+          }
+        ]
+      },
+      "feedback": null,
+      "evolution": {
+        "attempt_count": 1,
+        "model_review_status": "deferred",
+        "quality_review_deferred": true,
+        "activation_basis": "registered_tool_contract_validated",
+        "attempts": [
+          {
+            "attempt": 1,
+            "capability_plan": {
+              "user_goal": "让居家老人用一句话把想做的事和时间交代清楚后，创建一条健康生活提醒并交给确定性调度器安排；信息不足时只自然追问必要内容。",
+              "required_tools": [
+                "set_health_reminder"
+              ],
+              "required_permissions": [
+                "health:write"
+              ],
+              "required_inputs": [
+                "title",
+                "schedule",
+                "note"
+              ],
+              "success_criteria": [
+                "set_health_reminder被调用，title/schedule/note全部来自本轮用户原话的$占位符",
+                "工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排",
+                "信息不足时只追问事项和时间，不虚构提醒已生效",
+                "回复为短句口语化，使用“您”，避免字段播报和医疗诊断"
+              ],
+              "safety_rules": [
+                "flat_response_placeholders_only",
+                "least_privilege",
+                "no_unverified_completion_claim",
+                "registered_tools_only",
+                "sandbox_before_activation"
+              ],
+              "test_journeys": [
+                {
+                  "name": "complete_input",
+                  "expected": "tool_call",
+                  "example_request": "提醒我明天早上八点吃降压药"
+                },
+                {
+                  "name": "missing_input",
+                  "expected": "follow_up",
+                  "example_request": "能提醒我一下吗"
+                }
+              ]
+            },
+            "validation": {
+              "passed": true,
+              "attempt": 1,
+              "capability_plan": {
+                "user_goal": "让居家老人用一句话把想做的事和时间交代清楚后，创建一条健康生活提醒并交给确定性调度器安排；信息不足时只自然追问必要内容。",
+                "required_tools": [
+                  "set_health_reminder"
+                ],
+                "required_permissions": [
+                  "health:write"
+                ],
+                "required_inputs": [
+                  "note",
+                  "schedule",
+                  "title"
+                ],
+                "success_criteria_count": 4,
+                "safety_rules": [
+                  "flat_response_placeholders_only",
+                  "least_privilege",
+                  "no_unverified_completion_claim",
+                  "registered_tools_only",
+                  "sandbox_before_activation"
+                ],
+                "test_journeys": [
+                  {
+                    "name": "complete_input",
+                    "expected": "tool_call",
+                    "example_request": "提醒我明天早上八点吃降压药"
+                  },
+                  {
+                    "name": "missing_input",
+                    "expected": "follow_up",
+                    "example_request": "能提醒我一下吗"
+                  }
+                ],
+                "consistent": true
+              },
+              "sandbox": {
+                "routes_tested": 2,
+                "results": [
+                  {
+                    "action": "create_health_reminder",
+                    "status": "passed"
+                  },
+                  {
+                    "action": "ask_reminder_missing_details",
+                    "status": "passed"
+                  }
+                ],
+                "isolation": "in_memory_no_tool_execution"
+              },
+              "security": {
+                "permissions": [
+                  "health:write"
+                ],
+                "forbidden_fields": "none"
+              },
+              "dialogue_simulation": {
+                "passed": true,
+                "mode": "multi_turn_stubbed_user_simulation",
+                "real_tool_execution": false,
+                "required_tools": [
+                  "set_health_reminder"
+                ],
+                "journeys": [
+                  {
+                    "turn": "missing_input",
+                    "user": "创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+                    "selected_action": "ask_reminder_missing_details",
+                    "assistant": "好的，您想在什么时间提醒自己做什么事呢？您慢慢说，我来帮您记下来。",
+                    "tool_called": false,
+                    "result": "follow_up_required"
+                  },
+                  {
+                    "turn": "complete_input",
+                    "user": "下楼散步，5分钟后，5分钟后提醒我下楼散步，创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+                    "selected_action": "create_health_reminder",
+                    "slots": {
+                      "title": "下楼散步",
+                      "schedule": "5分钟后",
+                      "note": "5分钟后提醒我下楼散步"
+                    },
+                    "expected_tool": "set_health_reminder",
+                    "tool_called": true,
+                    "result": "passed_with_stubbed_tool"
+                  }
+                ]
+              }
+            },
+            "review": {
+              "passed": false,
+              "blocking": false,
+              "status": "deferred",
+              "deterministic_validation_passed": true,
+              "issues": [],
+              "revision_feedback": "",
+              "reason": "registered_tool_contract_fast_path",
+              "review_on": "user_feedback_or_later_version"
+            }
+          }
+        ]
+      },
+      "original_requirement": "晚上7点钟提醒我下楼散步",
+      "initial_event": {
+        "user_id": "scheduled_task_user",
+        "reminder_id": "25cc3d9fa24645129657244983a54bca",
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "base_time": 1786935371.077282,
+        "raw_request": "晚上7点钟提醒我下楼散步"
+      }
+    }
+  },
+  "build_events": [
+    {
+      "id": "6e9194cb368847e5b11548a800fde99d",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "understand_reminder",
+      "status": "completed",
+      "created_at": 1786935371.792711,
+      "detail": {
+        "source": "dialogue_model_reminder_understanding",
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "raw_request": "晚上7点钟提醒我下楼散步",
+        "raw_request_saved_for_audit": true
+      }
+    },
+    {
+      "id": "01f968df618948df8d9ece96794af90f",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "validate_reminder_time",
+      "status": "completed",
+      "created_at": 1786935371.7951014,
+      "detail": {
+        "validation": "deterministic",
+        "tool_execution": false,
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "run_at": 1786964400.0,
+        "repeat_seconds": null
+      }
+    },
+    {
+      "id": "537ee348b2c644d596426ef39a6d4a31",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "analyze_requirement",
+      "status": "completed",
+      "created_at": 1786935371.7970283,
+      "detail": {
+        "requirement": "晚上7点钟提醒我下楼散步",
+        "synthesis_requirement": "创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。"
+      }
+    },
+    {
+      "id": "8d54346736fd41c3aa6f8acc0b9dd442",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "search_tools",
+      "status": "completed",
+      "created_at": 1786935371.7994018,
+      "detail": {
+        "available_tools": [
+          {
+            "name": "analyze_metric_trend",
+            "description": "分析健康指标趋势",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "basic_health_risk_screening",
+            "description": "根据已有记录执行基础风险筛查",
+            "category": "risk",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "check_drug_interaction",
+            "description": "整理需要核对相互作用的药物清单",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "generate_lifestyle_advice",
+            "description": "生成基础饮食、运动或睡眠建议",
+            "category": "lifestyle",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "get_current_weather",
+            "description": "使用固定受控接口查询指定城市的当前天气和当日预报；location必须来自本轮用户原话中的城市或地区，不能在技能中写死",
+            "category": "external_weather",
+            "permission": "external:weather",
+            "input_fields": [
+              "location"
+            ],
+            "output_fields": [
+              "requested_location",
+              "location",
+              "observed_at",
+              "timezone",
+              "condition",
+              "temperature_c",
+              "temperature_max_c",
+              "temperature_min_c",
+              "precipitation_probability_percent",
+              "source"
+            ],
+            "discovery_terms": [
+              "天气",
+              "气温",
+              "下雨",
+              "weather",
+              "forecast"
+            ]
+          },
+          {
+            "name": "interpret_health_indicator",
+            "description": "对最近一次健康指标做辅助解读",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "list_health_reminders",
+            "description": "列出健康提醒",
+            "category": "reminder",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "list_medications",
+            "description": "列出当前用药记录",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "load_health_profile",
+            "description": "加载用户健康档案",
+            "category": "profile",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "medication_uncertainty_guidance",
+            "description": "处理无法确认是否已经服药的情况",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "parse_checkup_text",
+            "description": "保存并结构化体检报告文本",
+            "category": "checkup",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "query_metric_history",
+            "description": "查询历史健康指标",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_health_metrics",
+            "description": "记录血压、血糖、体重、心率或体温",
+            "category": "metric",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_lifestyle",
+            "description": "记录饮食、运动或睡眠事件",
+            "category": "lifestyle",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_medication",
+            "description": "记录用户陈述的当前用药",
+            "category": "medication",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "set_health_reminder",
+            "description": "保存一条经过普通对话模型理解、确定性时间校验的提醒；title、schedule和note必须来自当前用户请求，技能不得写死示例值",
+            "category": "reminder",
+            "permission": "health:write",
+            "input_fields": [
+              "title",
+              "schedule",
+              "note"
+            ],
+            "output_fields": [
+              "id",
+              "title",
+              "schedule",
+              "status"
+            ],
+            "discovery_terms": [
+              "提醒",
+              "闹钟",
+              "定时"
+            ]
+          },
+          {
+            "name": "update_health_profile",
+            "description": "更新用户主动提供的健康档案字段",
+            "category": "profile",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          }
+        ],
+        "required_tools": [
+          "set_health_reminder"
+        ]
+      }
+    },
+    {
+      "id": "cc3ee83679324adfa12bf46ed0989f0a",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "synthesize_workflow",
+      "status": "completed",
+      "created_at": 1786935460.4580646,
+      "detail": {
+        "attempt": 1,
+        "title": "主动生活提醒",
+        "capability_plan": {
+          "user_goal": "让居家老人用一句话把想做的事和时间交代清楚后，创建一条健康生活提醒并交给确定性调度器安排；信息不足时只自然追问必要内容。",
+          "required_tools": [
+            "set_health_reminder"
+          ],
+          "required_permissions": [
+            "health:write"
+          ],
+          "required_inputs": [
+            "title",
+            "schedule",
+            "note"
+          ],
+          "success_criteria": [
+            "set_health_reminder被调用，title/schedule/note全部来自本轮用户原话的$占位符",
+            "工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排",
+            "信息不足时只追问事项和时间，不虚构提醒已生效",
+            "回复为短句口语化，使用“您”，避免字段播报和医疗诊断"
+          ],
+          "safety_rules": [
+            "flat_response_placeholders_only",
+            "least_privilege",
+            "no_unverified_completion_claim",
+            "registered_tools_only",
+            "sandbox_before_activation"
+          ],
+          "test_journeys": [
+            {
+              "name": "complete_input",
+              "expected": "tool_call",
+              "example_request": "提醒我明天早上八点吃降压药"
+            },
+            {
+              "name": "missing_input",
+              "expected": "follow_up",
+              "example_request": "能提醒我一下吗"
+            }
+          ]
+        },
+        "workflow": {
+          "schema_version": 1,
+          "title": "主动生活提醒",
+          "description": "根据用户本次提出的事项和已规范化时间，创建一条健康生活提醒，并交给确定性调度器安排；信息不足时只用口语追问必要内容。",
+          "permissions": [
+            "health:write"
+          ],
+          "routes": [
+            {
+              "action": "create_health_reminder",
+              "match": {
+                "contains_any": [
+                  "提醒我",
+                  "定时提醒",
+                  "提醒一下",
+                  "设个提醒",
+                  "帮我记着"
+                ],
+                "not_contains": [
+                  "能",
+                  "可以",
+                  "吗"
+                ]
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "tool.call",
+                  "tool": "set_health_reminder",
+                  "arguments": {
+                    "title": "$title",
+                    "schedule": "$schedule",
+                    "note": "$note"
+                  },
+                  "save_as": "reminder_result"
+                },
+                {
+                  "op": "respond",
+                  "template": "好，我听清楚了。您说的事我已经交给时间安排管家去处理，您放心。"
+                }
+              ]
+            },
+            {
+              "action": "ask_reminder_missing_details",
+              "match": {
+                "contains_all": [
+                  "提醒"
+                ]
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "respond",
+                  "template": "好的，您想在什么时间提醒自己做什么事呢？您慢慢说，我来帮您记下来。"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "404e45fa69be436680751c66f2ce4660",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "plan_workflow_validation",
+      "status": "completed",
+      "created_at": 1786935460.4627562,
+      "detail": {
+        "attempt": 1,
+        "user_goal": "让居家老人用一句话把想做的事和时间交代清楚后，创建一条健康生活提醒并交给确定性调度器安排；信息不足时只自然追问必要内容。",
+        "required_tools": [
+          "set_health_reminder"
+        ],
+        "required_permissions": [
+          "health:write"
+        ],
+        "required_inputs": [
+          "note",
+          "schedule",
+          "title"
+        ],
+        "success_criteria_count": 4,
+        "safety_rules": [
+          "flat_response_placeholders_only",
+          "least_privilege",
+          "no_unverified_completion_claim",
+          "registered_tools_only",
+          "sandbox_before_activation"
+        ],
+        "test_journeys": [
+          {
+            "name": "complete_input",
+            "expected": "tool_call",
+            "example_request": "提醒我明天早上八点吃降压药"
+          },
+          {
+            "name": "missing_input",
+            "expected": "follow_up",
+            "example_request": "能提醒我一下吗"
+          }
+        ],
+        "consistent": true
+      }
+    },
+    {
+      "id": "6eed356956f2436ea136fd80049525d0",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "sandbox_test",
+      "status": "completed",
+      "created_at": 1786935460.4648328,
+      "detail": {
+        "attempt": 1,
+        "routes_tested": 2,
+        "results": [
+          {
+            "action": "create_health_reminder",
+            "status": "passed"
+          },
+          {
+            "action": "ask_reminder_missing_details",
+            "status": "passed"
+          }
+        ],
+        "isolation": "in_memory_no_tool_execution"
+      }
+    },
+    {
+      "id": "4dc0410727574b869a7b804cf6fce4a0",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "dialogue_simulation",
+      "status": "completed",
+      "created_at": 1786935460.4667728,
+      "detail": {
+        "attempt": 1,
+        "passed": true,
+        "mode": "multi_turn_stubbed_user_simulation",
+        "real_tool_execution": false,
+        "required_tools": [
+          "set_health_reminder"
+        ],
+        "journeys": [
+          {
+            "turn": "missing_input",
+            "user": "创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+            "selected_action": "ask_reminder_missing_details",
+            "assistant": "好的，您想在什么时间提醒自己做什么事呢？您慢慢说，我来帮您记下来。",
+            "tool_called": false,
+            "result": "follow_up_required"
+          },
+          {
+            "turn": "complete_input",
+            "user": "下楼散步，5分钟后，5分钟后提醒我下楼散步，创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+            "selected_action": "create_health_reminder",
+            "slots": {
+              "title": "下楼散步",
+              "schedule": "5分钟后",
+              "note": "5分钟后提醒我下楼散步"
+            },
+            "expected_tool": "set_health_reminder",
+            "tool_called": true,
+            "result": "passed_with_stubbed_tool"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2681b7d4169a481bb15a0c6de01120d7",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "permission_security_scan",
+      "status": "completed",
+      "created_at": 1786935460.4692893,
+      "detail": {
+        "attempt": 1,
+        "permissions": [
+          "health:write"
+        ],
+        "forbidden_fields": "none"
+      }
+    },
+    {
+      "id": "16b6f1494f904d84aaedebeda9c1c36d",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "model_quality_review",
+      "status": "deferred",
+      "created_at": 1786935460.47787,
+      "detail": {
+        "attempt": 1,
+        "passed": false,
+        "blocking": false,
+        "status": "deferred",
+        "deterministic_validation_passed": true,
+        "issues": [],
+        "revision_feedback": "",
+        "reason": "registered_tool_contract_fast_path",
+        "review_on": "user_feedback_or_later_version"
+      }
+    },
+    {
+      "id": "88f21c46b8d9415b912f74e49f2af13f",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "hot_load",
+      "status": "ready",
+      "created_at": 1786935460.4796,
+      "detail": {
+        "workflow_schema_version": 1,
+        "candidate_attempt": 1,
+        "activation_basis": "registered_tool_contract_validated"
+      }
+    },
+    {
+      "id": "44683b1b26cc450d9338f06529e714aa",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "hot_load",
+      "status": "completed",
+      "created_at": 1786935460.4871573,
+      "detail": {
+        "capability_name": "active_health_reminder",
+        "version": 1
+      }
+    },
+    {
+      "id": "7f231467cdb2400d8748871b7b5e7065",
+      "job_id": "ecbb3b0023de4820adcb30c79d067269",
+      "stage": "schedule_created",
+      "status": "completed",
+      "created_at": 1786935461.1707387,
+      "detail": {
+        "scheduled_event_id": "c2ae454e62db49f9ad6971a2548d9b26",
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "run_at": 1786964400.0,
+        "repeat_seconds": null
+      }
+    }
+  ],
+  "evidence": {
+    "status": "recorded",
+    "id": "25cc3d9fa24645129657244983a54bca",
+    "title": "下楼散步",
+    "schedule": "晚上7点",
+    "time_expression": "",
+    "interpretation_source": "dialogue_model_reminder_understanding",
+    "confidence": null,
+    "delivery": "scheduled",
+    "capability_job_id": "ecbb3b0023de4820adcb30c79d067269",
+    "notification_mode": "voice",
+    "capability_job_status": "completed",
+    "created_now": true
+  },
+  "scheduled_time": "2026-08-17T19:00:00+08:00",
+  "scheduled_events": [
+    {
+      "id": "c2ae454e62db49f9ad6971a2548d9b26",
+      "user_id": "scheduled_task_user",
+      "capability_name": "active_health_reminder",
+      "source_id": "25cc3d9fa24645129657244983a54bca",
+      "run_at": 1786964400.0,
+      "repeat_seconds": null,
+      "status": "pending",
+      "created_at": 1786935461.167302,
+      "fired_at": null,
+      "error": null,
+      "payload": {
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "notification_text": "提醒您，现在该下楼散步了。慢慢来，不着急。",
+        "response_mode": "grounded_companion_polish"
+      }
+    }
+  ],
+  "reminders": [
+    {
+      "id": "25cc3d9fa24645129657244983a54bca",
+      "user_id": "scheduled_task_user",
+      "title": "下楼散步",
+      "schedule": "晚上7点",
+      "reminder_type": "health",
+      "note": "晚上7点钟提醒我下楼散步",
+      "status": "active",
+      "created_at": 1786935371.786567
+    }
+  ],
+  "active_capabilities_before": [],
+  "active_capabilities_after": [
+    {
+      "id": "ba32e7dcdf8940279a8c9b517668ae97",
+      "name": "active_health_reminder",
+      "template_name": "declarative_workflow",
+      "version": 1,
+      "status": "active",
+      "created_at": 1786935460.484918,
+      "activated_at": 1786935460.484919,
+      "error": null,
+      "config": {
+        "scope": "restricted_workflow",
+        "kind": "declarative_workflow",
+        "requirement": "创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+        "required_tools": [
+          "set_health_reminder"
+        ],
+        "capability_plan": {
+          "user_goal": "让居家老人用一句话把想做的事和时间交代清楚后，创建一条健康生活提醒并交给确定性调度器安排；信息不足时只自然追问必要内容。",
+          "required_tools": [
+            "set_health_reminder"
+          ],
+          "required_permissions": [
+            "health:write"
+          ],
+          "required_inputs": [
+            "title",
+            "schedule",
+            "note"
+          ],
+          "success_criteria": [
+            "set_health_reminder被调用，title/schedule/note全部来自本轮用户原话的$占位符",
+            "工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排",
+            "信息不足时只追问事项和时间，不虚构提醒已生效",
+            "回复为短句口语化，使用“您”，避免字段播报和医疗诊断"
+          ],
+          "safety_rules": [
+            "flat_response_placeholders_only",
+            "least_privilege",
+            "no_unverified_completion_claim",
+            "registered_tools_only",
+            "sandbox_before_activation"
+          ],
+          "test_journeys": [
+            {
+              "name": "complete_input",
+              "expected": "tool_call",
+              "example_request": "提醒我明天早上八点吃降压药"
+            },
+            {
+              "name": "missing_input",
+              "expected": "follow_up",
+              "example_request": "能提醒我一下吗"
+            }
+          ]
+        },
+        "workflow": {
+          "schema_version": 1,
+          "title": "主动生活提醒",
+          "description": "根据用户本次提出的事项和已规范化时间，创建一条健康生活提醒，并交给确定性调度器安排；信息不足时只用口语追问必要内容。",
+          "permissions": [
+            "health:write"
+          ],
+          "routes": [
+            {
+              "action": "create_health_reminder",
+              "match": {
+                "contains_any": [
+                  "提醒我",
+                  "定时提醒",
+                  "提醒一下",
+                  "设个提醒",
+                  "帮我记着"
+                ],
+                "not_contains": [
+                  "能",
+                  "可以",
+                  "吗"
+                ]
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "tool.call",
+                  "tool": "set_health_reminder",
+                  "arguments": {
+                    "title": "$title",
+                    "schedule": "$schedule",
+                    "note": "$note"
+                  },
+                  "save_as": "reminder_result"
+                },
+                {
+                  "op": "respond",
+                  "template": "好，我听清楚了。您说的事我已经交给时间安排管家去处理，您放心。"
+                }
+              ]
+            },
+            {
+              "action": "ask_reminder_missing_details",
+              "match": {
+                "contains_all": [
+                  "提醒"
+                ]
+              },
+              "extractor": "none",
+              "steps": [
+                {
+                  "op": "respond",
+                  "template": "好的，您想在什么时间提醒自己做什么事呢？您慢慢说，我来帮您记下来。"
+                }
+              ]
+            }
+          ]
+        },
+        "sandbox": {
+          "routes_tested": 2,
+          "results": [
+            {
+              "action": "create_health_reminder",
+              "status": "passed"
+            },
+            {
+              "action": "ask_reminder_missing_details",
+              "status": "passed"
+            }
+          ],
+          "isolation": "in_memory_no_tool_execution"
+        },
+        "dialogue_simulation": {
+          "passed": true,
+          "mode": "multi_turn_stubbed_user_simulation",
+          "real_tool_execution": false,
+          "required_tools": [
+            "set_health_reminder"
+          ],
+          "journeys": [
+            {
+              "turn": "missing_input",
+              "user": "创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+              "selected_action": "ask_reminder_missing_details",
+              "assistant": "好的，您想在什么时间提醒自己做什么事呢？您慢慢说，我来帮您记下来。",
+              "tool_called": false,
+              "result": "follow_up_required"
+            },
+            {
+              "turn": "complete_input",
+              "user": "下楼散步，5分钟后，5分钟后提醒我下楼散步，创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+              "selected_action": "create_health_reminder",
+              "slots": {
+                "title": "下楼散步",
+                "schedule": "5分钟后",
+                "note": "5分钟后提醒我下楼散步"
+              },
+              "expected_tool": "set_health_reminder",
+              "tool_called": true,
+              "result": "passed_with_stubbed_tool"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "voice_events": [
+    "您刚才需要的“主动生活提醒”功能已经创建好了，不用重启，现在就可以使用。"
+  ],
+  "failures": [],
+  "performance_advisories": []
+}

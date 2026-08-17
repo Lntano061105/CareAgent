@@ -1,0 +1,162 @@
+{
+  "generated_at": "2026-08-16T18:05:27+08:00",
+  "synthetic_data": true,
+  "prompt": "晚上7点钟提醒我下楼散步",
+  "answer": "好的，晚上7点下楼散步已经安排好了。时间到了，我会用语音提醒您。",
+  "intent": "reminder",
+  "total_elapsed_ms": 2100.13,
+  "capability_job_elapsed_ms": 622.16,
+  "conversation_model": {
+    "name": "qwen3.7-flash",
+    "thinking_mode": "disabled",
+    "calls": [
+      {
+        "role": "conversation",
+        "purpose": "reminder_understanding",
+        "elapsed_ms": 651.84,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "other",
+        "elapsed_ms": 576.22,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "grounded_response_polish",
+        "elapsed_ms": 772.43,
+        "returned": true
+      }
+    ]
+  },
+  "skill_model": {
+    "name": "deepseek-v4-flash",
+    "thinking_mode": "enabled",
+    "json_mode": true,
+    "transport": "streaming_sse",
+    "completion_detection": "finish_reason_or_done_marker",
+    "inactivity_timeout_seconds": 120.0,
+    "demo_relaxed_skill_review": false,
+    "calls": [],
+    "configured": true,
+    "call_boundary_entered": false,
+    "real_request_eligible": false,
+    "response_received": false,
+    "reason": "the reminder seed no longer calls the independent skill model; it is reserved for unknown declarative workflows"
+  },
+  "job": {
+    "id": "eb846c83e610465caf7c100ad5f963b2",
+    "user_id": "scheduled_task_user",
+    "requirement": "晚上7点钟提醒我下楼散步",
+    "capability_name": "active_health_reminder",
+    "template_name": "scheduled_voice_notification",
+    "status": "completed",
+    "error": null,
+    "created_at": 1786874725.7307172,
+    "completed_at": 1786874726.3528748,
+    "config": {
+      "initial_event": {
+        "user_id": "scheduled_task_user",
+        "reminder_id": "8811157c39e248d8a9adb683c5a214d3",
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "base_time": 1786874725.053958,
+        "raw_request": "晚上7点钟提醒我下楼散步"
+      }
+    }
+  },
+  "build_events": [
+    {
+      "id": "788bea85e8c54ac29cb1cd50ada4be45",
+      "job_id": "eb846c83e610465caf7c100ad5f963b2",
+      "stage": "understand_reminder",
+      "status": "completed",
+      "created_at": 1786874725.7487323,
+      "detail": {
+        "source": "dialogue_model",
+        "raw_request_saved_for_audit": true
+      }
+    },
+    {
+      "id": "e6e5747ca66041a4a4cbb4fcfa2bddc7",
+      "job_id": "eb846c83e610465caf7c100ad5f963b2",
+      "stage": "validate_reminder_time",
+      "status": "completed",
+      "created_at": 1786874725.7546813,
+      "detail": {
+        "validation": "deterministic",
+        "tool_execution": false
+      }
+    }
+  ],
+  "evidence": {
+    "status": "recorded",
+    "id": "8811157c39e248d8a9adb683c5a214d3",
+    "title": "下楼散步",
+    "schedule": "晚上7点",
+    "time_expression": "",
+    "interpretation_source": "dialogue_model_reminder_understanding",
+    "confidence": null,
+    "delivery": "scheduled",
+    "capability_job_id": "eb846c83e610465caf7c100ad5f963b2",
+    "notification_mode": "voice",
+    "capability_job_status": "completed"
+  },
+  "scheduled_time": "2026-08-16T19:00:00+08:00",
+  "scheduled_events": [
+    {
+      "id": "8924088651d04351853d01ca8e1b880a",
+      "user_id": "scheduled_task_user",
+      "capability_name": "active_health_reminder",
+      "source_id": "8811157c39e248d8a9adb683c5a214d3",
+      "run_at": 1786878000.0,
+      "repeat_seconds": null,
+      "status": "pending",
+      "created_at": 1786874726.3496788,
+      "fired_at": null,
+      "error": null,
+      "payload": {
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "notification_text": "提醒您，现在该下楼散步了。慢慢来，不着急。",
+        "response_mode": "grounded_companion_polish"
+      }
+    }
+  ],
+  "reminders": [
+    {
+      "id": "8811157c39e248d8a9adb683c5a214d3",
+      "user_id": "scheduled_task_user",
+      "title": "下楼散步",
+      "schedule": "晚上7点",
+      "reminder_type": "health",
+      "note": "晚上7点钟提醒我下楼散步",
+      "status": "active",
+      "created_at": 1786874725.7269795
+    }
+  ],
+  "active_capabilities_before": [],
+  "active_capabilities_after": [
+    {
+      "id": "086b51f7d333464a954be637e8542d73",
+      "name": "active_health_reminder",
+      "template_name": "scheduled_voice_notification",
+      "version": 1,
+      "status": "active",
+      "created_at": 1786874725.7581542,
+      "activated_at": 1786874725.7581553,
+      "error": null,
+      "config": {
+        "scope": "notification_only",
+        "kind": "reminder",
+        "understanding": "dialogue_model",
+        "schedule_validation": "deterministic"
+      }
+    }
+  ],
+  "voice_events": [
+    "好啦，主动提醒能力已经准备好了。以后您把时间和事情告诉我，我会按约定提醒您。"
+  ],
+  "failures": []
+}

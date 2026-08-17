@@ -1,0 +1,214 @@
+{
+  "generated_at": "2026-08-15T19:31:01+08:00",
+  "synthetic_data": true,
+  "real_audio_used": false,
+  "prompt": "晚上7点钟提醒我下楼散步",
+  "cleanup": {
+    "before": {
+      "active_skill_rows": 0,
+      "reminders": 0,
+      "scheduled_events": 0
+    },
+    "deleted_rows": {
+      "capability_state": 0,
+      "capability_usage": 0,
+      "scheduled_events": 0,
+      "capability_jobs": 0,
+      "reminders": 0,
+      "notifications": 0,
+      "dynamic_capabilities": 0
+    },
+    "after": {
+      "active_skill_rows": 0,
+      "reminders": 0,
+      "scheduled_events": 0
+    }
+  },
+  "request": {
+    "answer": "好的，我先把晚上7点，钟下楼散步记下了。主动语音提醒功能正在后台创建，创建成功或失败后，我都会通过语音告诉您。",
+    "intent": "reminder",
+    "risk": "routine",
+    "status": "completed",
+    "elapsed_ms": 91.89,
+    "evidence": [
+      {
+        "tool": "set_health_reminder",
+        "success": true,
+        "data": {
+          "status": "recorded",
+          "id": "6806bcb1cef34b978e6feea876f110b0",
+          "title": "钟下楼散步",
+          "schedule": "晚上7点",
+          "delivery": "capability_building",
+          "capability_job_id": "57ce73fc4ef846f0aa1ac60f04808d4b"
+        },
+        "error": null,
+        "duration_ms": 10.576
+      }
+    ]
+  },
+  "build": {
+    "job": {
+      "id": "57ce73fc4ef846f0aa1ac60f04808d4b",
+      "user_id": "synthetic_scheduled_walk_user",
+      "requirement": "到达指定时间后主动进行语音提醒",
+      "capability_name": "active_health_reminder",
+      "template_name": "scheduled_voice_notification",
+      "status": "completed",
+      "error": null,
+      "created_at": 1786793461.4360912,
+      "completed_at": 1786793461.482659,
+      "config": {
+        "initial_event": {
+          "user_id": "synthetic_scheduled_walk_user",
+          "reminder_id": "6806bcb1cef34b978e6feea876f110b0",
+          "title": "钟下楼散步",
+          "schedule": "晚上7点",
+          "base_time": 1786793461.3739223
+        }
+      }
+    },
+    "events": [],
+    "active_after": [
+      {
+        "id": "7275805ef2324bdea2a073dbca7941d1",
+        "name": "active_health_reminder",
+        "template_name": "scheduled_voice_notification",
+        "version": 1,
+        "status": "active",
+        "created_at": 1786793461.4681518,
+        "activated_at": 1786793461.4681528,
+        "error": null,
+        "config": {
+          "scope": "notification_only"
+        }
+      }
+    ],
+    "ordinary_model_polish_calls": 1,
+    "skill_model_calls": 0
+  },
+  "persistence": {
+    "reminders": [
+      {
+        "id": "6806bcb1cef34b978e6feea876f110b0",
+        "user_id": "synthetic_scheduled_walk_user",
+        "title": "钟下楼散步",
+        "schedule": "晚上7点",
+        "reminder_type": "health",
+        "note": "",
+        "status": "active",
+        "created_at": 1786793461.4252431
+      }
+    ],
+    "scheduled_events": [
+      {
+        "id": "9c98c82073514b7dac0dad3b9d249bfe",
+        "user_id": "synthetic_scheduled_walk_user",
+        "capability_name": "active_health_reminder",
+        "source_id": "6806bcb1cef34b978e6feea876f110b0",
+        "run_at": 1786878000.0,
+        "repeat_seconds": null,
+        "status": "pending",
+        "created_at": 1786793461.4803374,
+        "fired_at": null,
+        "error": null,
+        "payload": {
+          "title": "钟下楼散步",
+          "schedule": "晚上7点"
+        },
+        "run_at_local": "2026-08-16T19:00:00+08:00"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "eb7523ebe9bb43c2a3a5f13a643882aa",
+        "user_id": "synthetic_scheduled_walk_user",
+        "channel": "voice",
+        "event_type": "capability_created",
+        "content": "您刚才需要的主动语音提醒功能已经创建好了，不用重启，现在就可以使用。",
+        "status": "queued",
+        "created_at": 1786793461.48524,
+        "delivered_at": null,
+        "error": null
+      }
+    ]
+  },
+  "restart": {
+    "active": [
+      {
+        "id": "7275805ef2324bdea2a073dbca7941d1",
+        "name": "active_health_reminder",
+        "template_name": "scheduled_voice_notification",
+        "version": 1,
+        "status": "active",
+        "created_at": 1786793461.4681518,
+        "activated_at": 1786793461.4681528,
+        "error": null,
+        "config": {
+          "scope": "notification_only"
+        }
+      }
+    ],
+    "scheduled_events": [
+      {
+        "id": "9c98c82073514b7dac0dad3b9d249bfe",
+        "user_id": "synthetic_scheduled_walk_user",
+        "capability_name": "active_health_reminder",
+        "source_id": "6806bcb1cef34b978e6feea876f110b0",
+        "run_at": 1786878000.0,
+        "repeat_seconds": null,
+        "status": "pending",
+        "created_at": 1786793461.4803374,
+        "fired_at": null,
+        "error": null,
+        "payload": {
+          "title": "钟下楼散步",
+          "schedule": "晚上7点"
+        },
+        "run_at_local": "2026-08-16T19:00:00+08:00"
+      }
+    ],
+    "notifications": [
+      {
+        "id": "eb7523ebe9bb43c2a3a5f13a643882aa",
+        "user_id": "synthetic_scheduled_walk_user",
+        "channel": "voice",
+        "event_type": "capability_created",
+        "content": "您刚才需要的主动语音提醒功能已经创建好了，不用重启，现在就可以使用。",
+        "status": "queued",
+        "created_at": 1786793461.48524,
+        "delivered_at": null,
+        "error": null
+      }
+    ],
+    "ordinary_model_calls": 0,
+    "skill_model_calls": 0
+  },
+  "checks": {
+    "clean_start": true,
+    "intent_reminder": true,
+    "safety_routine": true,
+    "tool_set_health_reminder": true,
+    "first_request_builds_skill": true,
+    "job_completed": true,
+    "allowlisted_seed_template": true,
+    "active_skill_created": true,
+    "reminder_saved": true,
+    "title_exact": false,
+    "event_pending": true,
+    "event_at_19_00": true,
+    "notification_queued_not_delivered": false,
+    "hot_loaded_after_restart": true,
+    "event_survived_restart": true,
+    "skill_model_not_called": true
+  },
+  "failure_count": 2,
+  "observations": {
+    "actual_title": "钟下楼散步",
+    "expected_title": "下楼散步",
+    "seed_template_uses_general_dsl": false,
+    "seed_template_uses_skill_model": false,
+    "voice_output_present": false,
+    "answer_claims_future_voice": true
+  }
+}

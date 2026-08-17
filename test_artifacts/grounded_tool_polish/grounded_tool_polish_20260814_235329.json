@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-08-14T23:53:29+08:00",
+  "synthetic_data": true,
+  "summary": {
+    "turns": 9,
+    "failure_count": 3
+  },
+  "failures": [
+    "turn 1 记录单次血压: robotic_label=已记录：",
+    "turn 4 多条趋势查询: robotic_label=最近记录：",
+    "turn 4 多条趋势查询: robotic_label=样本数"
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "name": "记录单次血压",
+      "prompt": "记录一下，血压146/92",
+      "answer": "好的，我帮您记下了。已记录：血压146/92 mmHg。以后想看最近记录或变化，直接问我就行。",
+      "intent": "record_metric",
+      "tools": [
+        "record_health_metrics"
+      ],
+      "elapsed_ms": 4430.71,
+      "validation_failures": [
+        "robotic_label=已记录："
+      ]
+    },
+    {
+      "turn": 2,
+      "name": "单条记录查询",
+      "prompt": "最近血压趋势怎么样",
+      "answer": "最近一次血压是高压146、低压92毫米汞柱。目前记录还不够，暂时看不出变化趋势。这次家庭血压测量值偏高。",
+      "intent": "query_metric",
+      "tools": [
+        "query_metric_history",
+        "analyze_metric_trend",
+        "interpret_health_indicator"
+      ],
+      "elapsed_ms": 3678.98,
+      "validation_failures": []
+    },
+    {
+      "turn": 3,
+      "name": "记录第二次血压",
+      "prompt": "再记录一次，血压138/86",
+      "answer": "好的，我帮您记下了。您这次血压是高压138、低压86。以后想看最近记录或变化，直接问我就行。",
+      "intent": "record_metric",
+      "tools": [
+        "record_health_metrics"
+      ],
+      "elapsed_ms": 3291.08,
+      "validation_failures": []
+    },
+    {
+      "turn": 4,
+      "name": "多条趋势查询",
+      "prompt": "现在看最近血压趋势",
+      "answer": "我帮您找到了。最近记录：血压138/86 mmHg；血压146/92 mmHg。目前样本数2，从这些记录看，整体呈下降趋势。",
+      "intent": "query_metric",
+      "tools": [
+        "query_metric_history",
+        "analyze_metric_trend"
+      ],
+      "elapsed_ms": 6003.9,
+      "validation_failures": [
+        "robotic_label=最近记录：",
+        "robotic_label=样本数"
+      ]
+    },
+    {
+      "turn": 5,
+      "name": "记录用药",
+      "prompt": "我现在吃氨氯地平，每天一片",
+      "answer": "我记下了，你正在吃氨氯地平。不过具体怎么吃，还是以处方和医生交代的为准。",
+      "intent": "medication",
+      "tools": [
+        "record_medication"
+      ],
+      "elapsed_ms": 3628.89,
+      "validation_failures": []
+    },
+    {
+      "turn": 6,
+      "name": "查询用药",
+      "prompt": "我现在记录了什么药",
+      "answer": "您记下的药有氨氯地平。",
+      "intent": "medication",
+      "tools": [
+        "list_medications"
+      ],
+      "elapsed_ms": 2656.37,
+      "validation_failures": []
+    },
+    {
+      "turn": 7,
+      "name": "保存提醒",
+      "prompt": "明早7点提醒我测血压",
+      "answer": "好的，我帮您记下了明天早上7点测血压这件事。不过我现在还不能主动响铃，为了不耽误，您最好也在手机或闹钟上设一下。",
+      "intent": "reminder",
+      "tools": [
+        "set_health_reminder"
+      ],
+      "elapsed_ms": 6014.34,
+      "validation_failures": []
+    },
+    {
+      "turn": 8,
+      "name": "保存健康档案",
+      "prompt": "我有高血压",
+      "answer": "好的，已经帮你记下高血压这个情况，以后聊健康时会注意。",
+      "intent": "health_profile",
+      "tools": [
+        "update_health_profile"
+      ],
+      "elapsed_ms": 4880.52,
+      "validation_failures": []
+    },
+    {
+      "turn": 9,
+      "name": "查询健康档案",
+      "prompt": "查看我的健康档案",
+      "answer": "您的健康档案里记录着，有高血压。",
+      "intent": "health_profile",
+      "tools": [
+        "load_health_profile"
+      ],
+      "elapsed_ms": 3375.58,
+      "validation_failures": []
+    }
+  ]
+}

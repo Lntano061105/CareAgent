@@ -1,0 +1,33 @@
+{
+  "model": "qwen3.7-flash",
+  "turns": [
+    {
+      "turn": 1,
+      "intent": "general_chat",
+      "status": "completed",
+      "answer": "已记住青松。",
+      "elapsed_ms": 691.09
+    },
+    {
+      "turn": 2,
+      "intent": "general_chat",
+      "status": "completed",
+      "answer": "青松",
+      "elapsed_ms": 468.67
+    },
+    {
+      "turn": 3,
+      "intent": "general_chat",
+      "status": "completed",
+      "answer": "好的，青松。先从每天散步十分钟开始。吃饭时多吃一口蔬菜。晚上早点休息不熬夜。",
+      "elapsed_ms": 708.0
+    },
+    {
+      "turn": 4,
+      "intent": "general_chat",
+      "status": "completed",
+      "answer": "好的，青松。您可以把最近的身体感受、睡眠情况以及正在服用的药物列个清单。这样能帮医生更快了解您的状况。",
+      "elapsed_ms": 8151.26
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1220" viewBox="0 0 1600 1220" role="img" aria-labelledby="title desc">
+  <title id="title">SmartCare Agent总体框架</title>
+  <desc id="desc">展示安全优先任务主链、分层持久化记忆，以及策略进化和Hermes启发的受约束技能进化双路径。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#405a73"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#176b87"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#41745c"/>
+    </marker>
+    <style>
+      .title { font: 700 30px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #182b3a; }
+      .subtitle { font: 400 17px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #52616d; }
+      .band { fill: #eef3f6; stroke: #8ba0af; stroke-width: 1.5; }
+      .node { fill: #ffffff; stroke: #526f83; stroke-width: 1.8; }
+      .node-blue { fill: #eaf5f8; stroke: #176b87; stroke-width: 2; }
+      .node-safe { fill: #f7f2e8; stroke: #8c6d31; stroke-width: 2; }
+      .node-memory { fill: #f2f5f7; stroke: #6e7d87; stroke-width: 1.5; }
+      .node-evo { fill: #edf5f1; stroke: #41745c; stroke-width: 1.8; }
+      .node-package { fill: #edf4f8; stroke: #2f6f8b; stroke-width: 1.8; }
+      .node-gate { fill: #f7f2e8; stroke: #8c6d31; stroke-width: 1.8; }
+      .node-fail { fill: #f8eeee; stroke: #8b5151; stroke-width: 1.7; }
+      .label { font: 600 18px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #1c3445; text-anchor: middle; }
+      .small { font: 400 14px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #52616d; text-anchor: middle; }
+      .band-title { font: 700 20px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #243d4d; }
+      .lane-title { font: 600 16px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #355366; }
+      .edge { fill: none; stroke: #405a73; stroke-width: 2; marker-end: url(#arrow); }
+      .edge-blue { fill: none; stroke: #176b87; stroke-width: 2.2; marker-end: url(#arrowBlue); }
+      .feedback { fill: none; stroke: #41745c; stroke-width: 2; stroke-dasharray: 8 6; marker-end: url(#arrowGreen); }
+      .edge-label { font: 400 13px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #52616d; text-anchor: middle; }
+      .boundary { font: 500 15px "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #354b5b; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1220" fill="#ffffff"/>
+  <text x="800" y="48" class="title" text-anchor="middle">面向居家老人的记忆增强与受约束自进化健康陪伴智能体</text>
+  <text x="800" y="78" class="subtitle" text-anchor="middle">安全优先任务主链 · 分层异构记忆 · 策略进化与可治理技能进化</text>
+
+  <rect x="55" y="105" width="1490" height="280" class="band" rx="12"/>
+  <text x="80" y="137" class="band-title">Ⅰ. 安全可控的交互与执行主链</text>
+
+  <rect x="85" y="180" width="150" height="85" class="node" rx="8"/>
+  <text x="160" y="215" class="label">老人输入</text>
+  <text x="160" y="240" class="small">文本 / 语音转写</text>
+
+  <rect x="280" y="180" width="170" height="85" class="node-safe" rx="8"/>
+  <text x="365" y="212" class="label">固定安全筛查</text>
+  <text x="365" y="238" class="small">急症红旗优先短路</text>
+
+  <rect x="505" y="180" width="190" height="85" class="node" rx="8"/>
+  <text x="600" y="212" class="label">意图与任务规划</text>
+  <text x="600" y="238" class="small">普通模型受限理解</text>
+
+  <rect x="750" y="180" width="200" height="85" class="node-blue" rx="8"/>
+  <text x="850" y="207" class="label">注册工具 / 动态技能</text>
+  <text x="850" y="233" class="small">确定性执行与权限校验</text>
+
+  <rect x="1005" y="180" width="175" height="85" class="node" rx="8"/>
+  <text x="1092" y="207" class="label">结构化证据</text>
+  <text x="1092" y="233" class="small">数值、来源、状态</text>
+
+  <rect x="1235" y="165" width="205" height="115" class="node-blue" rx="8"/>
+  <text x="1337" y="198" class="label">陪伴式回答生成</text>
+  <text x="1337" y="224" class="small">确定性事实稿 → 模型润色</text>
+  <text x="1337" y="247" class="small">→ 证据一致性保护</text>
+
+  <path d="M235 222 H280" class="edge"/>
+  <path d="M450 222 H505" class="edge"/>
+  <path d="M695 222 H750" class="edge"/>
+  <path d="M950 222 H1005" class="edge"/>
+  <path d="M1180 222 H1235" class="edge"/>
+
+  <rect x="280" y="305" width="245" height="55" class="node-fail" rx="8"/>
+  <text x="402" y="328" class="label">固定急救提示</text>
+  <text x="402" y="348" class="small">不调用模型、普通工具或技能</text>
+  <path d="M365 265 V305" class="edge"/>
+  <text x="390" y="289" class="edge-label">急症命中</text>
+
+  <rect x="55" y="410" width="1490" height="250" class="band" rx="12"/>
+  <text x="80" y="442" class="band-title">Ⅱ. 分层持久化记忆架构</text>
+
+  <rect x="90" y="485" width="235" height="115" class="node-memory" rx="6"/>
+  <text x="207" y="515" class="label">会话记忆</text>
+  <text x="207" y="542" class="small">当前上下文、跨轮指代</text>
+  <text x="207" y="567" class="small">会话与用户隔离</text>
+
+  <rect x="375" y="485" width="235" height="115" class="node-memory" rx="6"/>
+  <text x="492" y="515" class="label">结构化健康记忆</text>
+  <text x="492" y="542" class="small">指标、档案、用药、提醒</text>
+  <text x="492" y="567" class="small">单位归一化与趋势计算</text>
+
+  <rect x="660" y="485" width="235" height="115" class="node-memory" rx="6"/>
+  <text x="777" y="515" class="label">长期事实与偏好</text>
+  <text x="777" y="542" class="small">称呼、习惯、稳定需求</text>
+  <text x="777" y="567" class="small">去指令化保存</text>
+
+  <rect x="945" y="485" width="235" height="115" class="node-memory" rx="6"/>
+  <text x="1062" y="515" class="label">Episode与审计记忆</text>
+  <text x="1062" y="542" class="small">请求、工具、证据、评价</text>
+  <text x="1062" y="567" class="small">轨迹与失败阶段可追溯</text>
+
+  <rect x="1230" y="475" width="235" height="135" class="node-memory" rx="6"/>
+  <text x="1347" y="507" class="label">能力与版本记忆</text>
+  <text x="1347" y="534" class="small">来源、维护权、技能包</text>
+  <text x="1347" y="559" class="small">不可变版本、依赖、反馈</text>
+  <text x="1347" y="584" class="small">生命周期与调度保护</text>
+
+  <path d="M600 265 C600 360 207 365 207 485" class="edge-blue"/>
+  <path d="M1092 265 C1092 385 492 385 492 485" class="edge-blue"/>
+  <path d="M1337 280 C1337 380 777 385 777 485" class="edge-blue"/>
+  <path d="M1092 265 V485" class="edge-blue"/>
+  <path d="M850 265 C850 370 1347 370 1347 475" class="edge-blue"/>
+
+  <rect x="55" y="685" width="1490" height="465" class="band" rx="12"/>
+  <text x="80" y="717" class="band-title">Ⅲ. 双路径受约束自进化</text>
+  <text x="95" y="750" class="lane-title">A. 成功经验驱动的策略进化（当前已实现）</text>
+  <text x="930" y="710" class="lane-title">B. Hermes启发的可治理技能进化（v3目标架构）</text>
+
+  <rect x="95" y="785" width="220" height="105" class="node-evo" rx="8"/>
+  <text x="205" y="817" class="label">成功Episode集合</text>
+  <text x="205" y="845" class="small">完成度、证据、效率评价</text>
+
+  <rect x="370" y="785" width="245" height="105" class="node-evo" rx="8"/>
+  <text x="492" y="817" class="label">策略进化</text>
+  <text x="492" y="845" class="small">工具顺序提炼、历史回放</text>
+  <text x="492" y="868" class="small">支持率与零安全违规门控</text>
+
+  <rect x="670" y="785" width="220" height="105" class="node-evo" rx="8"/>
+  <text x="780" y="817" class="label">版本化策略</text>
+  <text x="780" y="845" class="small">仅重排白名单工具</text>
+
+  <path d="M315 837 H370" class="edge"/>
+  <path d="M615 837 H670" class="edge"/>
+  <path d="M780 785 C780 690 600 690 600 265" class="feedback"/>
+  <text x="714" y="692" class="edge-label">反馈至任务规划</text>
+
+  <text x="930" y="748" class="edge-label">前台适配：创建 / 修订等待终态并通知用户</text>
+  <rect x="930" y="770" width="180" height="105" class="node-evo" rx="8"/>
+  <text x="1020" y="803" class="label">未知需求 / 反馈</text>
+  <text x="1020" y="831" class="small">能力缺口与版本迭代</text>
+
+  <rect x="1150" y="770" width="180" height="105" class="node-package" rx="8"/>
+  <text x="1240" y="800" class="label">渐进式发现</text>
+  <text x="1240" y="827" class="small">Level 0摘要索引</text>
+  <text x="1240" y="850" class="small">按需加载完整契约</text>
+
+  <rect x="1370" y="755" width="150" height="135" class="node-package" rx="8"/>
+  <text x="1445" y="788" class="label">技能包候选</text>
+  <text x="1445" y="815" class="small">工作流、语义</text>
+  <text x="1445" y="838" class="small">表达、测试、依赖</text>
+  <text x="1445" y="861" class="small">独立技能模型受限生成</text>
+
+  <path d="M1110 822 H1150" class="edge"/>
+  <path d="M1330 822 H1370" class="edge"/>
+
+  <rect x="1370" y="945" width="150" height="120" class="node-gate" rx="8"/>
+  <text x="1445" y="978" class="label">验证门控</text>
+  <text x="1445" y="1005" class="small">Schema → 沙箱</text>
+  <text x="1445" y="1028" class="small">权限 → 安全扫描</text>
+  <text x="1445" y="1051" class="small">依赖preflight</text>
+  <path d="M1445 890 V945" class="edge"/>
+
+  <rect x="1140" y="930" width="190" height="150" class="node-evo" rx="8"/>
+  <text x="1235" y="963" class="label">生命周期账本</text>
+  <text x="1235" y="990" class="small">隔离观察 → active</text>
+  <text x="1235" y="1013" class="small">observing → stale</text>
+  <text x="1235" y="1036" class="small">archived / restore</text>
+  <text x="1235" y="1059" class="small">snapshot / rollback / pin</text>
+  <path d="M1370 1005 H1330" class="edge"/>
+
+  <rect x="930" y="945" width="170" height="120" class="node-evo" rx="8"/>
+  <text x="1015" y="978" class="label">后台Curator</text>
+  <text x="1015" y="1005" class="small">使用、失败、反馈统计</text>
+  <text x="1015" y="1028" class="small">dry-run修订 / 合并</text>
+  <text x="1015" y="1051" class="small">可恢复归档候选</text>
+  <path d="M1100 1005 H1140" class="feedback"/>
+
+  <path d="M1347 610 C1347 705 1015 835 1015 945" class="feedback"/>
+  <text x="1120" y="900" class="edge-label">使用遥测与依赖保护</text>
+  <path d="M1235 930 C1235 720 1347 700 1347 610" class="feedback"/>
+  <text x="1325" y="700" class="edge-label">写入能力记忆</text>
+  <path d="M1330 955 C1540 825 1540 330 950 235" class="feedback"/>
+  <text x="1502" y="620" class="edge-label" transform="rotate(-90 1502 620)">验证通过后热加载至注册表</text>
+
+  <text x="800" y="1122" class="boundary">v3治理边界：用户技能默认用户维护；Curator默认dry-run；无任意代码执行；新版本始终重新验证；技能永不自动永久删除</text>
+  <text x="800" y="1190" class="subtitle" text-anchor="middle">核心边界：模型负责受限语义理解、候选生成与表达；确定性模块负责健康事实、安全判断、权限、调度和执行</text>
+</svg>

@@ -1,0 +1,33 @@
+{
+  "model": "qwen3.6-flash",
+  "turns": [
+    {
+      "turn": 1,
+      "intent": "general_chat",
+      "status": "completed",
+      "answer": "已记住青松。",
+      "elapsed_ms": 7731.77
+    },
+    {
+      "turn": 2,
+      "intent": "general_chat",
+      "status": "completed",
+      "answer": "青松。",
+      "elapsed_ms": 6906.1
+    },
+    {
+      "turn": 3,
+      "intent": "general_chat",
+      "status": "completed",
+      "answer": "慢慢来比较快，先挑一件小事坚持做就好。比如每天固定时间散步二十分钟，吃饭时多吃一口蔬菜，睡前把手机放远点安心休息。您平时最想先从哪件小事开始呢？",
+      "elapsed_ms": 9091.45
+    },
+    {
+      "turn": 4,
+      "intent": "general_chat",
+      "status": "completed",
+      "answer": "您先别太着急，去医院前把这几样东西理清楚，跟大夫沟通会更顺畅。您可以简单记下最近睡眠怎么样、胃口和体重有没有变化，还有平时在吃的药或者保健品名字。我这边只能帮您整理资料，不做医学诊断，具体原因还得交给专业医生来判断。您平时习惯用本子还是手机记这些呢？",
+      "elapsed_ms": 17190.65
+    }
+  ]
+}

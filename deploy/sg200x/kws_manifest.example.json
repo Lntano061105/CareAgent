@@ -1,0 +1,15 @@
+{
+  "model": "smartcare_kws.bmodel",
+  "sample_rate": 16000,
+  "window_ms": 1000,
+  "hop_ms": 20,
+  "features": {
+    "type": "log_mel",
+    "mel_bins": 40,
+    "mean": 0.0,
+    "std": 1.0
+  },
+  "labels": ["background", "smartcare"],
+  "threshold": 0.8,
+  "required_hits": 2
+}

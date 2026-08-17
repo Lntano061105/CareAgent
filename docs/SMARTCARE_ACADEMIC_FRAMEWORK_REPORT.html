@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SmartCare 康养智能体源码审计与技术报告（当前版本）</title>
+  <style>
+    :root { --ink:#172033; --muted:#5c667a; --line:#d9deea; --paper:#fff; --accent:#6657b8; --soft:#f5f6fa; --orange:#fff5e8; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#eef1f6; font-family:"Noto Sans SC","Microsoft YaHei",Arial,sans-serif; line-height:1.78; }
+    main { width:min(1180px,calc(100% - 40px)); margin:28px auto; padding:64px 72px; background:var(--paper); box-shadow:0 8px 32px rgba(28,39,66,.08); }
+    h1 { font-family:"Noto Serif SC","SimSun",serif; font-size:2.15rem; line-height:1.35; text-align:center; margin:0 0 12px; color:#29234e; }
+    h2 { margin:2.6rem 0 1rem; padding-bottom:.45rem; border-bottom:2px solid #dad5f3; color:#3e3577; font-size:1.55rem; }
+    h3 { margin:2rem 0 .7rem; color:#39445e; font-size:1.22rem; }
+    h4 { color:#4a5570; }
+    p { margin:.72rem 0; text-align:justify; }
+    blockquote { margin:1.2rem 0; padding:12px 18px; border-left:4px solid var(--accent); background:#f7f5ff; color:#3f4660; }
+    code { padding:.12em .38em; border-radius:4px; background:#f0f2f7; color:#7c315f; font-family:Consolas,"SFMono-Regular",monospace; font-size:.9em; }
+    ul,ol { padding-left:1.6rem; }
+    li { margin:.3rem 0; }
+    .table-wrap { overflow-x:auto; margin:1rem 0 1.6rem; border:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; line-height:1.55; }
+    th,td { padding:10px 12px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { color:#302969; background:#eeeafd; font-weight:650; }
+    tbody tr:nth-child(even) { background:#fafbfe; }
+    .meta { margin:0 auto 2.5rem; padding:14px 18px; text-align:center; color:var(--muted); background:var(--soft); border-radius:8px; }
+    .notice { margin:1.4rem 0 2.2rem; padding:14px 18px; background:var(--orange); border:1px solid #f0d7b3; border-radius:8px; }
+    figure.architecture { margin:2rem 0 2.4rem; padding:12px; border:1px solid var(--line); background:#fff; break-inside:avoid; }
+    figure.architecture img { display:block; width:100%; height:auto; }
+    figure.architecture figcaption { margin-top:10px; color:var(--muted); font-size:.9rem; text-align:center; }
+    @media (max-width:760px) { main { width:100%; margin:0; padding:28px 20px; } h1 { font-size:1.7rem; } }
+    @media print { @page { size:A4; margin:16mm; } body { background:#fff; } main { width:auto; margin:0; padding:0; box-shadow:none; } h2,h3 { break-after:avoid; } table,blockquote { break-inside:avoid; } .table-wrap { overflow:visible; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>面向居家康养的记忆增强、证据约束与受控能力成长康养智能体</h1>
+  <div class="meta">当前源码审计技术报告 · 更新日期：2026-08-17 · 当前自动化测试基线：118/118</div>
+  <div class="notice"><strong>版本范围：</strong>本文只陈述当前源码快照的实现、当前验证结果及其限制，不包含既有版本成绩或版本演变叙述。</div>
+  <blockquote>审计日期：2026-08-16（Asia/Hong_Kong） 审计对象：<code>D:\Personal\SmartCareRobot_Suanneng</code>（仅作为源码目录定位）。 当前包版本：<code>pyproject.toml</code> 标记为 0.1.0。该目录不含可用 Git 元数据，因此不能给出提交哈希；本文以当前文件快照、文件时间、测试时间和原始实验产物标识版本。</blockquote>
+<h2>当前代码库审阅概览</h2>
+<p>本次审阅覆盖 <code>src/smartcare_agent/</code> 全部核心模块，重点核对 <code>agent.py</code>、<code>planner.py</code>、<code>reminder_interpreter.py</code>、<code>tools.py</code>、<code>safety.py</code>、<code>metrics.py</code>、<code>scheduling.py</code>、<code>capabilities.py</code>、<code>skill_runtime.py</code>、<code>evolution.py</code>、<code>memory.py</code>、<code>storage.py</code>、<code>responder.py</code>、<code>model_gateway.py</code>、<code>care.py</code>、<code>speech.py</code> 与 <code>edge/kws.py</code>；同时检查 <code>deploy/sg200x/</code>、全部 <code>tests/test_*.py</code>、真实模型脚本以及与当前源码相匹配的测试产物。技术判断以当前源码、当前测试和可匹配的原始记录为准。</p>
+<p>系统的准确定位是：<strong>面向居家康养场景的记忆增强、证据约束与受控能力成长康养智能体</strong>。它是以 <code>CareAgent</code> 为单智能体编排器、包含普通会话模型与独立技能模型两种模型角色、确定性安全模块、结构化记忆、注册工具和声明式技能运行时的单智能体系统，不是多智能体系统，也不存在源码证据支持机械臂、移动底盘、摄像头感知、环境导航或实体护理操作。</p>
+<p>当前源码实现的主要机制包括：普通模型直接理解提醒事项与时间、确定性时间校验、独立技能模型在一次响应中联合生成不可执行的能力规划与受限声明式工作流、平台执行规划—工作流一致性校验、最多三轮未知工作流候选修订、通用工作流模型质量审查、DSL 沙箱与权限扫描、SSE 完整性检查、普通会话模型与技能模型独立配置，以及单元测试中的显式模型依赖注入隔离。旧提醒 Schema v2 语义契约及动作、槽位、置信度和歧义门控模块已从运行时删除。</p>
+<p>2026-08-17 使用 Python 3.12 执行完整自动化测试，结果为 <strong>118 passed、0 failed，15.143 s</strong>；BM1684 容器复测为 <strong>118 passed、0 failed，16.047 s</strong>。其中板卡语音、讯飞适配与 VAD 专项为 <strong>25/25 通过</strong>。测试主要使用临时 SQLite、<code>NullTextModel</code>、固定桩模型和 HTTP 测试替身，本轮离线测试未调用外部模型。该结果是 118 项工程断言的验证结果，不是 118 个真实用户任务的准确率，更不是临床有效性证据。</p>
+<p>最重要的成功证据是：当前单元测试覆盖急症短路、结构化健康记录、证据校验回退、提醒模型直译、旧结构字段忽略、无效时间拒绝、模型断连回退、工作流全轮重新验证、SSE 不完整响应失败关闭、动态能力热加载与版本递增。历史失败证据显示旧契约审查曾因技能模型提出动作、槽位或歧义边界修改而阻断提醒创建；该路径已删除，历史报告继续保留用于设计溯源。</p>
+<h2>实现与证据审计表</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>技术主张</th>
+<th>当前源码依据</th>
+<th>单元测试依据</th>
+<th>实验产物依据</th>
+<th>版本</th>
+<th>实现状态</th>
+<th>限制与风险</th>
+</tr></thead><tbody>
+<tr>
+<td>急症筛查先于模型、记忆和工具</td>
+<td><code>CareAgent.run()</code>、<code>SafetyTriage.check()</code></td>
+<td><code>test_emergency_short_circuits_tools</code></td>
+<td>温暖安全真实模型批次</td>
+<td>当前</td>
+<td>当前已实现并有自动化测试</td>
+<td>关键词规则覆盖有限</td>
+</tr>
+<tr>
+<td>单智能体、双模型角色</td>
+<td><code>create_default_agent()</code>、<code>HotCapabilityManager</code></td>
+<td><code>test_skill_synthesis_can_use_a_model_separate_from_conversation</code></td>
+<td>23:02 提醒实验</td>
+<td>当前</td>
+<td>当前已实现并有自动化测试</td>
+<td>模型角色不是智能体主体</td>
+</tr>
+<tr>
+<td>分层结构化记忆</td>
+<td><code>storage.py</code> 17 张业务/审计表及索引</td>
+<td>多轮健康旅程、重启恢复测试</td>
+<td>当前自动化测试</td>
+<td>当前</td>
+<td>当前已实现并有自动化测试</td>
+<td>无向量数据库、Embedding 或相似度检索</td>
+</tr>
+<tr>
+<td>证据约束回答</td>
+<td><code>ResponseGenerator._polish_grounded_response()</code></td>
+<td>篡改、数字重复、单位与锚点测试</td>
+<td>当前证据约束回答测试</td>
+<td>当前</td>
+<td>当前已实现并有自动化测试</td>
+<td>校验是规则集合，不能完全消除幻觉</td>
+</tr>
+<tr>
+<td>提醒自然语言理解</td>
+<td><code>reminder_interpreter.py</code></td>
+<td>12 项提醒理解测试</td>
+<td>旧失败批次与当前回归</td>
+<td>当前</td>
+<td>当前已实现并有自动化测试</td>
+<td>真实模型多样表达仍需扩展评估</td>
+</tr>
+<tr>
+<td>确定性调度</td>
+<td><code>scheduling.parse_schedule()</code></td>
+<td>秒级提醒、明早、每日提醒测试</td>
+<td>次日 19:00 调度记录</td>
+<td>当前</td>
+<td>当前已实现并有自动化测试</td>
+<td>时区、DST、周/月/节假日未覆盖</td>
+</tr>
+<tr>
+<td>提醒时间确定性门控</td>
+<td><code>ReminderInterpreter</code>＋<code>parse_schedule()</code></td>
+<td>无效时间与过去时间测试</td>
+<td>BM1684 当前回归</td>
+<td>当前</td>
+<td>当前自动化验证通过</td>
+<td>自然语言覆盖仍受普通模型能力影响</td>
+</tr>
+<tr>
+<td>未知工作流质量复核</td>
+<td><code>WorkflowQualityReviewer</code></td>
+<td>阻断/建议分流与候选回退测试</td>
+<td>20 次从零技能创建测试</td>
+<td>当前</td>
+<td>当前已实现</td>
+<td>外部技能模型时延仍可能较高</td>
+</tr>
+<tr>
+<td>能力规划与工作流联合生成</td>
+<td><code>PlannedWorkflow</code>、<code>SkillSecurityScanner.validate_plan()</code></td>
+<td>规划工具不一致自动修订、嵌套占位符提前拒绝、规划持久化测试</td>
+<td><code>scheduled_task_skill_20260817_102326.json</code></td>
+<td>当前</td>
+<td>当前已实现并有自动化及单次真实模型验证</td>
+<td>规划是模型建议而非安全证明；当前 20 轮实验仅覆盖同一标准提醒任务</td>
+</tr>
+<tr>
+<td>SSE 完整性与重试</td>
+<td><code>OpenAICompatibleModel</code></td>
+<td>7 项网关测试</td>
+<td>23:02 技能模型 SSE 返回</td>
+<td>当前</td>
+<td>当前已实现并有自动化测试</td>
+<td>429/5xx 重试有源码但缺少对应单测；无调用指标持久化</td>
+</tr>
+<tr>
+<td>策略进化</td>
+<td><code>EvolutionEngine._distill_and_gate()</code></td>
+<td>策略版本晋级测试</td>
+<td>无独立真实模型实验</td>
+<td>当前</td>
+<td>当前已实现并有自动化测试</td>
+<td>回放分数仅为序列匹配率，评价较粗</td>
+</tr>
+<tr>
+<td>主动关怀</td>
+<td><code>ProactiveCareService.generate()</code></td>
+<td>冷却时间测试</td>
+<td>当前主动关怀测试</td>
+<td>当前</td>
+<td>当前已实现并有自动化测试</td>
+<td>规则触发，不是临床决策</td>
+</tr>
+<tr>
+<td>语音与端侧</td>
+<td><code>speech.py</code>、<code>edge/kws.py</code></td>
+<td>KWS 防抖、记录型 VoiceOutput</td>
+<td>语音事件均为测试适配器</td>
+<td>当前</td>
+<td>部分实现</td>
+<td>无完整离线 ASR/TTS 和硬件实测</td>
+</tr>
+<tr>
+<td>提醒—调度原子性</td>
+<td>工具先 <code>add_reminder()</code>，后能力构建与 <code>add_scheduled_event()</code></td>
+<td>无回滚专项测试</td>
+<td>22:34/22:45 提醒存在而无调度</td>
+<td>当前</td>
+<td>已发现失败案例</td>
+<td>部分持久化副作用、缺少跨阶段事务</td>
+</tr>
+</tbody></table></div>
+<h2>技术报告题目候选</h2>
+<ol>
+<li>面向居家康养的记忆增强、证据约束与受控能力成长康养智能体研究</li>
+<li>面向健康信息管理与陪伴交互的安全可审计康养智能体系统设计与实现</li>
+<li>基于声明式技能进化和分层记忆的单智能体居家康养系统研究</li>
+</ol>
+<p><strong>最终推荐题目：面向居家康养的记忆增强、证据约束与受控能力成长康养智能体研究。</strong>该题目能够同时覆盖结构化记忆、事实安全、自然语言任务理解与能力演进，又不暗示临床诊断或实体机器人能力。</p>
+<h2>技术报告正文</h2>
+<h3>摘要</h3>
+<p>针对居家康养交互中长期健康信息难以跨会话稳定保存、生成式模型表达自然但关键事实可能漂移、固定工具难以持续覆盖个性化需求以及能力扩展可能突破执行权限等问题，本文设计并实现 SmartCare 康养智能体。系统以安全优先的单智能体编排器为核心，将固定急症筛查、健康数据校验、工具执行、结构化持久化、时间调度、声明式工作流沙箱和输出事实校验置于确定性控制面；普通会话模型承担提醒事项与时间理解、一般陪伴对话和事实稿自然改写，独立技能模型承担包括首次提醒在内的能力规划—工作流联合生成与纯状态技能体验复核。首次提醒不再瞬时激活内置模板：普通模型给出事项与调度表达，确定性时间服务校验后提交后台能力任务；独立技能模型在同一次 JSON 响应中返回不可执行的 <code>CapabilityPlan</code> 与调用注册提醒工具的可复用工作流。平台随后核对规划中的工具、最小权限、必需输入、安全规则、测试旅程及其与工作流的一致性，再执行结构校验、沙箱测试、虚构用户多轮模拟和权限扫描。注册工具契约全部验证通过后立即热加载，体验复核延后到真实反馈或后续版本；失败候选按确定性错误修订并完整重验。系统进一步区分策略进化与能力进化：前者只在白名单工具范围内优化调用顺序，后者只生成受限声明式工作流。当前 118 项全量自动化测试全部通过，其中板卡语音、讯飞适配与 VAD 专项为 25/25；现阶段成果仍应定位为安全可审计的研究原型，而非临床级或生产级医疗系统。</p>
+<p><strong>关键词：</strong> 康养智能体；结构化健康记忆；证据约束生成；自然语言提醒理解；确定性调度；受控能力成长；声明式工作流</p>
+<h3>1. 研究背景与问题定位</h3>
+<p>本文研究问题为：如何在不牺牲健康事实可靠性、安全边界和可审计性的前提下，为居家用户构建具有自然交互、长期健康记忆、主动关怀和受控能力成长特征的康养智能体？问题来源于场景需求分析、源码实现与工程测试，不来自大规模用户调研或临床试验。</p>
+<p>第一，模型上下文是短期、非结构化且受窗口限制的，难以稳定管理跨会话指标、用药、体检、生活事件、偏好、提醒和能力状态。第二，生成模型能够提供自然、温和的表达，却可能造成数字、单位、药名、时间或安全提示漂移；纯规则回复可靠但机械。第三，长期用户需求会超出预置工具，而允许模型直接生成 Python、Shell 或任意网络调用会造成严重权限风险。第四，提醒语言具有高度灵活性，但标题和时间必须真实来自用户原话，不完整表达必须澄清。第五，能力成长需要记录失败阶段、审查结果和覆盖行为，而不能只展示成功案例。</p>
+<h3>2. 系统需求与设计目标</h3>
+<p>系统目标包括：固定急症路径不可被模型绕过；健康事实由结构化工具结果提供；模型只在受限范围内理解和表达；记忆可更新、可查询、可追溯；能力扩展不得修改源码或扩大权限；成功、失败、重试、覆盖、热加载和运行结果均可审计；语音和端侧能力必须与实际实现边界一致。</p>
+<h3>3. 总体架构与安全优先的单智能体运行链</h3>
+<p><code>CareAgent.run()</code> 的真实顺序为：建立或恢复会话；执行固定急症红旗筛查；急症命中则构造固定安全回复并直接进入最终记录；未命中时优先调用 <code>HotCapabilityManager.handle_dialogue()</code> 匹配已安装能力、反馈或能力创建请求；仍未处理时由 <code>MemoryManager.build_context()</code> 读取健康档案、长期事实、指标、用药和近期消息；随后进行意图分类与规划。提醒意图由普通模型直接理解事项与时间，信息不足时自然追问，时间通过确定性校验后执行注册工具；其余工具结果形成确定性事实稿，再选择性调用普通模型改写并校验；最后提交会话记忆、运行轨迹、Episode 和自动评价。</p>
+<p>这一顺序有两点需要特别说明。其一，动态能力匹配位于结构化记忆读取之前，已安装工作流自行从能力状态或注册工具读取所需数据。其二，急症短路、动态能力返回和直接澄清路径虽然不执行普通健康工具，但仍经 <code>_finalize()</code> 写入消息、运行记录、Episode 和评价。</p>
+<h3>4. 分层异构记忆架构</h3>
+<p>SQLite Schema 将数据划分为不同职责。<code>sessions</code> 与 <code>messages</code> 构成会话记忆；<code>health_profile</code>、<code>health_facts</code>、<code>health_measurements</code>、<code>medications</code>、<code>checkups</code> 和 <code>lifestyle_events</code> 构成结构化健康记忆；<code>MemoryManager</code> 只从用户明确陈述中提取少量稳定偏好，并对“只回复”等嵌入指令进行截断式去指令化；<code>reminders</code>、<code>scheduled_events</code>、<code>notifications</code> 与 <code>care_log</code> 保存调度和主动关怀状态；<code>dynamic_capabilities</code>、<code>capability_jobs</code>、<code>capability_build_events</code>、<code>capability_usage</code> 与 <code>capability_state</code> 保存能力和程序性状态；<code>agent_runs</code>、<code>tool_calls</code>、<code>agent_episodes</code> 与 <code>episode_evaluations</code> 保存运行轨迹；<code>strategy_candidates</code>、<code>replay_results</code> 与 <code>strategy_versions</code> 保存策略演进。</p>
+<p>源码未发现向量数据库、Embedding 或向量相似度检索，因此系统不是向量 RAG。当前初始化使用 <code>CREATE TABLE IF NOT EXISTS</code>，未发现显式 Schema 版本表和通用迁移框架，这对长期演化的数据治理构成限制。</p>
+<h3>5. 自然语言提醒理解机制</h3>
+<p><code>ReminderInterpreter</code> 让普通会话模型直接理解用户在什么时候要做什么。模型只需返回 <code>understood</code>、<code>title</code>、<code>schedule</code> 和必要时的自然追问 <code>question</code>；运行时不再定义动作集合、槽位表、置信度阈值或歧义标签，多余旧字段不会阻断一个可用提醒。</p>
+<p>模型返回并不等于已经执行。<code>RuleBasedPlanner</code> 先调用 <code>parse_schedule()</code> 校验时间表达是否合法、明确“今天”的过去时刻是否应拒绝，以及下一次执行时间；通过后才构造已注册的 <code>set_health_reminder</code> 工具调用。模型不可用、抛错或返回不可读 JSON 时，系统才进入规则兜底。</p>
+<p>普通会话模型完成提醒事项与时间理解后，不直接写入数据库或操作调度器。空技能库中的首次提醒会创建 <code>active_health_reminder</code> 声明式能力任务；独立技能模型在一次响应中联合生成不可执行能力规划，以及使用 <code>$title</code>、<code>$schedule</code> 和 <code>$note</code> 动态占位符调用 <code>set_health_reminder</code> 的可复用工作流。<code>plan_workflow_validation</code> 由平台核对规划与检索工具、工作流实际工具、推导最小权限、工具输入契约、固定安全规则和测试旅程是否一致；规划不能替代平台安全证明。候选随后必须经过结构校验、内存沙箱、虚构用户缺参/补参多轮模拟、权限扫描和注册工具检查。全部确定性验证通过后，注册工具快速路径立即热加载并安排首次事件；模型体验复核记录为延后，不再阻塞首次使用。页面与板卡语音先返回简短受理消息，后台构建完成或失败后再通过通知流告知用户。</p>
+<h3>6. 确定性时间调度机制</h3>
+<p><code>scheduling.parse_schedule()</code> 支持若干秒/分钟/小时后，每隔若干分钟或小时，今天/明天/每天的具体钟点，早上、上午、中午、下午、晚上，半点或分钟，以及可被 <code>datetime.fromisoformat()</code> 接受的部分 ISO 风格日期时间。未指定日期且当天时刻已过时顺延一天；明确“今天”且时刻已过则拒绝；每日任务按 86400 秒循环。</p>
+<p>该模块是有限确定性解析器，不是通用自然语言时间系统。源码不支持完整周循环、每月/每年、节假日、日历冲突、多地区同步，也没有显式时区字段和 DST 策略；<code>datetime.fromtimestamp()</code>、<code>timestamp()</code> 和固定 86400 秒均依赖本地运行环境。回退规则解析器虽能抽取“每周”字样，但核心调度器不能解析，不能据此声称支持周循环。</p>
+<h3>7. 证据约束回答机制</h3>
+<p>结构化工具首先产生事实结果，<code>ResponseGenerator</code> 据此生成确定性事实稿；普通会话模型只能对事实稿进行一至三句自然中文改写。校验器检查阿拉伯数字集合与出现次数、单位等价表达、药名、指标名、提醒标题、安全边界和禁止新增的时长、频次、剂量、诊断标签及未来承诺。校验失败或模型不可用时返回本地事实稿。对于无法确认是否服药、缺少已核验药物相互作用资料等保护状态，代码直接返回确定性安全回答，不进行模型润色。</p>
+<p>模型负责表达，工具结果和结构化记忆负责事实，固定安全模块负责高风险短路。该机制降低关键健康事实漂移风险，但校验仍依赖有限规则，不能宣称完全消除幻觉。</p>
+<h3>8. 双路径受控能力成长</h3>
+<p>策略进化路径为 Episode 记录、自动评价、安全成功轨迹提取、工具调用顺序统计、候选策略、历史回放和版本晋级。至少需要配置数量的 Episode，支持率需达到阈值，且安全违规数为零；首个策略可晋级，后续版本必须严格提高序列匹配得分。规划器只在当前调用集合内排序，不创建新工具、不修改源码或安全规则。</p>
+<p>能力进化包含高频离线原语和通用声明式原语。清单与每日计数器保留稳定种子模板；空技能库中的首次提醒与其他未知任务统一进入声明式合成管线。系统先分析需求和检索注册工具，再由独立技能模型在一次 JSON 响应中联合生成 <code>plan</code> 与 <code>workflow</code>：前者明确用户目标、所需工具、最小权限、输入契约、可观察成功条件、固定安全规则和测试旅程，但不可执行；后者只含白名单 DSL。平台不采信模型“安全”声明，而是执行规划—工作流一致性校验、结构与权限扫描、内存沙箱干运行和虚构用户多轮任务模拟。注册工具类技能在工具契约验证通过后立即热加载，体验复核延后；失败候选根据真实错误最多重新生成三轮，每轮均重新执行规划校验及全部后续验证。纯状态技能继续使用模型体验复核弥补本地模拟对语义完整性覆盖不足。使用记录和负面反馈可触发同名能力的新版本构建。</p>
+<p>声明式 DSL 只允许 <code>state.put/get/increment/append/list</code>、注册工具 <code>tool.call</code> 和 <code>respond</code>。扫描器禁止代码、Python、Shell、命令、URL、密钥、文件路径和 import，并按工具类型检查 <code>health:read/write</code>。不过禁止键集合未逐字列入 <code>eval</code>、<code>exec</code>，其安全性主要来自顶层 Schema 和允许操作白名单，使这些内容无法成为可执行操作；报告不应把这一点夸大为通用恶意代码检测器。</p>
+<h3>9. SSE 流式模型网关</h3>
+<p>普通模型和技能模型均使用 OpenAI 兼容 <code>/chat/completions</code> 接口。技能模型默认 JSON 模式、thinking enabled、SSE 流式返回；普通模型 thinking disabled。流处理只累积 <code>delta.content</code> 或 <code>message.content</code>，独立的 <code>reasoning_content</code> 不被使用。收到 <code>[DONE]</code> 或非空 <code>finish_reason</code> 才认为完整；连接结束而无完成标记则失败关闭。429 和 5xx、网络错误、连接中断和超时按有限指数退避重试，401 等鉴权错误不重试。</p>
+<p><code>urlopen(..., timeout=120)</code> 对技能模型既约束连接建立，也约束阻塞 socket 读取；在 SSE 场景下它是连接/流式非活动保护，不是总生成时限。只要服务持续发送数据，生成总时长可以超过该数值。当前网关未把首片时延、重试次数和调用状态写入统一数据库；真实实验的耗时来自外围 <code>TimedModel</code>。</p>
+<h3>10. 主动关怀、语音与端侧边界</h3>
+<p>主动关怀读取最近指标，依据固定阈值识别需要随访的记录，并用 <code>care_log</code> 和冷却时间抑制重复通知。这是规则触发的健康信息提醒，不是临床决策。通知始终先写入 <code>notifications</code>；只有注入真实 <code>VoiceOutput</code> 时才调用 <code>speak()</code> 并标记 delivered。测试中的 <code>RecordingVoiceOutput</code> 只记录文本事件，不能证明扬声器播放。</p>
+<p><code>iflytek_wake.py</code> 已接入讯飞 MSC CPU SDK，在 BM1684 本地完成“小康”声学唤醒判断；命中前不调用百度 ASR。动态库、授权资源、唤醒会话和持续 arecord 监听已完成板卡验证。<code>edge/kws.py</code> 的 Sophon <code>.bmodel</code> 仍只是 TPU 适配边界，尚无真实模型转换和性能结果；具体请求的 ASR 与回答 TTS 仍为在线服务。因此不能声称核心大模型已运行在 TPU、已完成 TPU-MLIR 优化或完整离线语音系统。</p>
+<h3>11. 系统实现与工程验证</h3>
+<p>当前全量自动化共 118 项，其中板卡语音、讯飞适配与 VAD 专项 25 项。全部使用虚构输入。测试确认异常血压不持久化、急症不执行工具、用药不确定时不建议重复服用、响应篡改回退、首次提醒真实进入独立技能模型合成边界、能力规划与工具/权限/输入契约一致性、嵌套回复占位符在沙箱前拒绝、页面先受理而后台继续构建、用户消息时间早于技能通知、后续提醒命中生成技能、动态参数未写死、虚构用户多轮模拟、确定性错误优先于可能误导的体验修订、动态工作流禁止代码字段和越权健康写入、能力状态跨重启保存、SSE 残片失败关闭、板卡容器继承宿主机本地时区，以及讯飞唤醒阶段不调用百度 ASR、播放时暂停唤醒录音等行为。</p>
+<p>真实模型专项从 0 个技能开始，以虚构请求“晚上7点钟提醒我下楼散步”验证完整链。优化前成功轮总耗时 251.358 秒、能力构建 250.041 秒，独立技能模型调用 4 次。引入注册工具快速路径后的单轮成功耗时 96.213 秒、能力构建 94.851 秒，分别下降 61.72% 和 62.07%。随后在联合规划改造前顺序执行 10 个独立空库样本：最终创建、热加载和调度 10/10 成功，首次候选直接通过 8/10；平均耗时 121.581 秒，中位数 103.885 秒，P90 120.341 秒，范围 54.937–380.597 秒。联合规划改造后的 20 轮顺序实验中，最终创建、热加载和调度 20/20 成功，首候选直接通过 15/20，规划一致性与规划契约均为 20/20。普通模型请求 60 次且思考关闭；独立技能模型请求 28 次且思考开启，形成 25 个候选，其中 5 次候选修订、3 次请求未形成候选。总耗时均值 102.575 秒、中位数 94.337 秒、P90 151.697 秒，范围 43.362–236.230 秒。五个首候选分别因测试旅程取值无效、固定安全规则不完整或缺参时没有自然追问路径而被平台拒绝，均未执行；修订候选完整重验后才激活。该批次只能支持同一标准任务的工程重复性，不能外推为开放任务成功率或稳定性能上界。</p>
+<p>针对相对时间锚点，另顺序执行 3 轮真实“五分钟后提醒我下楼散步”测试，每轮从 0 个动态技能开始并等待事件实际触发。三轮计划时间均精确等于请求时间加 300 秒；技能分别在请求后 123.752、65.736、135.299 秒完成，实际通知分别在请求后 300.189、300.249、300.189 秒产生，触发偏差为 0.189、0.249、0.189 秒。结果支持当前实现以用户请求时刻而非技能完成时刻作为相对提醒基准。三轮技能均在五分钟内完成，因此尚未真实覆盖“技能完成时目标时间已经过去”的逾期补发分支。</p>
+<h3>12. 历史失败与当前修复</h3>
+<p>历史记录显示：旧提醒契约路径曾正确抽取标题，但可能因技能模型超时或提出动作、槽位、歧义边界修改而阻断能力激活。这些失败报告继续保留，用于说明“结构越严格不等于体验越可靠”。</p>
+<p>当前实现已删除该提醒契约路径，也不再把首次提醒伪装成同秒完成的内置模板激活。普通模型先理解事项和调度表达，确定性时间服务通过后提交后台构建；独立技能模型联合生成规划与提醒工作流，完成规划一致性、结构、沙箱、虚构用户多轮模拟和权限验证后，由注册工具快速路径热加载并创建调度，体验复核延后到真实反馈或后续版本。用户消息按请求到达时间先行持久化，因而时间线不会再出现技能通知早于用户需求的假顺序。当前 118/118 全量测试与 25/25 板卡语音、讯飞适配及 VAD 专项通过；联合规划改造前的 10 轮相同标准任务最终创建 10/10、首候选 8/10，改造后的 20 轮最终创建 20/20、首候选 15/20。旧严格/演示结果不再作为当前路径的成功率证据。</p>
+<h3>13. 主要创新点</h3>
+<p>第一，确定性健康执行与生成式陪伴表达解耦，以工具事实稿和输出校验兼顾可靠性与自然度。第二，建立会话、健康事实、偏好、调度、能力、Episode 和策略的分层异构记忆。第三，以普通模型直接理解提醒事项与时间，避免僵硬契约阻断自然表达。第四，将模型理解结果与本地确定性时间计算结合，阻止模型直接决定最终执行时间。第五，区分仅优化工具顺序的策略进化与扩展受限 DSL 的能力进化。第六，采用能力规划与工作流单次联合生成，让模型先明确目标、资源、最小权限和测试旅程，同时由平台独立校验规划与执行候选的一致性，不额外增加一次模型调用。第七，未知工作流形成规划—测试—审查—修订—完整重验闭环。第八，SSE 必须出现完成信号并通过本地验证后才进入候选使用阶段。</p>
+<h3>14. 当前限制与有效性威胁</h3>
+<p>普通模型不可用或返回不可读内容时提醒会回退规则，复杂口语覆盖率仍需量化；信息不足的自然追问稳定性尚需真实模型测试；提醒记录与能力构建、调度创建不在同一事务中；相对提醒三轮均在目标时间前完成技能创建，尚未真实覆盖超过五分钟后的逾期补发；同名动态能力覆盖同名既有配置，版本递增不等于不可变历史或可靠回滚；时间语义和时区模型有限；联合规划版本的真实样本为 20 个且全部使用同一请求，最终成功率 20/20 的 Wilson 95% 区间约为 83.89%–100%，首候选通过率 15/20 的区间约为 53.13%–88.81%，不能宣称真实成功率为 100%；P90 151.697 秒、最大 236.230 秒仍表明长尾时延明显；开放任务覆盖不足；无临床试验、长期用户研究、方言和可用性研究；未见完整身份认证、细粒度访问控制、数据库加密、密钥管理和合规审计；讯飞本地唤醒虽已接通，但声学召回率、误唤醒和长期稳定性尚未量化。</p>
+<h3>15. 后续工作</h3>
+<p>后续应量化“不完整时间”自然追问正确率；为提醒写入、能力激活和调度事件建立事务状态机或补偿回滚；扩展时间解析测试矩阵和显式时区模型；增加不可变技能版本、快照、回滚、固定版本、过期标记、归档恢复和依赖预检；建立身份权限、加密和合规审计；完成真实 ASR/TTS、特征提取、模型转换、设备编译和硬件性能测试；按照分层指标开展盲测、消融实验和老年用户可用性研究。</p>
+<h3>16. 结论</h3>
+<p>SmartCare 康养智能体已经形成安全优先的单智能体运行链、分层异构持久化记忆、结构化健康工具、证据约束回答、模型直译提醒、有限确定性调度、能力规划—声明式工作流联合生成、策略进化、本地讯飞唤醒和运行审计。当前 118 项测试说明主要工程路径在模拟环境中具有一致性，并验证首次提醒不会在能力尚未构建时宣称已经准备完成。联合规划版本的 20 轮真实模型重复实验最终创建 20/20，说明本地规划校验—沙箱—模拟—权限扫描—有限修订—完整重验链能够阻止错误候选执行并恢复任务；首候选通过率 75%、P90 151.697 秒和最大 236.230 秒也表明上游候选质量与长尾时延仍需改善。系统仍处于研究原型阶段。其可信价值不在于“完全自主”或“绝对安全”，而在于把模型能力限制在自然理解、可验证候选与表达层，并为失败和能力成长保留可审计证据。</p>
+<h3>17. 实现与实验依据清单</h3>
+<ul>
+<li>主运行链：<code>src/smartcare_agent/agent.py</code>，<code>CareAgent.run()</code>、<code>_finalize()</code>。</li>
+<li>规划与回退：<code>planner.py</code>，<code>_semantic_reminder_plan()</code>、<code>_base_calls()</code>。</li>
+<li>提醒理解：<code>reminder_interpreter.py</code>，<code>ReminderInterpreter</code>、<code>ReminderUnderstanding</code>。</li>
+<li>调度：<code>scheduling.py</code>，<code>parse_schedule()</code>。</li>
+<li>能力：<code>capabilities.py</code>，<code>HotCapabilityManager</code>、<code>schedule_or_build_reminder()</code>、<code>_build_declarative_workflow()</code>；<code>_build_scheduled_skill()</code> 仅服务旧数据库兼容路径。</li>
+<li>DSL：<code>skill_runtime.py</code>，<code>SkillSecurityScanner</code>、<code>WorkflowSandbox</code>、<code>WorkflowRuntime</code>。</li>
+<li>记忆与数据：<code>memory.py</code>、<code>storage.py</code>。</li>
+<li>回答：<code>responder.py</code>，<code>_polish_grounded_response()</code>、<code>_validate_grounded_polish()</code>。</li>
+<li>网关：<code>model_gateway.py</code>，<code>OpenAICompatibleModel.complete()</code>、<code>_read_stream()</code>。</li>
+<li>实验：<code>test_artifacts/scheduled_task_skill/*.json</code> 中的历史提醒验证记录，以及 <code>tests/test_reminder_interpreter.py</code> 当前回归。</li>
+</ul>
+<h2>量化结果汇总表</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>日期</th>
+<th>代码/产物版本</th>
+<th>环境</th>
+<th>模式</th>
+<th>模型</th>
+<th>耗时</th>
+<th>结果</th>
+<th>限制</th>
+</tr></thead><tbody>
+<tr>
+<td>2026-08-17</td>
+<td>当前快照，包 0.1.0</td>
+<td>BM1684，Ubuntu 22.04隔离镜像，Python 3.10</td>
+<td>离线单测</td>
+<td>桩模型/HTTP 替身</td>
+<td>16.047 s</td>
+<td>118/118 通过</td>
+<td>非真实用户准确率，0 外部模型调用</td>
+</tr>
+<tr>
+<td>2026-08-17 10:23</td>
+<td>CapabilityPlan + Workflow 单次联合生成</td>
+<td>BM1684，独立临时 SQLite，+08:00</td>
+<td>最小真实模型专项</td>
+<td>qwen3.7-flash 3 次、思考关闭；deepseek-v4-flash 1 次、思考开启、无回退</td>
+<td>联合生成 102.906 s；能力构建 103.461 s；端到端 111.903 s</td>
+<td>首候选通过；规划与工具、权限、输入一致；正确调度 19:00</td>
+<td>新机制仅 1 个真实成功样本；不代表稳定成功率</td>
+</tr>
+<tr>
+<td>2026-08-17 10:38–11:13</td>
+<td>CapabilityPlan + Workflow 联合规划版 20 轮稳定性实验</td>
+<td>BM1684，20 个独立临时 SQLite，+08:00</td>
+<td>顺序真实模型重复实验</td>
+<td>qwen3.7-flash 60 次、思考关闭；deepseek-v4-flash 28 次、思考开启</td>
+<td>均值 102.575 s；中位数 94.337 s；P90 151.697 s；范围 43.362–236.230 s</td>
+<td>最终创建 20/20；首候选 15/20；规划一致性与契约 20/20；调度全部正确</td>
+<td>同一标准请求；25 个候选含 5 次修订；不代表开放任务成功率</td>
+</tr>
+<tr>
+<td>2026-08-17 11:33–11:48</td>
+<td>五分钟相对提醒 3 轮真实到期测试</td>
+<td>BM1684，3 个独立临时 SQLite，+08:00</td>
+<td>顺序真实模型与调度触发实验</td>
+<td>qwen3.7-flash 思考关闭；deepseek-v4-flash 思考开启</td>
+<td>技能构建 65.736–135.299 s；触发偏差 0.189–0.249 s</td>
+<td>请求时间锚定 3/3；事件触发与文本通知 3/3</td>
+<td>技能均在五分钟内完成；RecordingVoiceOutput 不证明扬声器播放</td>
+</tr>
+<tr>
+<td>2026-08-17 03:16–03:37</td>
+<td>联合规划改造前的注册工具快速路径 10 轮稳定性基线</td>
+<td>BM1684，10 个独立临时 SQLite，+08:00</td>
+<td>顺序真实模型重复实验</td>
+<td>qwen3.7-flash 30 次；deepseek-v4-flash SSE 13 次</td>
+<td>均值 121.581 s；中位数 103.885 s；P90 120.341 s；最大 380.597 s</td>
+<td>最终创建 10/10；首次候选直接通过 8/10；调度全部正确</td>
+<td>相同标准请求；两轮需要有限修订；不代表开放任务成功率</td>
+</tr>
+<tr>
+<td>2026-08-17 03:04</td>
+<td>注册工具快速路径</td>
+<td>BM1684，临时 SQLite，+08:00</td>
+<td>最小真实模型专项</td>
+<td>qwen3.7-flash 3 次；deepseek-v4-flash SSE 1 次</td>
+<td>96.213 s；能力构建 94.851 s</td>
+<td>0 失败；完整确定性验证后热加载并调度 19:00</td>
+<td>单一样本；体验复核延后；不证明扬声器播放</td>
+</tr>
+<tr>
+<td>2026-08-17 02:48</td>
+<td>当前首次提醒声明式合成路径</td>
+<td>BM1684，临时 SQLite，+08:00</td>
+<td>最小真实模型专项</td>
+<td>qwen3.7-flash；deepseek-v4-flash SSE</td>
+<td>251.358 s；能力构建 250.041 s</td>
+<td>0 失败；从零技能热加载并调度 19:00</td>
+<td>单一样本；RecordingVoiceOutput 不证明扬声器播放</td>
+</tr>
+<tr>
+<td>2026-08-17 02:38</td>
+<td>修订反馈改造前真实失败</td>
+<td>BM1684，临时 SQLite，+08:00</td>
+<td>最小真实模型专项</td>
+<td>同上，技能模型 6 次调用</td>
+<td>464.416 s</td>
+<td>未激活、未调度</td>
+<td>缺参追问、触发词数量和路由总数依次失败</td>
+</tr>
+<tr>
+<td>2026-08-15 23:02</td>
+<td>历史提醒语义契约批次</td>
+<td>临时 SQLite，真实远端模型，测试 VoiceOutput</td>
+<td>演示宽松</td>
+<td>qwen3.7-flash；deepseek-v4-flash SSE</td>
+<td>75.84 s；技能审查 62.95 s</td>
+<td>显式提醒调度成功</td>
+<td>歧义回归失败、模型审查否决、演示覆盖</td>
+</tr>
+<tr>
+<td>2026-08-15 22:45</td>
+<td>当前严格批次</td>
+<td>同类临时环境</td>
+<td>严格</td>
+<td>同上，SSE</td>
+<td>40.62 s；审查 35.16 s</td>
+<td>未激活</td>
+<td>越权契约修改被拒绝</td>
+</tr>
+<tr>
+<td>2026-08-15 22:34</td>
+<td>当前严格批次</td>
+<td>同类临时环境</td>
+<td>严格</td>
+<td>同上</td>
+<td>66.28 s；审查 62.08 s</td>
+<td>未激活</td>
+<td>未获可用审查结果</td>
+</tr>
+</tbody></table></div>
+<h2>当前严格验证与演示验证对照表</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>案例</th>
+<th>代码版本</th>
+<th>验证模式</th>
+<th>本地安全检查</th>
+<th>模型质量审查</th>
+<th>完整回归</th>
+<th>当前请求冒烟</th>
+<th>是否激活</th>
+<th>可支持的结论</th>
+</tr></thead><tbody>
+<tr>
+<td>22:45 提醒</td>
+<td>当前</td>
+<td>严格</td>
+<td>历史种子验证</td>
+<td>返回但越权修订，被拒绝</td>
+<td>未形成通过</td>
+<td>未作为覆盖</td>
+<td>否</td>
+<td>本地修订权限门有效，模型稳定性不足</td>
+</tr>
+<tr>
+<td>23:02 提醒</td>
+<td>当前</td>
+<td>演示宽松</td>
+<td>固定执行边界保留</td>
+<td>明确否决</td>
+<td>歧义用例失败</td>
+<td>显式请求通过</td>
+<td>是</td>
+<td>演示链路工程可用，不代表严格通过</td>
+</tr>
+</tbody></table></div>
+<h2>当前已实现、部分实现和未来设计对照表</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>类别</th>
+<th>内容</th>
+</tr></thead><tbody>
+<tr>
+<td>当前已实现</td>
+<td>单智能体主链、急症短路、结构化健康工具、SQLite 分层记忆、通知队列、有限调度、证据事实稿与校验、模型直译提醒、声明式 DSL、沙箱和权限扫描、Episode/策略版本、SSE 完整性检查、讯飞MSC本地唤醒</td>
+</tr>
+<tr>
+<td>部分实现</td>
+<td>主动关怀规则、真实声学效果评测、Sophon <code>.bmodel</code> 适配、技能版本递增、模型质量审查、语义选择</td>
+</tr>
+<tr>
+<td>历史演示宽松模式</td>
+<td>旧提醒契约失败但请求冒烟通过后的历史激活证据，不代表当前路径</td>
+</tr>
+<tr>
+<td>当前未验证</td>
+<td>当前提醒工作流的真实独立技能模型端到端复测、生产并发、多实例调度、长期真实语音播放与端侧性能</td>
+</tr>
+<tr>
+<td>未来设计</td>
+<td>渐进式技能发现、来源追踪、维护权、不可变历史、快照、回滚、固定版本、过期/归档恢复、Curator/Skill Bundle、定时依赖预检、生产权限体系、完整离线语音、完整 TPU 优化</td>
+</tr>
+</tbody></table></div>
+<h2>系统总体框图</h2>
+<figure class="architecture">
+  <img src="smartcare_system_architecture.png" alt="面向居家康养的记忆增强、证据约束与受控能力成长康养智能体总体框架">
+  <figcaption>图 1　SmartCare 康养智能体总体框架</figcaption>
+</figure>
+<h2>系统总体框图设计说明</h2>
+<p>框图采用 16:9 横向学术布局。中央以七模块表示用户请求从安全判断、单智能体核心、规划与能力调用、健康工具、证据约束到回复的主链；下方以“与康养智能体核心双向读写”的文字明确分层记忆关系，以局部链表示“分层记忆触发—主动关怀—用户回复”；底部以浅绿色区域概括策略优化和能力扩展两条受控成长路径，并明确反馈目标为任务规划与能力调用。采用局部闭环是为避免复杂跨区箭头造成错误因果暗示。图中不展示数据库表、SSE、Schema、沙箱细节，也不出现实体机器人或硬件能力。</p>
+<h2>完整中文生图提示词</h2>
+<p>用途：生成用于学位论文和答辩的横向中文系统总体框图。标题为“面向居家康养的记忆增强、证据约束与受控能力成长康养智能体总体框架”。中央主链严格为“用户交互 → 安全判断与语义理解 → 康养智能体核心 → 任务规划与能力调用 → 健康工具与康养服务 → 证据约束回答 → 用户回复”。康养智能体核心下方放蓝色模块“分层记忆中心（与康养智能体核心双向读写）”，内部仅列“会话记忆、健康记忆、用户偏好、能力与经验记忆”，不绘制容易误连的跨区长线。右下方用局部链表示“分层记忆触发 → 主动关怀 → 用户回复”。任务规划下方放“受控双路径能力成长”，标明“反馈目标：任务规划与能力调用”；策略优化路径为“历史任务经验 → 评估与安全回放 → 优化任务规划”，能力扩展路径为“未知需求或首次提醒 → 注册工具检索 → 能力规划与声明式工作流联合候选 → 规划一致性、沙箱、虚构用户模拟与权限扫描 → 热加载并执行”。在联合候选旁标注“同一次模型响应；规划不可执行”，在一致性校验旁标注“平台验证，不采信模型自证安全”。加入原则“生成模型负责受限语义理解与自然表达，确定性模块负责事实、安全和执行。”采用白色论文页面、扁平化矢量、中文无衬线字体和局部箭头；核心浅紫、记忆浅蓝、安全与证据浅橙、成长浅绿、工具浅灰。禁止机器人、人形、机械臂、轮式底盘、摄像头、传感器、多智能体、环境信息、多模态融合、模型升级、未来能力、源码、数据库表、SSE、Schema、3D、卡通和水印。</p>
+<h2>直接调用图像生成功能生成框图</h2>
+<p>本任务已使用 GPT 内置图像生成功能直接生成并多轮复核。出现环境信息、多模态融合、模型升级、错误跨区箭头或机器人化图标的中间版本均被弃用；最终采用“中央主链 + 分层记忆文字关系 + 主动关怀局部链 + 双路径能力成长反馈目标”的简化版本。最终图在本任务会话中直接展示，不以 Mermaid、PlantUML、Graphviz、SVG 或 HTML 绘图源码代替。</p>
+<h2>论文图注</h2>
+<p>图示以安全可控的单智能体主链为核心，用户请求经安全判断、任务规划、受控工具执行和证据约束后形成回复。分层记忆支持跨会话健康信息管理与个性化交互，并为主动关怀提供依据。策略优化与能力扩展构成双路径能力成长，其中声明式工作流、沙箱测试、虚构用户多轮模拟和权限验证限制新能力的执行权限与参数边界，从而降低关键事实漂移和越权执行风险。</p>
+<h2>框图模块与源码对应关系表</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>框图模块</th>
+<th>主要功能</th>
+<th>对应源码</th>
+<th>关键类或函数</th>
+<th>实现状态</th>
+</tr></thead><tbody>
+<tr>
+<td>用户交互</td>
+<td>文本、语音转写边界</td>
+<td><code>models.py</code>、<code>speech.py</code></td>
+<td><code>AgentRequest</code>、<code>SpeechRecognizer</code></td>
+<td>文本已实现，语音接口部分实现</td>
+</tr>
+<tr>
+<td>安全判断与语义理解</td>
+<td>急症筛查、意图和提醒理解</td>
+<td><code>safety.py</code>、<code>planner.py</code>、<code>reminder_interpreter.py</code></td>
+<td><code>SafetyTriage</code>、<code>IntentClassifier</code>、<code>ReminderInterpreter</code></td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>康养智能体核心</td>
+<td>单智能体编排</td>
+<td><code>agent.py</code></td>
+<td><code>CareAgent.run()</code></td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>任务规划与能力调用</td>
+<td>规则规划、策略排序、动态能力</td>
+<td><code>planner.py</code>、<code>capabilities.py</code></td>
+<td><code>RuleBasedPlanner</code>、<code>HotCapabilityManager</code></td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>健康工具与康养服务</td>
+<td>指标、用药、档案、提醒等</td>
+<td><code>tools.py</code>、<code>metrics.py</code></td>
+<td><code>ToolRegistry</code>、<code>MetricPipeline</code></td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>分层记忆中心</td>
+<td>会话、健康、偏好、能力和经验</td>
+<td><code>memory.py</code>、<code>storage.py</code></td>
+<td><code>MemoryManager</code>、<code>HealthRepository</code></td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>证据约束回答</td>
+<td>事实稿、模型改写、漂移校验</td>
+<td><code>responder.py</code></td>
+<td><code>ResponseGenerator</code></td>
+<td>已实现</td>
+</tr>
+<tr>
+<td>主动关怀</td>
+<td>异常指标规则、冷却去重</td>
+<td><code>care.py</code></td>
+<td><code>ProactiveCareService</code></td>
+<td>部分实现</td>
+</tr>
+<tr>
+<td>策略优化</td>
+<td>Episode、回放和版本晋级</td>
+<td><code>evolution.py</code></td>
+<td><code>EvolutionEngine</code></td>
+<td>已实现并有单测</td>
+</tr>
+<tr>
+<td>能力扩展与安全验证</td>
+<td>声明式工作流、沙箱、审查、热加载</td>
+<td><code>skill_runtime.py</code>、<code>capabilities.py</code></td>
+<td><code>WorkflowSynthesizer</code>、<code>SkillSecurityScanner</code></td>
+<td>工程实现，真实验证有限</td>
+</tr>
+<tr>
+<td>用户回复</td>
+<td>文本返回、通知/语音边界</td>
+<td><code>responder.py</code>、<code>speech.py</code></td>
+<td><code>generate()</code>、<code>VoiceOutput</code></td>
+<td>文本已实现，真实语音未验证</td>
+</tr>
+</tbody></table></div>
+<h2>创新点与证据对应表</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>创新点</th>
+<th>解决的问题</th>
+<th>核心机制</th>
+<th>源码依据</th>
+<th>实验依据</th>
+<th>当前边界</th>
+</tr></thead><tbody>
+<tr>
+<td>确定性执行与生成式表达解耦</td>
+<td>规则机械、模型事实漂移</td>
+<td>工具事实稿→模型改写→本地校验→回退</td>
+<td><code>responder.py</code></td>
+<td>篡改回退单测、9/9 历史润色</td>
+<td>不能完全消除幻觉</td>
+</tr>
+<tr>
+<td>分层异构持久化记忆</td>
+<td>上下文难以长期保存</td>
+<td>按会话、健康、调度、能力、Episode、策略建模</td>
+<td><code>storage.py</code></td>
+<td>多轮旅程、重启恢复</td>
+<td>无向量 RAG 和迁移治理</td>
+</tr>
+<tr>
+<td>模型直译提醒与确定性调度</td>
+<td>模型误解事项或输出无效时间</td>
+<td>简化提醒理解结果＋确定性时间校验</td>
+<td><code>reminder_interpreter.py</code>、<code>scheduling.py</code></td>
+<td>12 项提醒专项、73 项全量回归</td>
+<td>复杂口语与追问稳定性仍需真实模型量化</td>
+</tr>
+<tr>
+<td>模型候选与确定性调度结合</td>
+<td>模型直接决定执行时间</td>
+<td>普通模型理解与本地 <code>datetime</code> 计算</td>
+<td><code>ReminderInterpreter</code>、<code>parse_schedule</code></td>
+<td>次日 19:00 调度</td>
+<td>时间语义有限，无完整时区</td>
+</tr>
+<tr>
+<td>策略/能力双路径成长</td>
+<td>优化与扩权混淆</td>
+<td>排序策略与 DSL 能力分离</td>
+<td><code>evolution.py</code>、<code>skill_runtime.py</code></td>
+<td>策略晋级和动态能力测试</td>
+<td>评价较粗、真实样本少</td>
+</tr>
+<tr>
+<td>测试—审查—修订—重验闭环</td>
+<td>结构合法不等于语义可靠</td>
+<td>最多三轮，每轮完整本地验证</td>
+<td><code>capabilities.py</code></td>
+<td>两轮工作流单测、严格失败产物</td>
+<td>当前真实通用工作流未成功验证</td>
+</tr>
+<tr>
+<td>SSE 完整性失败关闭</td>
+<td>长输出残片被误用</td>
+<td>content 累积、完成信号、有限重试</td>
+<td><code>model_gateway.py</code></td>
+<td>网关单测、真实 SSE 审查</td>
+<td>缺少统一调用遥测</td>
+</tr>
+</tbody></table></div>
+<h2>已知缺陷与风险清单</h2>
+<ol>
+<li>“晚上提醒我散步”真实模型契约测试应澄清却被匹配。</li>
+<li>演示质量门允许完整契约失败时按当前请求冒烟激活。</li>
+<li>普通模型不可用或 <code>no_match</code> 时回退规则解析器。</li>
+<li>提醒记录先写入，能力或调度后失败时存在部分持久化副作用。</li>
+<li>技能模型可能超时、断连或返回无效/越权 JSON。</li>
+<li>当前通用工作流缺少与当前代码完全匹配的真实模型成功实验。</li>
+<li>同名技能覆盖同名既有配置，版本号不等于不可变历史与可回滚快照。</li>
+<li>无完整时区、DST、周/月/节假日和复杂日历。</li>
+<li>无完整离线 ASR/TTS、音频特征提取和硬件实测。</li>
+<li>无临床试验、长期用户研究和医疗级安全证明。</li>
+<li>无完整生产级身份认证、细粒度访问控制、数据库加密和合规审计。</li>
+<li>规则急症筛查可能存在漏报和误报，尚无系统性召回率评估。</li>
+</ol>
+<h2>论文中不应使用的过度主张</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>不应使用</th>
+<th>准确替代表述</th>
+</tr></thead><tbody>
+<tr>
+<td>智能护理机器人/具身机器人</td>
+<td>面向居家康养场景的康养智能体系统</td>
+</tr>
+<tr>
+<td>多智能体协同</td>
+<td>单智能体运行时中的普通会话模型与独立技能模型角色</td>
+</tr>
+<tr>
+<td>完全自主进化</td>
+<td>在白名单工具、契约和声明式 DSL 边界内的受控能力成长</td>
+</tr>
+<tr>
+<td>任意任务自编程</td>
+<td>生成并验证受限 JSON 工作流，不执行任意代码</td>
+</tr>
+<tr>
+<td>完全消除幻觉</td>
+<td>通过结构化证据和输出校验降低关键事实漂移风险</td>
+</tr>
+<tr>
+<td>当前提醒已消除所有理解错误</td>
+<td>12 项专项通过，但真实模型多样表达和长期无人值守仍未充分验证</td>
+</tr>
+<tr>
+<td>支持任意自然语言时间</td>
+<td>支持有限中文相对时间、钟点、每日/间隔和部分 ISO 表达</td>
+</tr>
+<tr>
+<td>99 个真实场景全部成功</td>
+<td>当前 118 项工程测试全部通过，主要使用模拟模型和临时数据库；联合规划版本另有 20 轮同一标准任务真实模型测试，最终创建 20/20、首候选直接通过 15/20；另有五分钟相对提醒实际到期 3/3</td>
+</tr>
+<tr>
+<td>临床级护理/医生替代</td>
+<td>健康信息管理、一般健康教育和陪伴交互研究原型</td>
+</tr>
+<tr>
+<td>已实现完整离线语音</td>
+<td>讯飞本地唤醒已接通，但请求ASR与回答TTS仍在线，且缺少声学效果量化</td>
+</tr>
+<tr>
+<td>核心大模型已在 TPU 优化运行</td>
+<td>预留 Sophon 唤醒词 <code>.bmodel</code> 运行适配，核心模型端侧部署未验证</td>
+</tr>
+<tr>
+<td>技能支持可靠回滚</td>
+<td>同名能力版本递增并覆盖当前配置，尚无不可变快照与任意版本回滚</td>
+</tr>
+</tbody></table></div>
+<h2>建议补充的对比实验</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>研究问题</th>
+<th>基线</th>
+<th>测试数据</th>
+<th>指标</th>
+<th>流程与统计</th>
+<th>可支持结论</th>
+</tr></thead><tbody>
+<tr>
+<td>契约是否优于旧规则标题解析</td>
+<td>规则解析器、仅模型抽取、契约抽取</td>
+<td>至少 300 条显式/歧义/否定/多时间提醒</td>
+<td>动作准确率、槽位 P/R/F1、落地率、重叠率、澄清率</td>
+<td>固定模型温度，多次重复；McNemar 与 bootstrap CI</td>
+<td>契约对标题和时间真实性的改进</td>
+</tr>
+<tr>
+<td>确定性绑定是否降低时间幻觉</td>
+<td>模型直接给时间戳 vs 本地归一化</td>
+<td>相对、绝对、每日、间隔、过期、多时段数据集</td>
+<td>解析准确率、执行时间误差、虚构周期率</td>
+<td>盲测，按表达类别分层报告</td>
+<td>本地调度对执行参数可靠性的贡献</td>
+</tr>
+<tr>
+<td>证据校验是否降低事实漂移</td>
+<td>纯规则、纯模型、事实稿+校验</td>
+<td>指标、药名、提醒、用药不确定等问答</td>
+<td>数字/单位/药名保持率、无依据新增率、回退率</td>
+<td>交叉模型和不同温度，bootstrap CI</td>
+<td>解耦机制的可靠性—自然度权衡</td>
+</tr>
+<tr>
+<td>分层记忆是否改善跨会话任务</td>
+<td>仅最近对话、统一文本记忆、当前结构化记忆</td>
+<td>多会话健康档案与更新冲突任务</td>
+<td>字段召回率、更新正确率、错误写入率、注入成功率</td>
+<td>按用户序列配对评估</td>
+<td>结构化记忆的长期一致性收益</td>
+</tr>
+<tr>
+<td>多轮质量审查是否提高工作流质量</td>
+<td>单轮本地验证 vs 本地+模型审查 vs 三轮闭环</td>
+<td>100 类可实现/不可实现未知需求</td>
+<td>合成率、Schema/沙箱/审查通过率、错误激活率、平均轮数</td>
+<td>记录每轮阶段，Fisher/卡方与时延 CI</td>
+<td>审查闭环的质量收益和成本</td>
+</tr>
+<tr>
+<td>演示覆盖的风险有多大</td>
+<td>严格模式 vs 演示宽松</td>
+<td>显式成功、歧义、对抗和越权修订集</td>
+<td>严格激活率、覆盖率、错误激活率</td>
+<td>相同候选双模式回放</td>
+<td>演示开关的适用边界</td>
+</tr>
+<tr>
+<td>提醒—调度一致性如何改进</td>
+<td>当前跨阶段流程 vs 事务状态机/补偿回滚</td>
+<td>注入审查失败、数据库异常、调度异常</td>
+<td>一致率、部分副作用率、恢复成功率</td>
+<td>故障注入与重复运行</td>
+<td>原子性方案的工程收益</td>
+</tr>
+<tr>
+<td>老年用户是否可用</td>
+<td>规则界面、普通聊天模型、当前系统</td>
+<td>经伦理审批的受试者任务</td>
+<td>完成率、澄清有效率、理解度、信任、打扰率</td>
+<td>随机交叉设计、效应量与置信区间</td>
+<td>用户体验结论；不能直接推出临床疗效</td>
+</tr>
+</tbody></table></div>
+</main>
+</body>
+</html>

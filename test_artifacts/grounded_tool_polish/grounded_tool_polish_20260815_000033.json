@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-08-15T00:00:33+08:00",
+  "synthetic_data": true,
+  "summary": {
+    "turns": 9,
+    "failure_count": 0
+  },
+  "failures": [],
+  "turns": [
+    {
+      "turn": 1,
+      "name": "记录单次血压",
+      "prompt": "记录一下，血压146/92",
+      "answer": "好的，血压高压146、低压92，我已经帮您记下了。以后想看最近记录或变化，直接问我就行。",
+      "intent": "record_metric",
+      "tools": [
+        "record_health_metrics"
+      ],
+      "elapsed_ms": 13620.28,
+      "validation_failures": []
+    },
+    {
+      "turn": 2,
+      "name": "单条记录查询",
+      "prompt": "最近血压趋势怎么样",
+      "answer": "我帮您找到了，最近一次血压是高压146、低压92毫米汞柱。目前只有这一条记录，所以还看不出是升高了还是降低了。",
+      "intent": "query_metric",
+      "tools": [
+        "query_metric_history",
+        "analyze_metric_trend"
+      ],
+      "elapsed_ms": 3597.55,
+      "validation_failures": []
+    },
+    {
+      "turn": 3,
+      "name": "记录第二次血压",
+      "prompt": "再记录一次，血压138/86",
+      "answer": "好的，血压138/86，高压138低压86，我已经帮您记下了。以后您想查记录或者看变化，直接问我就行。",
+      "intent": "record_metric",
+      "tools": [
+        "record_health_metrics"
+      ],
+      "elapsed_ms": 4459.39,
+      "validation_failures": []
+    },
+    {
+      "turn": 4,
+      "name": "多条趋势查询",
+      "prompt": "现在看最近血压趋势",
+      "answer": "我帮您找到了，最近两次血压，一次是高压138、低压86，一次是高压146、低压92。这两次放在一起看，整体是下降的。",
+      "intent": "query_metric",
+      "tools": [
+        "query_metric_history",
+        "analyze_metric_trend"
+      ],
+      "elapsed_ms": 3146.1,
+      "validation_failures": []
+    },
+    {
+      "turn": 5,
+      "name": "记录用药",
+      "prompt": "我现在吃氨氯地平，每天一片",
+      "answer": "好的，我记下了您正在服用氨氯地平。不过具体的用法用量，还是以您的处方和医生交代为准。",
+      "intent": "medication",
+      "tools": [
+        "record_medication"
+      ],
+      "elapsed_ms": 2990.41,
+      "validation_failures": []
+    },
+    {
+      "turn": 6,
+      "name": "查询用药",
+      "prompt": "我现在记录了什么药",
+      "answer": "我帮您找到了，您记下的药有氨氯地平。",
+      "intent": "medication",
+      "tools": [
+        "list_medications"
+      ],
+      "elapsed_ms": 1722.54,
+      "validation_failures": []
+    },
+    {
+      "turn": 7,
+      "name": "保存提醒",
+      "prompt": "明早7点提醒我测血压",
+      "answer": "我帮您记下了：明天早上7点测血压。不过现在我只能保存这件事，还不能主动提醒您，您最好也在手机或闹钟上设一下。",
+      "intent": "reminder",
+      "tools": [
+        "set_health_reminder"
+      ],
+      "elapsed_ms": 10063.55,
+      "validation_failures": []
+    },
+    {
+      "turn": 8,
+      "name": "保存健康档案",
+      "prompt": "我有高血压",
+      "answer": "好的，我已经把您的高血压情况记到健康档案里了。以后聊到健康情况时，我会记得这一点。",
+      "intent": "health_profile",
+      "tools": [
+        "update_health_profile"
+      ],
+      "elapsed_ms": 2988.65,
+      "validation_failures": []
+    },
+    {
+      "turn": 9,
+      "name": "查询健康档案",
+      "prompt": "查看我的健康档案",
+      "answer": "我帮您找到了，您的健康档案里记着：高血压。",
+      "intent": "health_profile",
+      "tools": [
+        "load_health_profile"
+      ],
+      "elapsed_ms": 2583.69,
+      "validation_failures": []
+    }
+  ]
+}

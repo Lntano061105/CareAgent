@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smartcare-agent"
+version = "0.1.0"
+description = "Memory-augmented and constrained self-evolving care agent"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+edge = ["numpy>=1.24"]
+voice = ["webrtcvad-wheels>=2.0.14"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+smartcare-agent = "smartcare_agent.cli:main"
+smartcare-dashboard = "smartcare_agent.dashboard:main"
+smartcare-voice = "smartcare_agent.voice_runtime:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+smartcare_agent = ["dashboard_assets/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,380 @@
+{
+  "generated_at": "2026-08-17T15:12:17+08:00",
+  "synthetic_data": true,
+  "prompt": "晚上7点钟提醒我下楼散步",
+  "answer": "晚上7点下楼散步的提醒已经保存，但主动提醒没有安排成功。",
+  "intent": "reminder",
+  "total_elapsed_ms": 14350.12,
+  "capability_job_elapsed_ms": 12482.42,
+  "conversation_model": {
+    "name": "qwen3.7-flash",
+    "thinking_mode": "disabled",
+    "calls": [
+      {
+        "role": "conversation",
+        "purpose": "reminder_understanding",
+        "elapsed_ms": 1061.82,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "grounded_response_polish",
+        "elapsed_ms": 778.23,
+        "returned": true
+      }
+    ]
+  },
+  "skill_model": {
+    "name": "deepseek-v4-flash",
+    "thinking_mode": "enabled",
+    "json_mode": true,
+    "transport": "streaming_sse",
+    "completion_detection": "finish_reason_or_done_marker",
+    "inactivity_timeout_seconds": 120.0,
+    "demo_relaxed_skill_review": false,
+    "calls": [
+      {
+        "role": "skill",
+        "purpose": "workflow_synthesis",
+        "elapsed_ms": 6426.61,
+        "returned": false
+      },
+      {
+        "role": "skill",
+        "purpose": "workflow_synthesis",
+        "elapsed_ms": 6036.61,
+        "returned": false
+      }
+    ],
+    "configured": true,
+    "call_boundary_entered": true,
+    "real_request_eligible": true,
+    "response_received": false,
+    "first_pass_fast_path": false,
+    "reason": "first reminder uses bounded independent skill-model generation attempts; the first candidate that passes deterministic validation can hot load, while experience review is deferred to feedback or a later version"
+  },
+  "job": {
+    "id": "e6795284fcdc4e05b36ce0dc75bdf306",
+    "user_id": "scheduled_task_user",
+    "requirement": "晚上7点钟提醒我下楼散步",
+    "capability_name": "active_health_reminder",
+    "template_name": "declarative_workflow",
+    "status": "failed",
+    "error": "技能模型没有返回候选",
+    "created_at": 1786950724.3085983,
+    "completed_at": 1786950736.791018,
+    "config": {
+      "requirement": "创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。",
+      "original_requirement": "晚上7点钟提醒我下楼散步",
+      "required_tools": [
+        "set_health_reminder"
+      ],
+      "initial_event": {
+        "user_id": "scheduled_task_user",
+        "reminder_id": "f15ca02578564a95b5193168bb56614d",
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "base_time": 1786950723.2390609,
+        "raw_request": "晚上7点钟提醒我下楼散步"
+      }
+    }
+  },
+  "build_events": [
+    {
+      "id": "f71de75c3ec74f3c984d202682e6855e",
+      "job_id": "e6795284fcdc4e05b36ce0dc75bdf306",
+      "stage": "understand_reminder",
+      "status": "completed",
+      "created_at": 1786950724.3116071,
+      "detail": {
+        "source": "dialogue_model_reminder_understanding",
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "raw_request": "晚上7点钟提醒我下楼散步",
+        "raw_request_saved_for_audit": true
+      }
+    },
+    {
+      "id": "0452db644f6f432d81d18c346c413732",
+      "job_id": "e6795284fcdc4e05b36ce0dc75bdf306",
+      "stage": "validate_reminder_time",
+      "status": "completed",
+      "created_at": 1786950724.3136058,
+      "detail": {
+        "validation": "deterministic",
+        "tool_execution": false,
+        "title": "下楼散步",
+        "schedule": "晚上7点",
+        "run_at": 1786964400.0,
+        "repeat_seconds": null
+      }
+    },
+    {
+      "id": "d7024c436e8c4accabb397af99539066",
+      "job_id": "e6795284fcdc4e05b36ce0dc75bdf306",
+      "stage": "analyze_requirement",
+      "status": "completed",
+      "created_at": 1786950724.3156059,
+      "detail": {
+        "requirement": "晚上7点钟提醒我下楼散步",
+        "synthesis_requirement": "创建一项可复用的主动生活提醒能力。普通对话模型会在每次使用时从本轮用户原话提供title（事项）、schedule（已规范化但尚未执行的时间表达）和note（原始请求）。声明式工作流必须调用已注册的set_health_reminder工具，三个参数都使用同名动态$占位符，不得写死当前示例中的时间或事项；信息不足时只自然追问必要内容。工具成功后先自然承接用户，再明确说明提醒已交给确定性调度器安排，表达要适合居家老人语音交流，但不能虚构尚未完成的通知。"
+      }
+    },
+    {
+      "id": "0161f91ff07547458ddffbc0f5413df0",
+      "job_id": "e6795284fcdc4e05b36ce0dc75bdf306",
+      "stage": "search_tools",
+      "status": "completed",
+      "created_at": 1786950724.317615,
+      "detail": {
+        "available_tools": [
+          {
+            "name": "analyze_metric_trend",
+            "description": "分析健康指标趋势",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "basic_health_risk_screening",
+            "description": "根据已有记录执行基础风险筛查",
+            "category": "risk",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "check_drug_interaction",
+            "description": "整理需要核对相互作用的药物清单",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "generate_lifestyle_advice",
+            "description": "生成基础饮食、运动或睡眠建议",
+            "category": "lifestyle",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "get_current_weather",
+            "description": "使用固定受控接口查询指定城市的当前天气和当日预报；location必须来自本轮用户原话中的城市或地区，不能在技能中写死",
+            "category": "external_weather",
+            "permission": "external:weather",
+            "input_fields": [
+              "location"
+            ],
+            "output_fields": [
+              "requested_location",
+              "location",
+              "observed_at",
+              "timezone",
+              "condition",
+              "temperature_c",
+              "temperature_max_c",
+              "temperature_min_c",
+              "precipitation_probability_percent",
+              "source"
+            ],
+            "discovery_terms": [
+              "天气",
+              "气温",
+              "下雨",
+              "weather",
+              "forecast"
+            ]
+          },
+          {
+            "name": "interpret_health_indicator",
+            "description": "对最近一次健康指标做辅助解读",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "list_health_reminders",
+            "description": "列出健康提醒",
+            "category": "reminder",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "list_medications",
+            "description": "列出当前用药记录",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "load_health_profile",
+            "description": "加载用户健康档案",
+            "category": "profile",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "medication_uncertainty_guidance",
+            "description": "处理无法确认是否已经服药的情况",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "parse_checkup_text",
+            "description": "保存并结构化体检报告文本",
+            "category": "checkup",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "query_metric_history",
+            "description": "查询历史健康指标",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_health_metrics",
+            "description": "记录血压、血糖、体重、心率或体温",
+            "category": "metric",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_lifestyle",
+            "description": "记录饮食、运动或睡眠事件",
+            "category": "lifestyle",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_medication",
+            "description": "记录用户陈述的当前用药",
+            "category": "medication",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "set_health_reminder",
+            "description": "保存一条经过普通对话模型理解、确定性时间校验的提醒；title、schedule和note必须来自当前用户请求，技能不得写死示例值",
+            "category": "reminder",
+            "permission": "health:write",
+            "input_fields": [
+              "title",
+              "schedule",
+              "note"
+            ],
+            "output_fields": [
+              "id",
+              "title",
+              "schedule",
+              "status"
+            ],
+            "discovery_terms": [
+              "提醒",
+              "闹钟",
+              "定时"
+            ]
+          },
+          {
+            "name": "update_health_profile",
+            "description": "更新用户主动提供的健康档案字段",
+            "category": "profile",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          }
+        ],
+        "required_tools": [
+          "set_health_reminder"
+        ]
+      }
+    },
+    {
+      "id": "7410bc4a6cba4a5c8a6c1eb07bb15b52",
+      "job_id": "e6795284fcdc4e05b36ce0dc75bdf306",
+      "stage": "pipeline",
+      "status": "failed",
+      "created_at": 1786950736.7840068,
+      "detail": {
+        "error": "技能模型没有返回候选"
+      }
+    }
+  ],
+  "evidence": {
+    "status": "recorded",
+    "id": "f15ca02578564a95b5193168bb56614d",
+    "title": "下楼散步",
+    "schedule": "晚上7点",
+    "time_expression": "",
+    "interpretation_source": "dialogue_model_reminder_understanding",
+    "confidence": null,
+    "delivery": "failed",
+    "capability_job_id": "e6795284fcdc4e05b36ce0dc75bdf306",
+    "notification_mode": "voice",
+    "capability_job_status": "failed",
+    "delivery_error": "技能模型没有返回候选"
+  },
+  "scheduled_time": null,
+  "scheduled_events": [],
+  "reminders": [
+    {
+      "id": "f15ca02578564a95b5193168bb56614d",
+      "user_id": "scheduled_task_user",
+      "title": "下楼散步",
+      "schedule": "晚上7点",
+      "reminder_type": "health",
+      "note": "晚上7点钟提醒我下楼散步",
+      "status": "active",
+      "created_at": 1786950724.3060982
+    }
+  ],
+  "active_capabilities_before": [],
+  "active_capabilities_after": [],
+  "voice_events": [
+    "您刚才需要的新功能没有创建成功：技能模型没有返回候选。我已经保留了失败记录。"
+  ],
+  "failures": [
+    "scheduled-task capability did not reach completed state",
+    "reminder was not scheduled after capability creation",
+    "scheduled event was not persisted",
+    "model-generated reminder pipeline missed stages: dialogue_simulation, hot_load, model_quality_review, permission_security_scan, plan_workflow_validation, sandbox_test, schedule_created, synthesize_workflow",
+    "capability plan did not preserve the registered reminder tool",
+    "capability plan did not preserve least-privilege reminder access",
+    "capability plan did not preserve the reminder tool input contract",
+    "independent skill model did not return a response",
+    "registered-tool quality review was not recorded as deferred"
+  ],
+  "performance_advisories": [
+    "registered-tool candidate required bounded repair attempts; observed 2"
+  ]
+}

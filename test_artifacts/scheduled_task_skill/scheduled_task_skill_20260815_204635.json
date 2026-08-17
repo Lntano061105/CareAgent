@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-08-15T20:46:35+08:00",
+  "synthetic_data": true,
+  "prompt": "晚上7点钟提醒我下楼散步",
+  "answer": "好的，晚上7点，钟下楼散步已经安排好了。时间到了，我会用语音提醒您。",
+  "intent": "reminder",
+  "total_elapsed_ms": 789.87,
+  "capability_job_elapsed_ms": 46.68,
+  "conversation_model": {
+    "name": "qwen3.7-flash",
+    "thinking_mode": "disabled",
+    "calls": [
+      {
+        "role": "conversation",
+        "elapsed_ms": 645.96,
+        "returned": true
+      }
+    ]
+  },
+  "skill_model": {
+    "name": "deepseek-v4-flash",
+    "thinking_mode": "enabled",
+    "json_mode": true,
+    "calls": [],
+    "invoked": false,
+    "reason": "scheduled task uses an approved seed template, not model-generated workflow synthesis"
+  },
+  "job": {
+    "id": "501564c0a13a4bc6bcbb6b70cc31ab0f",
+    "user_id": "scheduled_task_user",
+    "requirement": "到达指定时间后主动进行语音提醒",
+    "capability_name": "active_health_reminder",
+    "template_name": "scheduled_voice_notification",
+    "status": "completed",
+    "error": null,
+    "created_at": 1786797994.2888935,
+    "completed_at": 1786797994.3355732,
+    "config": {
+      "initial_event": {
+        "user_id": "scheduled_task_user",
+        "reminder_id": "92b407e5cd7b4440b5f9862949976322",
+        "title": "钟下楼散步",
+        "schedule": "晚上7点",
+        "base_time": 1786797994.247618
+      }
+    }
+  },
+  "evidence": {
+    "status": "recorded",
+    "id": "92b407e5cd7b4440b5f9862949976322",
+    "title": "钟下楼散步",
+    "schedule": "晚上7点",
+    "delivery": "scheduled",
+    "capability_job_id": "501564c0a13a4bc6bcbb6b70cc31ab0f",
+    "notification_mode": "voice",
+    "capability_job_status": "completed"
+  },
+  "scheduled_time": "2026-08-16T19:00:00+08:00",
+  "scheduled_events": [
+    {
+      "id": "2eadee84a9e14c219456a2b94ac56e7a",
+      "user_id": "scheduled_task_user",
+      "capability_name": "active_health_reminder",
+      "source_id": "92b407e5cd7b4440b5f9862949976322",
+      "run_at": 1786878000.0,
+      "repeat_seconds": null,
+      "status": "pending",
+      "created_at": 1786797994.3323503,
+      "fired_at": null,
+      "error": null,
+      "payload": {
+        "title": "钟下楼散步",
+        "schedule": "晚上7点"
+      }
+    }
+  ],
+  "reminders": [
+    {
+      "id": "92b407e5cd7b4440b5f9862949976322",
+      "user_id": "scheduled_task_user",
+      "title": "钟下楼散步",
+      "schedule": "晚上7点",
+      "reminder_type": "health",
+      "note": "",
+      "status": "active",
+      "created_at": 1786797994.2855227
+    }
+  ],
+  "active_capabilities_before": [],
+  "active_capabilities_after": [
+    {
+      "id": "511e21e8b837460bb5a23b48aea07e50",
+      "name": "active_health_reminder",
+      "template_name": "scheduled_voice_notification",
+      "version": 1,
+      "status": "active",
+      "created_at": 1786797994.315198,
+      "activated_at": 1786797994.3151994,
+      "error": null,
+      "config": {
+        "scope": "notification_only"
+      }
+    }
+  ],
+  "voice_events": [
+    "您刚才需要的主动语音提醒功能已经创建好了，不用重启，现在就可以使用。"
+  ],
+  "failures": [
+    "reminder title retained extra text: 钟下楼散步"
+  ]
+}

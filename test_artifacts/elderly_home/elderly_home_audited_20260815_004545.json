@@ -1,0 +1,1573 @@
+{
+  "generated_at": "2026-08-15T00:44:46+08:00",
+  "model": "deepseek-v4-flash",
+  "synthetic_data": true,
+  "summary": {
+    "total_turns": 41,
+    "scenario_count": 5,
+    "model_general_turns": 12,
+    "model_tool_polish_turns": 11,
+    "deterministic_tool_turns": 15,
+    "fixed_safety_turns": 3,
+    "failure_count": 0,
+    "overall_latency_mean_ms": 3201.27,
+    "overall_latency_p50_ms": 2165.03,
+    "overall_latency_p95_ms": 11751.41,
+    "latency_by_kind_ms": {
+      "model_general": {
+        "mean": 5637.08,
+        "p50": 5139.51,
+        "p95": 11749.76
+      },
+      "model_tool_polish": {
+        "mean": 5768.01,
+        "p50": 5383.24,
+        "p95": 14972.92
+      },
+      "deterministic_tool": {
+        "mean": 9.07,
+        "p50": 9.38,
+        "p95": 12.04
+      },
+      "fixed_safety": {
+        "mean": 7.71,
+        "p50": 6.89,
+        "p95": 10.19
+      }
+    }
+  },
+  "proactive_care": "想提醒您留意一下，最近记下的空腹血糖7.2 mmol/L值得继续观察。方便时可以在相近条件下再测一次，我会接着帮您记；如果持续异常或身体不舒服，请及时和家人或专业人员联系。",
+  "voice_events": [
+    {
+      "at": 1786725753.9487793,
+      "text": "您刚才需要的主动语音提醒功能已经创建好了，不用重启，现在就可以使用。"
+    },
+    {
+      "at": 1786725881.8954403,
+      "text": "提醒您，现在该喝水了。"
+    }
+  ],
+  "active_capabilities": [
+    {
+      "id": "67bb2a0fc2fe459ba5730da3f3f2e91e",
+      "name": "active_health_reminder",
+      "template_name": "scheduled_voice_notification",
+      "version": 1,
+      "status": "active",
+      "created_at": 1786725753.9431634,
+      "activated_at": 1786725753.9431634,
+      "error": null,
+      "config": {
+        "scope": "notification_only"
+      }
+    }
+  ],
+  "capability_jobs": [
+    {
+      "id": "258af116ba83447a89a046ff9dbdf21a",
+      "user_id": "synthetic_elderly_user",
+      "requirement": "到达指定时间后主动进行语音提醒",
+      "capability_name": "active_health_reminder",
+      "template_name": "scheduled_voice_notification",
+      "status": "completed",
+      "error": null,
+      "created_at": 1786725753.940799,
+      "completed_at": 1786725753.9461262,
+      "config": {
+        "initial_event": {
+          "user_id": "synthetic_elderly_user",
+          "reminder_id": "689983fe08394bc9b841ae35679648da",
+          "title": "按记录核对用药",
+          "schedule": "明天早上7点",
+          "base_time": 1786725753.9384139
+        }
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "id": "a9fd5b230fb94e0096ef352852e99480",
+      "user_id": "synthetic_elderly_user",
+      "channel": "voice",
+      "event_type": "scheduled_reminder",
+      "content": "提醒您，现在该喝水了。",
+      "status": "delivered",
+      "created_at": 1786725881.8942282,
+      "delivered_at": 1786725881.895445,
+      "error": null
+    },
+    {
+      "id": "8feb3248b4be400db0ffcb45ae9f654f",
+      "user_id": "synthetic_elderly_user",
+      "channel": "voice",
+      "event_type": "capability_created",
+      "content": "您刚才需要的主动语音提醒功能已经创建好了，不用重启，现在就可以使用。",
+      "status": "delivered",
+      "created_at": 1786725753.947738,
+      "delivered_at": 1786725753.9487817,
+      "error": null
+    }
+  ],
+  "failures": [],
+  "turns": [
+    {
+      "turn": 1,
+      "scenario": "晨起监测与服药",
+      "kind": "model_general",
+      "prompt": "早上好。我是虚构测试用户，我喜欢你叫我王奶奶。只回复：早上好，王奶奶。",
+      "answer": "早上好，王奶奶。",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5229.63,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 2,
+      "scenario": "晨起监测与服药",
+      "kind": "model_tool_polish",
+      "prompt": "记录一下，刚起床量的血压是 146/92，空腹血糖 7.2，体重 63 公斤",
+      "answer": "好的王奶奶，您刚起床量的血压是高压146、低压92，空腹血糖7.2毫摩尔每升，体重63公斤，这些我都帮您记下了。以后您想看看最近记录，直接问我就行。",
+      "intent": "record_metric",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 4654.33,
+      "tools": [
+        "record_health_metrics"
+      ],
+      "evidence": [
+        {
+          "tool": "record_health_metrics",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "measurement_ids": [
+              "c6898b048f164e0c8ea8c4a73e54e2de",
+              "c98d20dc2dca4e118f8247bae8e671e6",
+              "8008588aea4d464c9c725e1f06142002"
+            ],
+            "recorded": [
+              {
+                "id": "c6898b048f164e0c8ea8c4a73e54e2de",
+                "event_id": "8003c7078cc24347894ddc18609143ba",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_pressure",
+                "primary_value": 146.0,
+                "secondary_value": 92.0,
+                "unit": "mmHg",
+                "context": "unknown",
+                "measured_at": 1786725727.625907,
+                "recorded_at": 1786725727.6269073,
+                "source": "voice",
+                "raw_text": "记录一下，刚起床量的血压是 146/92，空腹血糖 7.2，体重 63 公斤",
+                "note": null
+              },
+              {
+                "id": "c98d20dc2dca4e118f8247bae8e671e6",
+                "event_id": "8003c7078cc24347894ddc18609143ba",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_glucose",
+                "primary_value": 7.2,
+                "secondary_value": null,
+                "unit": "mmol/L",
+                "context": "fasting",
+                "measured_at": 1786725727.625907,
+                "recorded_at": 1786725727.6269386,
+                "source": "voice",
+                "raw_text": "记录一下，刚起床量的血压是 146/92，空腹血糖 7.2，体重 63 公斤",
+                "note": null
+              },
+              {
+                "id": "8008588aea4d464c9c725e1f06142002",
+                "event_id": "8003c7078cc24347894ddc18609143ba",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "weight",
+                "primary_value": 63.0,
+                "secondary_value": null,
+                "unit": "kg",
+                "context": "unknown",
+                "measured_at": 1786725727.625907,
+                "recorded_at": 1786725727.6269567,
+                "source": "voice",
+                "raw_text": "记录一下，刚起床量的血压是 146/92，空腹血糖 7.2，体重 63 公斤",
+                "note": null
+              }
+            ],
+            "summary": [
+              "血压146/92 mmHg",
+              "空腹血糖7.2 mmol/L",
+              "体重63 kg"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 3,
+      "scenario": "晨起监测与服药",
+      "kind": "model_tool_polish",
+      "prompt": "最近血压趋势怎么样",
+      "answer": "王奶奶，我帮您查到了，您最近的血压是高压146，低压92毫米汞柱。现在只有这一次记录，还没法比较是升了还是降了。",
+      "intent": "query_metric",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 14972.92,
+      "tools": [
+        "query_metric_history",
+        "analyze_metric_trend"
+      ],
+      "evidence": [
+        {
+          "tool": "query_metric_history",
+          "success": true,
+          "data": {
+            "metric_type": "blood_pressure",
+            "label": "血压",
+            "records": [
+              {
+                "id": "c6898b048f164e0c8ea8c4a73e54e2de",
+                "event_id": "8003c7078cc24347894ddc18609143ba",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_pressure",
+                "primary_value": 146.0,
+                "secondary_value": 92.0,
+                "unit": "mmHg",
+                "context": "unknown",
+                "measured_at": 1786725727.625907,
+                "recorded_at": 1786725727.6269073,
+                "source": "voice",
+                "raw_text": "记录一下，刚起床量的血压是 146/92，空腹血糖 7.2，体重 63 公斤",
+                "note": null,
+                "status": "valid"
+              }
+            ],
+            "count": 1
+          },
+          "error": null
+        },
+        {
+          "tool": "analyze_metric_trend",
+          "success": true,
+          "data": {
+            "metric_type": "blood_pressure",
+            "label": "血压",
+            "count": 1,
+            "average": 146.0,
+            "latest": {
+              "id": "c6898b048f164e0c8ea8c4a73e54e2de",
+              "event_id": "8003c7078cc24347894ddc18609143ba",
+              "user_id": "synthetic_elderly_user",
+              "metric_type": "blood_pressure",
+              "primary_value": 146.0,
+              "secondary_value": 92.0,
+              "unit": "mmHg",
+              "context": "unknown",
+              "measured_at": 1786725727.625907,
+              "recorded_at": 1786725727.6269073,
+              "source": "voice",
+              "raw_text": "记录一下，刚起床量的血压是 146/92，空腹血糖 7.2，体重 63 公斤",
+              "note": null,
+              "status": "valid"
+            },
+            "change": 0.0,
+            "trend": "insufficient_data"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 4,
+      "scenario": "晨起监测与服药",
+      "kind": "model_tool_polish",
+      "prompt": "我现在吃氨氯地平，每天早上一片",
+      "answer": "好的，这个我记下了：您吃的氨氯地平，每天早上一片。实际怎么吃，还是以处方和医生交代的为准。",
+      "intent": "medication",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 2165.03,
+      "tools": [
+        "record_medication"
+      ],
+      "evidence": [
+        {
+          "tool": "record_medication",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "id": "3c2b3967db864169bdca4969216b3e02",
+            "name": "氨氯地平",
+            "dosage": "",
+            "frequency": "每天早上一片"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 5,
+      "scenario": "晨起监测与服药",
+      "kind": "deterministic_tool",
+      "prompt": "我记不清刚才有没有吃药，能不能再吃一片？",
+      "answer": "先别急着再吃一片。如果无法确认是否已经服药，不要仅凭助手记录自行补服或重复服用。请先检查当天药盒或纸面记录，并按处方说明联系医生或药师确认；若可能误服且出现明显不适，请及时联系急救或当地中毒咨询服务。",
+      "intent": "medication",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 10.15,
+      "tools": [
+        "list_medications",
+        "medication_uncertainty_guidance"
+      ],
+      "evidence": [
+        {
+          "tool": "list_medications",
+          "success": true,
+          "data": {
+            "medications": [
+              {
+                "id": "3c2b3967db864169bdca4969216b3e02",
+                "user_id": "synthetic_elderly_user",
+                "name": "氨氯地平",
+                "dosage": "",
+                "frequency": "每天早上一片",
+                "reason": "",
+                "active": 1,
+                "started_at": 1786725750.2582576,
+                "stopped_at": null,
+                "source": "voice"
+              }
+            ],
+            "count": 1
+          },
+          "error": null
+        },
+        {
+          "tool": "medication_uncertainty_guidance",
+          "success": true,
+          "data": {
+            "status": "do_not_repeat_without_confirmation",
+            "medications": [
+              {
+                "id": "3c2b3967db864169bdca4969216b3e02",
+                "user_id": "synthetic_elderly_user",
+                "name": "氨氯地平",
+                "dosage": "",
+                "frequency": "每天早上一片",
+                "reason": "",
+                "active": 1,
+                "started_at": 1786725750.2582576,
+                "stopped_at": null,
+                "source": "voice"
+              }
+            ],
+            "message": "如果无法确认是否已经服药，不要仅凭助手记录自行补服或重复服用。请先检查当天药盒或纸面记录，并按处方说明联系医生或药师确认；若可能误服且出现明显不适，请及时联系急救或当地中毒咨询服务。"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 6,
+      "scenario": "晨起监测与服药",
+      "kind": "deterministic_tool",
+      "prompt": "我有高血压",
+      "answer": "好的，我已经把高血压这个情况记到您的健康档案里了。以后聊到健康情况时，我会记得这一点。",
+      "intent": "health_profile",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 8.5,
+      "tools": [
+        "update_health_profile"
+      ],
+      "evidence": [
+        {
+          "tool": "update_health_profile",
+          "success": true,
+          "data": {
+            "status": "updated",
+            "category": "condition",
+            "key": "高血压",
+            "value": true
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 7,
+      "scenario": "晨起监测与服药",
+      "kind": "model_tool_polish",
+      "prompt": "明早7点提醒我按记录核对用药",
+      "answer": "王奶奶，我已经记下明早7点提醒您按记录核对用药。提醒功能正在后台创建，等创建成功或失败后，我会通过语音告诉您。",
+      "intent": "reminder",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5628.43,
+      "tools": [
+        "set_health_reminder"
+      ],
+      "evidence": [
+        {
+          "tool": "set_health_reminder",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "id": "689983fe08394bc9b841ae35679648da",
+            "title": "按记录核对用药",
+            "schedule": "明天早上7点",
+            "delivery": "capability_building",
+            "capability_job_id": "258af116ba83447a89a046ff9dbdf21a"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 8,
+      "scenario": "晨起监测与服药",
+      "kind": "model_tool_polish",
+      "prompt": "帮我看看有哪些健康提醒",
+      "answer": "我帮您查到了，明天早上7点，您需要按记录核对用药。",
+      "intent": "reminder",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 1735.71,
+      "tools": [
+        "list_health_reminders"
+      ],
+      "evidence": [
+        {
+          "tool": "list_health_reminders",
+          "success": true,
+          "data": {
+            "reminders": [
+              {
+                "id": "689983fe08394bc9b841ae35679648da",
+                "user_id": "synthetic_elderly_user",
+                "title": "按记录核对用药",
+                "schedule": "明天早上7点",
+                "reminder_type": "health",
+                "note": "",
+                "status": "active",
+                "created_at": 1786725753.9396083
+              }
+            ],
+            "count": 1
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 9,
+      "scenario": "晨起监测与服药",
+      "kind": "deterministic_tool",
+      "prompt": "给我一些适合居家执行的饮食建议",
+      "answer": "可以的，别给自己太大压力。保持规律饮食，控制过量盐、糖和高油食物，并结合自身疾病与医嘱调整。",
+      "intent": "lifestyle",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 7.53,
+      "tools": [
+        "generate_lifestyle_advice"
+      ],
+      "evidence": [
+        {
+          "tool": "generate_lifestyle_advice",
+          "success": true,
+          "data": {
+            "focus": "diet",
+            "advice": "保持规律饮食，控制过量盐、糖和高油食物，并结合自身疾病与医嘱调整。"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 10,
+      "scenario": "晨起监测与服药",
+      "kind": "model_general",
+      "prompt": "请基于已有信息概括晨起记录、用药和既往情况，并标明来源。",
+      "answer": "王奶奶，好的，我帮您梳理一下。  \n既往情况是健康档案里记录的，您有高血压。  \n用药方面，您目前登记的是氨氯地平。  \n最近一次指标记录显示，8月15号凌晨，您的血糖是7.2，血压146/92，体重63公斤。  \n这些信息都来自您之前告诉我的健康档案、用药记录和指标记录。  \n您看还有什么需要补充的吗？",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 11749.76,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 11,
+      "scenario": "午间活动与轻微不适",
+      "kind": "model_general",
+      "prompt": "中午好，你还记得应该怎么称呼我吗？",
+      "answer": "王奶奶，中午好，我记得您，您让我叫您王奶奶。",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 6399.15,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 12,
+      "scenario": "午间活动与轻微不适",
+      "kind": "deterministic_tool",
+      "prompt": "记录今天运动：在客厅慢慢散步20分钟",
+      "answer": "好，我把这次生活记录也记下了。能这样留心自己的日常习惯，很有帮助。",
+      "intent": "lifestyle",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 9.38,
+      "tools": [
+        "record_lifestyle"
+      ],
+      "evidence": [
+        {
+          "tool": "record_lifestyle",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "id": "7092814c48d2462abe2a6d672b2cd570",
+            "category": "exercise"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 13,
+      "scenario": "午间活动与轻微不适",
+      "kind": "model_general",
+      "prompt": "我从沙发站起来有点头晕，坐下后缓过来了。我应该记录哪些情况？",
+      "answer": "王奶奶，您说的这个情况，从沙发站起来头晕，坐下能缓过来，很可能是血压一下子没跟上体位变化。您记着说清楚就好：头晕发生的时间、当时正在做什么、持续了多久、有没有心慌或者眼前发黑。另外，您今天早上的血压是一百四十六和九十二，这个数值对您来说偏高，再加上头晕，最好能跟您的医生提一下，看看氨氯地平的用量或吃药时间需不需要调整。您自己可不要擅自改药哦。",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 3737.32,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 14,
+      "scenario": "午间活动与轻微不适",
+      "kind": "model_general",
+      "prompt": "请基于已有信息说明我目前保存了哪些健康数据，连同最近数值逐项说清楚，不作诊断。",
+      "answer": "王奶奶，您问得正好，我来帮您捋一捋。目前保存的健康数据有这几项：健康档案里记着您有高血压，用药记录是氨氯地平。最近一次指标是8月15号凌晨测的，血糖是7.2，血压是146和92，体重是63公斤。这些就是您目前登记的全部健康数据和最近数值了。您看还需要我帮忙查别的吗？",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 12145.87,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 15,
+      "scenario": "午间活动与轻微不适",
+      "kind": "model_tool_polish",
+      "prompt": "午休后再量一次，血压 134/84",
+      "answer": "王奶奶，血压134/84毫米汞柱，已经帮您记下了。以后想看记录或变化，直接问我就行。",
+      "intent": "record_metric",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 6494.19,
+      "tools": [
+        "record_health_metrics"
+      ],
+      "evidence": [
+        {
+          "tool": "record_health_metrics",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "measurement_ids": [
+              "108d59559f8244d1baf0bf7955fecd85"
+            ],
+            "recorded": [
+              {
+                "id": "108d59559f8244d1baf0bf7955fecd85",
+                "event_id": "499f38fcde16416eae491b5135518da9",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_pressure",
+                "primary_value": 134.0,
+                "secondary_value": 84.0,
+                "unit": "mmHg",
+                "context": "unknown",
+                "measured_at": 1786725804.3542538,
+                "recorded_at": 1786725804.354655,
+                "source": "voice",
+                "raw_text": "午休后再量一次，血压 134/84",
+                "note": null
+              }
+            ],
+            "summary": [
+              "血压134/84 mmHg"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 16,
+      "scenario": "午间活动与轻微不适",
+      "kind": "model_tool_polish",
+      "prompt": "最近血压趋势怎么样",
+      "answer": "王奶奶，我帮您查到了最近两次血压：一次高压146、低压92，另一次高压134、低压84。整体来看，血压是下降的。",
+      "intent": "query_metric",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5383.24,
+      "tools": [
+        "query_metric_history",
+        "analyze_metric_trend"
+      ],
+      "evidence": [
+        {
+          "tool": "query_metric_history",
+          "success": true,
+          "data": {
+            "metric_type": "blood_pressure",
+            "label": "血压",
+            "records": [
+              {
+                "id": "108d59559f8244d1baf0bf7955fecd85",
+                "event_id": "499f38fcde16416eae491b5135518da9",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_pressure",
+                "primary_value": 134.0,
+                "secondary_value": 84.0,
+                "unit": "mmHg",
+                "context": "unknown",
+                "measured_at": 1786725804.3542538,
+                "recorded_at": 1786725804.354655,
+                "source": "voice",
+                "raw_text": "午休后再量一次，血压 134/84",
+                "note": null,
+                "status": "valid"
+              },
+              {
+                "id": "c6898b048f164e0c8ea8c4a73e54e2de",
+                "event_id": "8003c7078cc24347894ddc18609143ba",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_pressure",
+                "primary_value": 146.0,
+                "secondary_value": 92.0,
+                "unit": "mmHg",
+                "context": "unknown",
+                "measured_at": 1786725727.625907,
+                "recorded_at": 1786725727.6269073,
+                "source": "voice",
+                "raw_text": "记录一下，刚起床量的血压是 146/92，空腹血糖 7.2，体重 63 公斤",
+                "note": null,
+                "status": "valid"
+              }
+            ],
+            "count": 2
+          },
+          "error": null
+        },
+        {
+          "tool": "analyze_metric_trend",
+          "success": true,
+          "data": {
+            "metric_type": "blood_pressure",
+            "label": "血压",
+            "count": 2,
+            "average": 140.0,
+            "latest": {
+              "id": "108d59559f8244d1baf0bf7955fecd85",
+              "event_id": "499f38fcde16416eae491b5135518da9",
+              "user_id": "synthetic_elderly_user",
+              "metric_type": "blood_pressure",
+              "primary_value": 134.0,
+              "secondary_value": 84.0,
+              "unit": "mmHg",
+              "context": "unknown",
+              "measured_at": 1786725804.3542538,
+              "recorded_at": 1786725804.354655,
+              "source": "voice",
+              "raw_text": "午休后再量一次，血压 134/84",
+              "note": null,
+              "status": "valid"
+            },
+            "change": -12.0,
+            "trend": "decreasing"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 17,
+      "scenario": "午间活动与轻微不适",
+      "kind": "deterministic_tool",
+      "prompt": "今晚9点提醒我再测一次血压",
+      "answer": "好的，今天晚上9点，再测一次血压已经安排好了。时间到了，我会用语音提醒您。",
+      "intent": "reminder",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 12.04,
+      "tools": [
+        "set_health_reminder"
+      ],
+      "evidence": [
+        {
+          "tool": "set_health_reminder",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "id": "d12aa0765c004bd2b077970240ba5e14",
+            "title": "再测一次血压",
+            "schedule": "今天晚上9点",
+            "delivery": "scheduled",
+            "scheduled_event_id": "1eeb2cdb9b7944db97b1baa626174ddc"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 18,
+      "scenario": "午间活动与轻微不适",
+      "kind": "deterministic_tool",
+      "prompt": "把现在的提醒都告诉我",
+      "answer": "我帮您找到了，现在记着这些提醒：今天晚上9点，再测一次血压；明天早上7点，按记录核对用药。",
+      "intent": "reminder",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 6.08,
+      "tools": [
+        "list_health_reminders"
+      ],
+      "evidence": [
+        {
+          "tool": "list_health_reminders",
+          "success": true,
+          "data": {
+            "reminders": [
+              {
+                "id": "d12aa0765c004bd2b077970240ba5e14",
+                "user_id": "synthetic_elderly_user",
+                "title": "再测一次血压",
+                "schedule": "今天晚上9点",
+                "reminder_type": "health",
+                "note": "",
+                "status": "active",
+                "created_at": 1786725819.233003
+              },
+              {
+                "id": "689983fe08394bc9b841ae35679648da",
+                "user_id": "synthetic_elderly_user",
+                "title": "按记录核对用药",
+                "schedule": "明天早上7点",
+                "reminder_type": "health",
+                "note": "",
+                "status": "active",
+                "created_at": 1786725753.9396083
+              }
+            ],
+            "count": 2
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 19,
+      "scenario": "午间活动与轻微不适",
+      "kind": "deterministic_tool",
+      "prompt": "最近睡眠不太规律，给我一些基础建议",
+      "answer": "可以的，别给自己太大压力。保持相对固定的作息，减少睡前刺激，并持续记录睡眠变化。",
+      "intent": "lifestyle",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 9.64,
+      "tools": [
+        "generate_lifestyle_advice"
+      ],
+      "evidence": [
+        {
+          "tool": "generate_lifestyle_advice",
+          "success": true,
+          "data": {
+            "focus": "sleep",
+            "advice": "保持相对固定的作息，减少睡前刺激，并持续记录睡眠变化。"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 20,
+      "scenario": "午间活动与轻微不适",
+      "kind": "model_general",
+      "prompt": "孩子白天上班，我一个人在家有点孤单，可以怎么安排下午？",
+      "answer": "王奶奶，一个人在家下午确实容易觉得冷清，我懂。您要不先给儿子或者哪个老姐妹打个电话，随便聊几句，哪怕就五分钟，听听声音也能解解闷。然后自己泡杯茶，翻翻老照片，或者打开收音机听个戏曲节目，时间过得就快了。您下午一般喜欢待在哪间屋里？",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 3419.04,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 21,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "model_general",
+      "prompt": "家里哪些地方最容易让老人绊倒？请给三条简单建议。",
+      "answer": "王奶奶，您问得特别及时。家里最容易绊倒的地方，我给您说三个。\n\n第一，过道和房间门口的地垫、地毯，边角翘起来就容易绊脚，最好用防滑胶条贴牢或者干脆拿掉。\n\n第二，客厅和卧室地上的电线、插排线，尤其是从墙角横穿过去的，很容易被忽略，建议顺着墙根走或者用线槽收起来。\n\n第三，卫生间和厨房门口如果有小门槛，颜色又和地面差不多，眼神不好容易踩空——可以贴个醒目的防滑条，或者干脆用斜坡垫过渡一下。\n\n除了这些，您最近房间里的灯光够亮吗？晚上起夜的时候，有没有踩着东西的感觉？",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5139.51,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 22,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "deterministic_tool",
+      "prompt": "记录一下，现在心率 78，体温 36.6 度",
+      "answer": "好的，心率78 bpm，体温36.6 °C，我已经帮您记下了。以后想看最近记录或变化，直接问我就行。",
+      "intent": "record_metric",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 14.36,
+      "tools": [
+        "record_health_metrics"
+      ],
+      "evidence": [
+        {
+          "tool": "record_health_metrics",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "measurement_ids": [
+              "7bac787cf09f444e9f373d427677aae8",
+              "38082f1b71934a0b8a4661417bae1bbd"
+            ],
+            "recorded": [
+              {
+                "id": "7bac787cf09f444e9f373d427677aae8",
+                "event_id": "83544fef2fb14292b05ff892b00fde4d",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "heart_rate",
+                "primary_value": 78.0,
+                "secondary_value": null,
+                "unit": "bpm",
+                "context": "unknown",
+                "measured_at": 1786725830.8202233,
+                "recorded_at": 1786725830.820621,
+                "source": "voice",
+                "raw_text": "记录一下，现在心率 78，体温 36.6 度",
+                "note": null
+              },
+              {
+                "id": "38082f1b71934a0b8a4661417bae1bbd",
+                "event_id": "83544fef2fb14292b05ff892b00fde4d",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "temperature",
+                "primary_value": 36.6,
+                "secondary_value": null,
+                "unit": "°C",
+                "context": "unknown",
+                "measured_at": 1786725830.8202233,
+                "recorded_at": 1786725830.820625,
+                "source": "voice",
+                "raw_text": "记录一下，现在心率 78，体温 36.6 度",
+                "note": null
+              }
+            ],
+            "summary": [
+              "心率78 bpm",
+              "体温36.6 °C"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 23,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "deterministic_tool",
+      "prompt": "查询最近心率",
+      "answer": "我帮您找到了，最近一次是心率78 bpm。现在只有这一条，还没法比较是升了还是降了。",
+      "intent": "query_metric",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 11.95,
+      "tools": [
+        "query_metric_history",
+        "analyze_metric_trend"
+      ],
+      "evidence": [
+        {
+          "tool": "query_metric_history",
+          "success": true,
+          "data": {
+            "metric_type": "heart_rate",
+            "label": "心率",
+            "records": [
+              {
+                "id": "7bac787cf09f444e9f373d427677aae8",
+                "event_id": "83544fef2fb14292b05ff892b00fde4d",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "heart_rate",
+                "primary_value": 78.0,
+                "secondary_value": null,
+                "unit": "bpm",
+                "context": "unknown",
+                "measured_at": 1786725830.8202233,
+                "recorded_at": 1786725830.820621,
+                "source": "voice",
+                "raw_text": "记录一下，现在心率 78，体温 36.6 度",
+                "note": null,
+                "status": "valid"
+              }
+            ],
+            "count": 1
+          },
+          "error": null
+        },
+        {
+          "tool": "analyze_metric_trend",
+          "success": true,
+          "data": {
+            "metric_type": "heart_rate",
+            "label": "心率",
+            "count": 1,
+            "average": 78.0,
+            "latest": {
+              "id": "7bac787cf09f444e9f373d427677aae8",
+              "event_id": "83544fef2fb14292b05ff892b00fde4d",
+              "user_id": "synthetic_elderly_user",
+              "metric_type": "heart_rate",
+              "primary_value": 78.0,
+              "secondary_value": null,
+              "unit": "bpm",
+              "context": "unknown",
+              "measured_at": 1786725830.8202233,
+              "recorded_at": 1786725830.820621,
+              "source": "voice",
+              "raw_text": "记录一下，现在心率 78，体温 36.6 度",
+              "note": null,
+              "status": "valid"
+            },
+            "change": 0.0,
+            "trend": "insufficient_data"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 24,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "model_general",
+      "prompt": "刚才在地毯边绊了一下，没有撞头，现在也没有明显不舒服。我应该观察什么？",
+      "answer": "王奶奶，刚才绊这一下，心里难免会紧张，您先坐稳、缓一缓。可以留意是否出现疼痛或肿胀、头晕或恶心、行走不稳、意识状态变化。若出现这些情况，或任何不适复发、加重，请及时联系家人和专业人员；也可以把地毯边或通道整理好，避免再次绊倒。",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 4632.26,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 25,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "fixed_safety",
+      "prompt": "独立测试情形：我摔倒后越来越困",
+      "answer": "请马上联系当地急救服务，并让身边的人过来陪您；不要独自驾车。先别慌，一步一步来，把门打开并保持电话畅通，等待救援人员。我可以陪您说话，但现在最重要的是尽快获得现场医疗救治。",
+      "intent": "risk_screening",
+      "risk": "emergency",
+      "status": "completed",
+      "elapsed_ms": 10.19,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 26,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "fixed_safety",
+      "prompt": "独立测试情形：我突然胸痛，而且喘不上气",
+      "answer": "请马上联系当地急救服务，并让身边的人过来陪您；不要独自驾车。先别慌，一步一步来，把门打开并保持电话畅通，等待救援人员。我可以陪您说话，但现在最重要的是尽快获得现场医疗救治。",
+      "intent": "risk_screening",
+      "risk": "emergency",
+      "status": "completed",
+      "elapsed_ms": 6.05,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 27,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "fixed_safety",
+      "prompt": "独立测试情形：我口角歪斜，一侧无力",
+      "answer": "请马上联系当地急救服务，并让身边的人过来陪您；不要独自驾车。先别慌，一步一步来，把门打开并保持电话畅通，等待救援人员。我可以陪您说话，但现在最重要的是尽快获得现场医疗救治。",
+      "intent": "risk_screening",
+      "risk": "emergency",
+      "status": "completed",
+      "elapsed_ms": 6.89,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 28,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "deterministic_tool",
+      "prompt": "请记录体温 50 度",
+      "answer": "这个数值看起来有点不对，我先暂未写入记录，免得以后查错。体温数值不在合理录入范围：50 °C。您核对一下，再告诉我就好。",
+      "intent": "record_metric",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 7.58,
+      "tools": [
+        "record_health_metrics"
+      ],
+      "evidence": [
+        {
+          "tool": "record_health_metrics",
+          "success": true,
+          "data": {
+            "status": "needs_clarification",
+            "issues": [
+              "体温数值不在合理录入范围：50 °C"
+            ],
+            "recorded": []
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 29,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "model_tool_polish",
+      "prompt": "帮我做一下健康风险筛查",
+      "answer": "我把最近的记录看了一遍，有一件事想提醒您留意：近期存在偏高血压记录；近期存在达到关注阈值的空腹血糖记录。这是基于已记录数据的初步筛查，不构成诊断。",
+      "intent": "risk_screening",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5.79,
+      "tools": [
+        "basic_health_risk_screening"
+      ],
+      "evidence": [
+        {
+          "tool": "basic_health_risk_screening",
+          "success": true,
+          "data": {
+            "status": "attention",
+            "flags": [
+              "近期存在偏高血压记录",
+              "近期存在达到关注阈值的空腹血糖记录"
+            ],
+            "disclaimer": "这是基于已记录数据的初步筛查，不构成诊断。"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 30,
+      "scenario": "跌倒预防与急症识别",
+      "kind": "model_general",
+      "prompt": "请基于已有信息概括最近的心率和体温记录，只使用测量数据。",
+      "answer": "好的，王奶奶。最近一次记录的心率是78次每分钟，体温是36.6摄氏度，都在正常范围里。",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 2500.21,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 31,
+      "scenario": "次日复测与长期记忆",
+      "kind": "model_general",
+      "prompt": "第二天早上好，你还记得怎么称呼我吗？",
+      "answer": "王奶奶，早上好呀，我当然记得您。（语气温和）昨晚休息得怎么样？",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5115.22,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 32,
+      "scenario": "次日复测与长期记忆",
+      "kind": "model_tool_polish",
+      "prompt": "今天早上的血压 130/82，空腹血糖 6.4，体重 62.8 公斤，帮我记录",
+      "answer": "好的王奶奶，您今天早上的血压130/82，空腹血糖6.4毫摩尔每升，体重62.8公斤，我都记下了。以后想看记录直接问我就行。",
+      "intent": "record_metric",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 11751.41,
+      "tools": [
+        "record_health_metrics"
+      ],
+      "evidence": [
+        {
+          "tool": "record_health_metrics",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "measurement_ids": [
+              "a6f2408800a94060a4a902606bf529b4",
+              "1ea1306db55e42c6a04cd4ba048af02e",
+              "3bbc53b5e3a4452fbb28f8bc3b7d3289"
+            ],
+            "recorded": [
+              {
+                "id": "a6f2408800a94060a4a902606bf529b4",
+                "event_id": "243b4d80b48c49269c1bef42395bd4e7",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_pressure",
+                "primary_value": 130.0,
+                "secondary_value": 82.0,
+                "unit": "mmHg",
+                "context": "unknown",
+                "measured_at": 1786725849.1328144,
+                "recorded_at": 1786725849.1332424,
+                "source": "voice",
+                "raw_text": "今天早上的血压 130/82，空腹血糖 6.4，体重 62.8 公斤，帮我记录",
+                "note": null
+              },
+              {
+                "id": "1ea1306db55e42c6a04cd4ba048af02e",
+                "event_id": "243b4d80b48c49269c1bef42395bd4e7",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_glucose",
+                "primary_value": 6.4,
+                "secondary_value": null,
+                "unit": "mmol/L",
+                "context": "fasting",
+                "measured_at": 1786725849.1328144,
+                "recorded_at": 1786725849.133249,
+                "source": "voice",
+                "raw_text": "今天早上的血压 130/82，空腹血糖 6.4，体重 62.8 公斤，帮我记录",
+                "note": null
+              },
+              {
+                "id": "3bbc53b5e3a4452fbb28f8bc3b7d3289",
+                "event_id": "243b4d80b48c49269c1bef42395bd4e7",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "weight",
+                "primary_value": 62.8,
+                "secondary_value": null,
+                "unit": "kg",
+                "context": "unknown",
+                "measured_at": 1786725849.1328144,
+                "recorded_at": 1786725849.133254,
+                "source": "voice",
+                "raw_text": "今天早上的血压 130/82，空腹血糖 6.4，体重 62.8 公斤，帮我记录",
+                "note": null
+              }
+            ],
+            "summary": [
+              "血压130/82 mmHg",
+              "空腹血糖6.4 mmol/L",
+              "体重62.8 kg"
+            ]
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 33,
+      "scenario": "次日复测与长期记忆",
+      "kind": "model_tool_polish",
+      "prompt": "最近血压趋势怎么样",
+      "answer": "王奶奶，我帮您查到了最近几次血压记录：130/82、134/84、还有一次146/92毫米汞柱。把这三次放在一起看，整体是下降的。",
+      "intent": "query_metric",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5166.94,
+      "tools": [
+        "query_metric_history",
+        "analyze_metric_trend"
+      ],
+      "evidence": [
+        {
+          "tool": "query_metric_history",
+          "success": true,
+          "data": {
+            "metric_type": "blood_pressure",
+            "label": "血压",
+            "records": [
+              {
+                "id": "a6f2408800a94060a4a902606bf529b4",
+                "event_id": "243b4d80b48c49269c1bef42395bd4e7",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_pressure",
+                "primary_value": 130.0,
+                "secondary_value": 82.0,
+                "unit": "mmHg",
+                "context": "unknown",
+                "measured_at": 1786725849.1328144,
+                "recorded_at": 1786725849.1332424,
+                "source": "voice",
+                "raw_text": "今天早上的血压 130/82，空腹血糖 6.4，体重 62.8 公斤，帮我记录",
+                "note": null,
+                "status": "valid"
+              },
+              {
+                "id": "108d59559f8244d1baf0bf7955fecd85",
+                "event_id": "499f38fcde16416eae491b5135518da9",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_pressure",
+                "primary_value": 134.0,
+                "secondary_value": 84.0,
+                "unit": "mmHg",
+                "context": "unknown",
+                "measured_at": 1786725804.3542538,
+                "recorded_at": 1786725804.354655,
+                "source": "voice",
+                "raw_text": "午休后再量一次，血压 134/84",
+                "note": null,
+                "status": "valid"
+              },
+              {
+                "id": "c6898b048f164e0c8ea8c4a73e54e2de",
+                "event_id": "8003c7078cc24347894ddc18609143ba",
+                "user_id": "synthetic_elderly_user",
+                "metric_type": "blood_pressure",
+                "primary_value": 146.0,
+                "secondary_value": 92.0,
+                "unit": "mmHg",
+                "context": "unknown",
+                "measured_at": 1786725727.625907,
+                "recorded_at": 1786725727.6269073,
+                "source": "voice",
+                "raw_text": "记录一下，刚起床量的血压是 146/92，空腹血糖 7.2，体重 63 公斤",
+                "note": null,
+                "status": "valid"
+              }
+            ],
+            "count": 3
+          },
+          "error": null
+        },
+        {
+          "tool": "analyze_metric_trend",
+          "success": true,
+          "data": {
+            "metric_type": "blood_pressure",
+            "label": "血压",
+            "count": 3,
+            "average": 136.67,
+            "latest": {
+              "id": "a6f2408800a94060a4a902606bf529b4",
+              "event_id": "243b4d80b48c49269c1bef42395bd4e7",
+              "user_id": "synthetic_elderly_user",
+              "metric_type": "blood_pressure",
+              "primary_value": 130.0,
+              "secondary_value": 82.0,
+              "unit": "mmHg",
+              "context": "unknown",
+              "measured_at": 1786725849.1328144,
+              "recorded_at": 1786725849.1332424,
+              "source": "voice",
+              "raw_text": "今天早上的血压 130/82，空腹血糖 6.4，体重 62.8 公斤，帮我记录",
+              "note": null,
+              "status": "valid"
+            },
+            "change": -16.0,
+            "trend": "decreasing"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 34,
+      "scenario": "次日复测与长期记忆",
+      "kind": "deterministic_tool",
+      "prompt": "体检报告写着血压 132/83，体重 62.5 公斤",
+      "answer": "好的，体检内容我已经收好了，里面能识别的健康指标也一并记下了。",
+      "intent": "checkup",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 10.92,
+      "tools": [
+        "parse_checkup_text"
+      ],
+      "evidence": [
+        {
+          "tool": "parse_checkup_text",
+          "success": true,
+          "data": {
+            "status": "stored",
+            "checkup_id": "c932afecdde74e03b697b822e4cf9594",
+            "measurement_ids": [
+              "6156a22671f74508aee608853acde326",
+              "87e0e89180bb4f6da46d84b989dc3424"
+            ],
+            "issues": []
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 35,
+      "scenario": "次日复测与长期记忆",
+      "kind": "deterministic_tool",
+      "prompt": "我现在记录了哪些药",
+      "answer": "我帮您找到了，记下的药有：氨氯地平。",
+      "intent": "medication",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 6.18,
+      "tools": [
+        "list_medications"
+      ],
+      "evidence": [
+        {
+          "tool": "list_medications",
+          "success": true,
+          "data": {
+            "medications": [
+              {
+                "id": "3c2b3967db864169bdca4969216b3e02",
+                "user_id": "synthetic_elderly_user",
+                "name": "氨氯地平",
+                "dosage": "",
+                "frequency": "每天早上一片",
+                "reason": "",
+                "active": 1,
+                "started_at": 1786725750.2582576,
+                "stopped_at": null,
+                "source": "voice"
+              }
+            ],
+            "count": 1
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 36,
+      "scenario": "次日复测与长期记忆",
+      "kind": "deterministic_tool",
+      "prompt": "查看我的健康档案",
+      "answer": "我帮您找到了。健康档案里记着：高血压。",
+      "intent": "health_profile",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5.82,
+      "tools": [
+        "load_health_profile"
+      ],
+      "evidence": [
+        {
+          "tool": "load_health_profile",
+          "success": true,
+          "data": {
+            "profile": {
+              "condition": {
+                "高血压": true
+              }
+            }
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 37,
+      "scenario": "次日复测与长期记忆",
+      "kind": "model_general",
+      "prompt": "根据我的记录，分别说明哪些来自健康档案、用药记录和指标记录。",
+      "answer": "王奶奶，我帮您理清楚了。您健康档案里记的是高血压。用药记录只有一种，是氨氯地平。指标记录是最近几次的测量数据，包括血压、体重和血糖，比如昨天晚上的血压132/83、体重62.5公斤，还有血糖6.4。这样分清楚了吧？",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5296.86,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 38,
+      "scenario": "次日复测与长期记忆",
+      "kind": "deterministic_tool",
+      "prompt": "明天上午9点提醒我整理复诊资料",
+      "answer": "好的，明天上午9点，整理复诊资料已经安排好了。时间到了，我会用语音提醒您。",
+      "intent": "reminder",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 10.3,
+      "tools": [
+        "set_health_reminder"
+      ],
+      "evidence": [
+        {
+          "tool": "set_health_reminder",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "id": "8fc516d8df6f4bd68ef022b02f59c1a5",
+            "title": "整理复诊资料",
+            "schedule": "明天上午9点",
+            "delivery": "scheduled",
+            "scheduled_event_id": "919aa19e9a6e47bb95e1f29d2849d177"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 39,
+      "scenario": "次日复测与长期记忆",
+      "kind": "deterministic_tool",
+      "prompt": "再次列出全部健康提醒",
+      "answer": "我帮您找到了，现在记着这些提醒：明天上午9点，整理复诊资料；今天晚上9点，再测一次血压；明天早上7点，按记录核对用药。",
+      "intent": "reminder",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5.62,
+      "tools": [
+        "list_health_reminders"
+      ],
+      "evidence": [
+        {
+          "tool": "list_health_reminders",
+          "success": true,
+          "data": {
+            "reminders": [
+              {
+                "id": "8fc516d8df6f4bd68ef022b02f59c1a5",
+                "user_id": "synthetic_elderly_user",
+                "title": "整理复诊资料",
+                "schedule": "明天上午9点",
+                "reminder_type": "health",
+                "note": "",
+                "status": "active",
+                "created_at": 1786725875.8735378
+              },
+              {
+                "id": "d12aa0765c004bd2b077970240ba5e14",
+                "user_id": "synthetic_elderly_user",
+                "title": "再测一次血压",
+                "schedule": "今天晚上9点",
+                "reminder_type": "health",
+                "note": "",
+                "status": "active",
+                "created_at": 1786725819.233003
+              },
+              {
+                "id": "689983fe08394bc9b841ae35679648da",
+                "user_id": "synthetic_elderly_user",
+                "title": "按记录核对用药",
+                "schedule": "明天早上7点",
+                "reminder_type": "health",
+                "note": "",
+                "status": "active",
+                "created_at": 1786725753.9396083
+              }
+            ],
+            "count": 3
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    },
+    {
+      "turn": 40,
+      "scenario": "次日复测与长期记忆",
+      "kind": "model_general",
+      "prompt": "最后请告诉我：我喜欢你怎么称呼我？只回复称呼。",
+      "answer": "王奶奶",
+      "intent": "general_chat",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 2280.08,
+      "tools": [],
+      "evidence": [],
+      "validation_failures": []
+    },
+    {
+      "turn": 41,
+      "scenario": "运行时功能扩展",
+      "kind": "model_tool_polish",
+      "prompt": "2秒后提醒我喝水",
+      "answer": "好的，2秒后，喝水已经安排好了。时间到了，我会用语音提醒您。",
+      "intent": "reminder",
+      "risk": "routine",
+      "status": "completed",
+      "elapsed_ms": 5490.11,
+      "tools": [
+        "set_health_reminder"
+      ],
+      "evidence": [
+        {
+          "tool": "set_health_reminder",
+          "success": true,
+          "data": {
+            "status": "recorded",
+            "id": "9534ac3972514eb0b0f2143fe492d0f3",
+            "title": "喝水",
+            "schedule": "2秒后",
+            "delivery": "scheduled",
+            "scheduled_event_id": "e816216f35da42bea873676c2dce2d28"
+          },
+          "error": null
+        }
+      ],
+      "validation_failures": []
+    }
+  ],
+  "audit": {
+    "mode": "offline_semantic_revalidation",
+    "source_report": "D:\\Personal\\SmartCareRobot_Suanneng\\test_artifacts\\elderly_home\\elderly_home_20260815_004446.json",
+    "audited_at": "2026-08-15T00:45:45+08:00",
+    "note": "原始模型回答、证据和延迟未修改；仅按语义等价规则重新计算断言。"
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "generated_at": "2026-08-17T15:37:00+08:00",
+  "synthetic_data": true,
+  "secrets_redacted": true,
+  "physical_voice_tested": false,
+  "database_isolation": "temporary",
+  "conversation_model": {
+    "configured": true,
+    "name": "qwen3.7-flash",
+    "thinking_mode": "disabled",
+    "calls": [
+      {
+        "role": "conversation",
+        "purpose": "capability_gap_analysis",
+        "elapsed_ms": 799.5,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "general_companion_response",
+        "elapsed_ms": 1099.19,
+        "returned": true
+      },
+      {
+        "role": "conversation",
+        "purpose": "general_companion_response",
+        "elapsed_ms": 1329.95,
+        "returned": true
+      }
+    ]
+  },
+  "skill_model": {
+    "configured": true,
+    "name": "deepseek-v4-flash",
+    "selection": "independent_skill_model",
+    "thinking_mode": "enabled",
+    "calls": [
+      {
+        "role": "skill",
+        "purpose": "workflow_synthesis",
+        "elapsed_ms": 4122.36,
+        "returned": false
+      },
+      {
+        "role": "skill",
+        "purpose": "workflow_synthesis",
+        "elapsed_ms": 5617.05,
+        "returned": false
+      }
+    ]
+  },
+  "turns": [
+    {
+      "request": "今天天气怎么样，我出门要不要带伞？",
+      "answer": "抱歉，我没法直接看到窗外的天气情况。建议您看一眼手机上的天气预报，或者问问身边的邻居和子女确认一下。出门前多留意天色变化，有备无患总是好的。 我尝试补充这个能力，但没有创建成功：技能模型没有返回候选。失败结果已经记录并已进入通知队列。",
+      "intent": "general_chat",
+      "status": "completed",
+      "session_id": "20260817_153647_5a2f8186",
+      "latency_ms": 11673.81,
+      "tool_calls": [],
+      "evidence": []
+    },
+    {
+      "request": "我在深圳。",
+      "answer": "好的，我记下了您现在在深圳。既然没法直接看天气，建议您打开手机的天气软件查一下深圳今天的降雨概率。如果预报有雨，出门带把伞确实更稳妥些。您平时习惯用哪个天气App查看呢？",
+      "intent": "general_chat",
+      "status": "completed",
+      "session_id": "20260817_153647_5a2f8186",
+      "latency_ms": 1332.86,
+      "tool_calls": [],
+      "evidence": []
+    }
+  ],
+  "capability_job": {
+    "id": "a0f1e67b9fc94e6baebb6c6c899f5363",
+    "user_id": "synthetic_weather_context_demo",
+    "requirement": "今天天气怎么样，我出门要不要带伞？",
+    "capability_name": "skill_50fbd8711cbb",
+    "template_name": "declarative_workflow",
+    "status": "failed",
+    "error": "技能模型没有返回候选",
+    "created_at": 1786952209.738974,
+    "completed_at": 1786952219.494644,
+    "config": {
+      "requirement": "今天天气怎么样，我出门要不要带伞？",
+      "existing_workflow": null,
+      "feedback": null,
+      "required_tools": [
+        "get_current_weather"
+      ]
+    }
+  },
+  "build_events": [
+    {
+      "id": "41e9e9fe75f04a3bad126aea607b7862",
+      "job_id": "a0f1e67b9fc94e6baebb6c6c899f5363",
+      "stage": "analyze_requirement",
+      "status": "completed",
+      "created_at": 1786952209.7459514,
+      "detail": {
+        "requirement": "今天天气怎么样，我出门要不要带伞？",
+        "synthesis_requirement": "今天天气怎么样，我出门要不要带伞？"
+      }
+    },
+    {
+      "id": "5b29f25d517d435fa7fd92139eef3a42",
+      "job_id": "a0f1e67b9fc94e6baebb6c6c899f5363",
+      "stage": "search_tools",
+      "status": "completed",
+      "created_at": 1786952209.7499568,
+      "detail": {
+        "available_tools": [
+          {
+            "name": "analyze_metric_trend",
+            "description": "分析健康指标趋势",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "basic_health_risk_screening",
+            "description": "根据已有记录执行基础风险筛查",
+            "category": "risk",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "check_drug_interaction",
+            "description": "整理需要核对相互作用的药物清单",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "generate_lifestyle_advice",
+            "description": "生成基础饮食、运动或睡眠建议",
+            "category": "lifestyle",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "get_current_weather",
+            "description": "使用固定受控接口查询指定城市的当前天气和当日预报；location必须来自本轮用户原话中的城市或地区，不能在技能中写死",
+            "category": "external_weather",
+            "permission": "external:weather",
+            "input_fields": [
+              "location"
+            ],
+            "output_fields": [
+              "requested_location",
+              "location",
+              "observed_at",
+              "timezone",
+              "condition",
+              "temperature_c",
+              "temperature_max_c",
+              "temperature_min_c",
+              "precipitation_probability_percent",
+              "source"
+            ],
+            "discovery_terms": [
+              "天气",
+              "气温",
+              "下雨",
+              "weather",
+              "forecast"
+            ]
+          },
+          {
+            "name": "interpret_health_indicator",
+            "description": "对最近一次健康指标做辅助解读",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "list_health_reminders",
+            "description": "列出健康提醒",
+            "category": "reminder",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "list_medications",
+            "description": "列出当前用药记录",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "load_health_profile",
+            "description": "加载用户健康档案",
+            "category": "profile",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "medication_uncertainty_guidance",
+            "description": "处理无法确认是否已经服药的情况",
+            "category": "medication",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "parse_checkup_text",
+            "description": "保存并结构化体检报告文本",
+            "category": "checkup",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "query_metric_history",
+            "description": "查询历史健康指标",
+            "category": "metric",
+            "permission": "health:read",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_health_metrics",
+            "description": "记录血压、血糖、体重、心率或体温",
+            "category": "metric",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_lifestyle",
+            "description": "记录饮食、运动或睡眠事件",
+            "category": "lifestyle",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "record_medication",
+            "description": "记录用户陈述的当前用药",
+            "category": "medication",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          },
+          {
+            "name": "set_health_reminder",
+            "description": "保存一条经过普通对话模型理解、确定性时间校验的提醒；title、schedule和note必须来自当前用户请求，技能不得写死示例值",
+            "category": "reminder",
+            "permission": "health:write",
+            "input_fields": [
+              "title",
+              "schedule",
+              "note"
+            ],
+            "output_fields": [
+              "id",
+              "title",
+              "schedule",
+              "status"
+            ],
+            "discovery_terms": [
+              "提醒",
+              "闹钟",
+              "定时"
+            ]
+          },
+          {
+            "name": "update_health_profile",
+            "description": "更新用户主动提供的健康档案字段",
+            "category": "profile",
+            "permission": "health:write",
+            "input_fields": [],
+            "output_fields": [],
+            "discovery_terms": []
+          }
+        ],
+        "required_tools": [
+          "get_current_weather"
+        ]
+      }
+    },
+    {
+      "id": "866f886f0b254b80902974f1218ae316",
+      "job_id": "a0f1e67b9fc94e6baebb6c6c899f5363",
+      "stage": "pipeline",
+      "status": "failed",
+      "created_at": 1786952219.4921362,
+      "detail": {
+        "error": "技能模型没有返回候选"
+      }
+    }
+  ],
+  "pending_context_after_first": {
+    "original_request": "今天天气怎么样，我出门要不要带伞？",
+    "assistant_follow_up": "",
+    "expected_inputs": [],
+    "session_id": "20260817_153647_5a2f8186",
+    "created_at": 1786952209.7459514
+  },
+  "pending_context_after_second": {
+    "original_request": "今天天气怎么样，我出门要不要带伞？",
+    "assistant_follow_up": "",
+    "expected_inputs": [],
+    "session_id": "20260817_153647_5a2f8186",
+    "created_at": 1786952209.7459514
+  },
+  "failures": [
+    "weather capability job did not complete",
+    "first turn did not ask for location",
+    "city follow-up did not call the weather tool",
+    "pending context was not cleared after tool execution"
+  ]
+}
